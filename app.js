@@ -266,7 +266,7 @@ function applyLanguage() {
     : (websiteSettings?.brand_name_en || "MAGED");
   ["headerWordmark", "footerWordmark"].forEach(id => {
     const node = document.getElementById(id);
-    if (node) node.textContent = brandName + ".";
+    if (node) node.innerHTML = escapeHtml(brandName) + "<span>.</span>";
   });
   document.querySelectorAll(".frame-center").forEach(node => {
     node.textContent = brandName;
@@ -274,6 +274,8 @@ function applyLanguage() {
   const aboutMark = document.querySelector(".about-mark");
   if (aboutMark) aboutMark.firstChild.textContent = brandName.charAt(0);
   document.title = brandName + " — " + (language === "ar" ? "معرض الأعمال" : "Creative Portfolio");
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription) metaDescription.content = brandName + " — " + (language === "ar" ? "معرض أعمال إبداعي" : "Creative visual portfolio");
 
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
