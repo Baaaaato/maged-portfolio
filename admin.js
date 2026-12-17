@@ -629,7 +629,9 @@ $("documentForm").addEventListener("submit", async event => {
       fileUrl = await uploadFile(file, "documentProgress", "documentUploadStatus");
       $("documentUrl").value = fileUrl;
     }
-    if (!fileUrl || !/^https:\\/\\//i.test(fileUrl)) {
+    let parsedFileUrl;
+    try { parsedFileUrl = new URL(fileUrl); } catch {}
+    if (!parsedFileUrl || parsedFileUrl.protocol !== "https:") {
       throw new Error("Upload a PDF or enter a secure HTTPS PDF link.");
     }
     const payload = {
