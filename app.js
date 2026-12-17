@@ -41,7 +41,7 @@ const translations = {
     videoLabel:"VIDEO",
     motionLabel:"MOTION",
     designLabel:"DESIGN",
-    photoLabel:"PHOTOGRAPHY"
+    photoLabel:"PHOTOGRAPHY",\n    teamEyebrow:"THE PEOPLE BEHIND THE WORK", teamTitle:"Meet the <em>team.</em>", teamNote:"Creative minds working together to bring ideas to life.",\n    reviewsEyebrow:"CLIENT FEEDBACK", reviewsTitle:"Words that <em>matter.</em>", reviewsNote:"A selection of feedback shared by our clients."
   },
 
   ar: {
@@ -72,7 +72,7 @@ const translations = {
     videoLabel:"فيديو",
     motionLabel:"موشن",
     designLabel:"تصميم",
-    photoLabel:"تصوير"
+    photoLabel:"تصوير",\n    teamEyebrow:"الأشخاص وراء الإبداع", teamTitle:"تعرّف على <em>فريقنا.</em>", teamNote:"عقول مبدعة تعمل معاً لتحويل الأفكار إلى واقع.",\n    reviewsEyebrow:"آراء العملاء", reviewsTitle:"كلمات <em>تُحدث فرقاً.</em>", reviewsNote:"مجموعة من آراء وتجارب عملائنا."
   }
 };
 
@@ -300,6 +300,45 @@ function applySiteBackground() {
   overlay.className = "hero-background-overlay";
   overlay.style.background = "rgba(0,0,0," + Math.min(.9, Math.max(0, Number(bg.overlay || 0) / 100)) + ")";
   hero.insertBefore(overlay, media.nextSibling);
+}
+
+
+function renderTeam() {
+  const section = document.getElementById("team");
+  const host = document.getElementById("teamGrid");
+  if (!section || !host) return;
+  const items = (websiteSettings?.site_content?.team || [])
+    .filter(p => p && p.visible !== false && (p.name_en || p.name_ar))
+    .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  section.hidden = !items.length;
+  if (!items.length) return;
+  host.innerHTML = items.map(p => {
+    const name = language === "ar" ? (p.name_ar || p.name_en) : (p.name_en || p.name_ar);
+    const role = language === "ar" ? (p.role_ar || p.role_en) : (p.role_en || p.role_ar);
+    const bio = language === "ar" ? (p.bio_ar || p.bio_en) : (p.bio_en || p.bio_ar);
+    return '<article class="team-card">'+
+      (p.photo ? '<div class="team-photo"><img src="'+escapeAttr(p.photo)+'" alt="'+escapeAttr(name)+'" loading="lazy"></div>' : '<div class="team-photo team-photo-empty"><span>M.</span></div>')+
+      '<div class="team-copy"><h3>'+escapeHtml(name)+'</h3><p class="team-role">'+escapeHtml(role||"")+'</p>'+(bio?'<p class="team-bio">'+escapeHtml(bio)+'</p>':"")+'</div></article>';
+  }).join("");
+}
+
+function renderReviews() {
+  const section = document.getElementById("reviews");
+  const host = document.getElementById("reviewsGrid");
+  if (!section || !host) return;
+  const items = (websiteSettings?.site_content?.reviews || [])
+    .filter(p => p && p.visible !== false && p.name && (p.text_en || p.text_ar))
+    .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  section.hidden = !items.length;
+  if (!items.length) return;
+  host.innerHTML = items.map(p => {
+    const quote = language === "ar" ? (p.text_ar || p.text_en) : (p.text_en || p.text_ar);
+    const rating = Math.min(5,Math.max(1,Number(p.rating)||5));
+    return '<article class="review-card"><div class="review-stars" aria-label="'+rating+' out of 5 stars">'+
+      Array.from({length:5},(_,i)=>'<span class="'+(i<rating?'filled':'')+'">★</span>').join("")+
+      '</div><blockquote>'+escapeHtml(quote)+'</blockquote><div class="review-client"><strong>'+escapeHtml(p.name)+'</strong>'+
+      (p.company?'<span>'+escapeHtml(p.company)+'</span>':"")+'</div></article>';
+  }).join("");
 }
 
 function renderPartners() {
