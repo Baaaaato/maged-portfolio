@@ -130,8 +130,15 @@ function safeRichText(value = "") {
    WEBSITE SETTINGS
 ========================= */
 
+function localizedTranslations() {
+  return {
+    ...translations[language],
+    ...(websiteSettings?.site_content?.[language] || {})
+  };
+}
+
 function getWebsiteText(settingKey, translationKey) {
-  const fallback = translations[language][translationKey];
+  const fallback = localizedTranslations()[translationKey];
 
   if (!websiteSettings) return fallback;
 
@@ -197,6 +204,26 @@ function applyWebsiteSettings() {
   });
 
   applyLogo(websiteSettings.logo_url);
+  applySiteName(websiteSettings.site_name || "MAGED");
+}
+
+function applySiteName(name) {
+  const cleanName = String(name || "MAGED").trim() || "MAGED";
+  document.title = `${cleanName} — Creative Visual Artist`;
+  ["headerWordmark", "footerWordmark"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = "";
+      el.append(document.createTextNode(cleanName));
+      const dot = document.createElement("span");
+      dot.textContent = ".";
+      el.appendChild(dot);
+    }
+  });
+  ["headerLogo", "footerLogo"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.alt = `${cleanName} Logo`;
+  });
 }
 
 function applyLogo(logoUrl) {
@@ -255,7 +282,7 @@ async function loadWebsiteSettings() {
 ========================= */
 
 function applyLanguage() {
-  const t = translations[language];
+  const t = localizedTranslations();
 
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
@@ -324,7 +351,7 @@ document.querySelector("#languageToggle")?.addEventListener("click", () => {
 ========================= */
 
 function categoryLabel(category) {
-  const t = translations[language];
+  const t = localizedTranslations();
 
   return ({
     video: t.videoLabel,
@@ -488,6 +515,16 @@ function openProject(id) {
       ? p.description_ar
       : p.description;
 
+  const pdfUrls = Array.isArray(p.pdf_urls)
+    ? p.pdf_urls.filter(url => safeHttpsUrl(url))
+    : [];
+  const pdfMarkup = pdfUrls.length
+    ? `<div class="project-pdf-list"><h3>${language === "ar" ? "ملفات المشروع" : "Project files"}</h3><ul>${pdfUrls.map((url, index) => {
+        const fileName = decodeURIComponent((url.split("/").pop() || "").split("?")[0]);
+        return `<li><a href="${escapeAttr(url)}" target="_blank" rel="noopener" download>${escapeHtml(fileName || (language === "ar" ? `ملف PDF ${index + 1}` : `PDF file ${index + 1}`))}</a></li>`;
+      }).join("")}</ul></div>`
+    : "";
+
   dialogContent.innerHTML = `
     <div class="dialog-media">
       ${mediaMarkup(p)}
@@ -496,6 +533,7 @@ function openProject(id) {
       <span class="project-category">${categoryLabel(p.category)}</span>
       <h2>${escapeHtml(title || "")}</h2>
       <p>${escapeHtml(description || "")}</p>
+      ${pdfMarkup}
     </div>
   `;
 
