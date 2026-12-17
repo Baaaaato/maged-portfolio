@@ -108,7 +108,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 
     <section id="dashboard" class="hidden"><div class="admin-workspace"><aside class="admin-sidebar" aria-label="Dashboard navigation"><div class="side-label">WORKSPACE</div><button class="admin-nav active" data-page-target="content"><span class="nav-icon">✦</span> Website content</button><button class="admin-nav" data-page-target="projects"><span class="nav-icon">▦</span> Projects</button><button class="admin-nav" data-page-target="partners"><span class="nav-icon">◇</span> Collaborations</button><button class="admin-nav" data-page-target="design"><span class="nav-icon">◈</span> Background & design</button><button class="admin-nav" data-page-target="media"><span class="nav-icon">▧</span> Media library</button><div class="side-label">ACCOUNT</div><button class="admin-nav" id="sidebarLogout"><span class="nav-icon">↪</span> Sign out</button></aside><div class="admin-content">
 
-      <!-- WEBSITE SETTINGS -->
+<div class="admin-page active" data-admin-page="content">
       <div class="admin-panel">
         <div class="admin-top">
           <div>
@@ -233,8 +233,9 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 
         <p class="status" id="settingsStatus"></p>
       </div>
+</div>
+<div class="admin-page" data-admin-page="projects">
 
-      <!-- PROJECT MANAGEMENT -->
       <div class="admin-panel">
         <div class="admin-top">
           <div>
@@ -347,6 +348,10 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
         <div class="admin-list" id="adminProjectList">Loading…</div>
       </div>
 
+</div>
+<div class="admin-page" data-admin-page="partners"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">YOUR NETWORK</p><h1>Collaborations</h1><p class="hint">Add company names and logos, control their order and visibility.</p></div></div><form id="partnerForm" class="admin-form"><input type="hidden" id="partnerId"><label>Company name<input id="partnerName" required maxlength="100"></label><label>Display order<input id="partnerOrder" type="number" value="0"></label><label class="wide">Logo URL<input id="partnerLogoUrl" placeholder="https://..."></label><div class="wide upload-box"><label>Upload company logo<input id="partnerLogoFile" type="file" accept="image/*"></label><div id="partnerLogoPreview"></div><progress id="partnerLogoProgress" class="upload-progress hidden" max="100" value="0"></progress><p id="partnerLogoStatus" class="status"></p></div><label class="checkline"><input id="partnerVisible" type="checkbox" checked> Show on public website</label><div class="wide admin-actions"><button class="admin-button" type="submit" id="partnerSave">Save company</button><button class="admin-button secondary" type="button" id="partnerReset">Clear</button></div></form><p class="status" id="partnerStatus"></p><h2>Companies</h2><div class="admin-list" id="partnerList"></div></div></div>
+<div class="admin-page" data-admin-page="design"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">VISUAL IDENTITY</p><h1>Background & design</h1><p class="hint">Choose a still image or a looping video background for the hero section.</p></div></div><form id="backgroundForm" class="admin-form"><label>Background type<select id="backgroundType"><option value="none">Default design</option><option value="image">Image background</option><option value="video">Animated video background</option></select></label><label>Overlay darkness<input id="backgroundOverlay" type="range" min="0" max="90" value="55"></label><label class="wide">Background URL<input id="backgroundUrl" placeholder="https://..."></label><div class="wide upload-box"><label>Upload image or video (MP4 / WebM)<input id="backgroundFile" type="file" accept="image/*,video/mp4,video/webm"></label><div class="background-preview" id="backgroundPreview"><span>Background preview</span></div><progress id="backgroundProgress" class="upload-progress hidden" max="100" value="0"></progress><p id="backgroundStatus" class="status"></p></div><div class="wide admin-actions"><button class="admin-button" type="submit">Save background</button><button class="admin-button secondary" type="button" id="backgroundReset">Use default background</button></div></form><p class="hint">Use compressed MP4/WebM video for a smoother experience. The default design remains available.</p></div></div>
+<div class="admin-page" data-admin-page="media"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">ASSET MANAGEMENT</p><h1>Media library</h1><p class="hint">Manage images, videos and PDFs through their related projects, and background assets through Design. This prevents accidental orphaning of existing files.</p></div></div><button class="admin-button secondary" type="button" data-page-target="projects">Open project media manager</button></div></div>
     </section>
   </main>
 
