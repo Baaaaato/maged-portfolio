@@ -146,6 +146,7 @@ async function checkSession() {
       showDashboard(true);
       await loadAdminProjects();
       await loadWebsiteSettings();
+      await loadMediaLibrary();
     } else {
       await supabase.auth.signOut();
       status("loginStatus", "This account is not authorized as an administrator.", true);
@@ -188,6 +189,7 @@ $("loginButton").addEventListener("click", async () => {
   showDashboard(true);
   await loadAdminProjects();
   await loadWebsiteSettings();
+  await loadMediaLibrary();
 });
 
 // Logout
@@ -725,14 +727,13 @@ checkSession();
 // Workspace navigation
 document.querySelectorAll("[data-page-target]").forEach(button => button.addEventListener("click", () => {
   const target = button.dataset.pageTarget;
-  document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item === button));
+  document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item.dataset.pageTarget === target));
   document.querySelectorAll("[data-admin-page]").forEach(page => page.classList.toggle("active", page.dataset.adminPage === target));
 }));
 $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
 // Preserve existing website copy in editable fields when no override has been saved yet.
 
-const originalLoadWebsiteSettings = loadWebsiteSettings;
 
 function readBackgroundSettings(){return {type:$("backgroundType").value,url:backgroundDraftUrl || $("backgroundUrl").value.trim(),overlay:Number($("backgroundOverlay").value)||0};}
 function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";const url=bg.url||"";if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}host.prepend(media);}
@@ -747,3 +748,23 @@ async function savePartners(){const next={...(settingsData?.site_content||{}),..
 $("partnerLogoFile")?.addEventListener("change",()=>{const f=$("partnerLogoFile").files[0];if(!f)return;const u=URL.createObjectURL(f);$("partnerLogoPreview").innerHTML='<img class="settings-logo-preview" src="'+u+'" alt="Logo preview">';});
 $("partnerForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let logo=$("partnerLogoUrl").value.trim();const f=$("partnerLogoFile").files[0];if(f)logo=await uploadFile(f,"partnerLogoProgress","partnerLogoStatus");const item={name:$("partnerName").value.trim(),logo,order:Number($("partnerOrder").value)||0,visible:$("partnerVisible").checked};const idx=$("partnerId").value;if(idx==="")partners.push(item);else partners[Number(idx)]=item;partners.sort((a,b)=>(a.order||0)-(b.order||0));await savePartners();$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";}catch(err){status("partnerStatus",err.message,true);}});
 $("partnerReset")?.addEventListener("click",()=>{$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";$("partnerLogoPreview").innerHTML="";});
+
+async function loadMediaLibrary(){
+ const host=$("mediaLibraryList");if(!host||!supabase)return;
+ host.textContent="Loading media…";
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){host.textContent="Sign in to view media.";return;}
+  const {data:files,error}=await supabase.storage.from(MEDIA_BUCKET).list(session.user.id,{limit:100,sortBy:{column:"created_at",order:"desc"}});
+  if(error)throw error;
+  const items=(files||[]).filter(f=>f.name&&!f.id?.endsWith("/"));
+  if(!items.length){host.innerHTML='<p class="hint">No uploaded files found yet. Upload media from a project or the design page.</p>';return;}
+  host.innerHTML=items.map(file=>{
+   const path=session.user.id+"/"+file.name;
+   const url=supabase.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
+   const kind=(file.metadata?.mimetype||"").split("/")[0]||"file";
+   return '<div class="admin-row"><div><strong>'+safe(file.name)+'</strong><small>'+safe(kind.toUpperCase())+' · '+(file.metadata?.size?Math.round(file.metadata.size/1024/1024*10)/10+" MB":"Stored media")+'</small></div><div class="admin-actions"><a class="admin-button secondary" href="'+safe(url)+'" target="_blank" rel="noopener">Open file</a></div></div>';
+  }).join("");
+ }catch(error){host.textContent=error.message||"Could not load media.";}
+}
+$("refreshMediaLibrary")?.addEventListener("click",loadMediaLibrary);
