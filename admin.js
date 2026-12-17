@@ -104,7 +104,10 @@ $("pdfFiles")?.addEventListener("change", () => {
 const loginPanel = $("loginPanel");
 const dashboard = $("dashboard");
 
-let supabase = null;\nlet settingsData = null;\nlet partners = [];\nlet backgroundDraftUrl = "";
+let supabase = null;
+let settingsData = null;
+let partners = [];
+let backgroundDraftUrl = "";
 
 function status(id, message, isError = false) {
   $(id).textContent = message;
