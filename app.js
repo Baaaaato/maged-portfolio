@@ -41,7 +41,9 @@ const translations = {
     videoLabel:"VIDEO",
     motionLabel:"MOTION",
     designLabel:"DESIGN",
-    photoLabel:"PHOTOGRAPHY",\n    teamEyebrow:"THE PEOPLE BEHIND THE WORK", teamTitle:"Meet the <em>team.</em>", teamNote:"Creative minds working together to bring ideas to life.",\n    reviewsEyebrow:"CLIENT FEEDBACK", reviewsTitle:"Words that <em>matter.</em>", reviewsNote:"A selection of feedback shared by our clients."
+    photoLabel:"PHOTOGRAPHY",
+    teamEyebrow:"THE PEOPLE BEHIND THE WORK", teamTitle:"Meet the <em>team.</em>", teamNote:"Creative minds working together to bring ideas to life.",
+    reviewsEyebrow:"CLIENT FEEDBACK", reviewsTitle:"Words that <em>matter.</em>", reviewsNote:"A selection of feedback shared by our clients."
   },
 
   ar: {
@@ -72,7 +74,9 @@ const translations = {
     videoLabel:"فيديو",
     motionLabel:"موشن",
     designLabel:"تصميم",
-    photoLabel:"تصوير",\n    teamEyebrow:"الأشخاص وراء الإبداع", teamTitle:"تعرّف على <em>فريقنا.</em>", teamNote:"عقول مبدعة تعمل معاً لتحويل الأفكار إلى واقع.",\n    reviewsEyebrow:"آراء العملاء", reviewsTitle:"كلمات <em>تُحدث فرقاً.</em>", reviewsNote:"مجموعة من آراء وتجارب عملائنا."
+    photoLabel:"تصوير",
+    teamEyebrow:"الأشخاص وراء الإبداع", teamTitle:"تعرّف على <em>فريقنا.</em>", teamNote:"عقول مبدعة تعمل معاً لتحويل الأفكار إلى واقع.",
+    reviewsEyebrow:"آراء العملاء", reviewsTitle:"كلمات <em>تُحدث فرقاً.</em>", reviewsNote:"مجموعة من آراء وتجارب عملائنا."
   }
 };
 
@@ -210,6 +214,8 @@ function applyWebsiteSettings() {
   applyLogo(websiteSettings.logo_url);
   applySiteBackground();
   renderPartners();
+  renderTeam();
+  renderReviews();
   applySiteName(websiteSettings.site_name || "MAGED");
 }
 
