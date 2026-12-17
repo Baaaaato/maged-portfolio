@@ -131,9 +131,13 @@ function safeRichText(value = "") {
 ========================= */
 
 function localizedTranslations() {
+  const custom = websiteSettings?.site_content?.[language] || {};
+  const nonEmptyCustom = Object.fromEntries(
+    Object.entries(custom).filter(([, value]) => String(value || "").trim())
+  );
   return {
     ...translations[language],
-    ...(websiteSettings?.site_content?.[language] || {})
+    ...nonEmptyCustom
   };
 }
 
