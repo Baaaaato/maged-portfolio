@@ -58,6 +58,7 @@ create table if not exists public.site_settings (
   contact_note_en text default '',
   contact_note_ar text default '',
   logo_url text default '',
+  site_content jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 
@@ -79,6 +80,7 @@ alter table public.site_settings add column if not exists contact_title_ar text 
 alter table public.site_settings add column if not exists contact_note_en text default '';
 alter table public.site_settings add column if not exists contact_note_ar text default '';
 alter table public.site_settings add column if not exists logo_url text default '';
+alter table public.site_settings add column if not exists site_content jsonb not null default '{}'::jsonb;
 alter table public.site_settings add column if not exists updated_at timestamptz not null default now();
 
 insert into public.site_settings (id) values (1) on conflict (id) do nothing;
