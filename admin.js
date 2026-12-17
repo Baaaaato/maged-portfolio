@@ -91,7 +91,7 @@ $("pdfFiles")?.addEventListener("change", () => {
 const loginPanel = $("loginPanel");
 const dashboard = $("dashboard");
 
-let supabase = null;
+let supabase = null;\nlet settingsData = null;\nlet partners = [];\nlet backgroundDraftUrl = "";
 
 function status(id, message, isError = false) {
   $(id).textContent = message;
@@ -358,32 +358,33 @@ async function loadWebsiteSettings() {
     return;
   }
 
-  $("siteName").value = data.site_name || "MAGED";
+  settingsData = data;\n  $("siteName").value = data.site_name || "MAGED";
+  const content = data.site_content || {};\n  $("backgroundType").value = content.background?.type || "none";\n  $("backgroundUrl").value = content.background?.url || "";\n  $("backgroundOverlay").value = content.background?.overlay ?? 55;\n  previewBackground(content.background || {});\n  renderPartners(content.partners || []);
   renderCustomTextFields(data.site_content || {});
 
-  $("heroTitleEn").value = data.hero_title_en || "";
-  $("heroTitleAr").value = data.hero_title_ar || "";
+  $("heroTitleEn").value = data.hero_title_en || DEFAULT_COPY.heroTitleEn;
+  $("heroTitleAr").value = data.hero_title_ar || DEFAULT_COPY.heroTitleAr;
 
-  $("heroDescriptionEn").value = data.hero_description_en || "";
-  $("heroDescriptionAr").value = data.hero_description_ar || "";
+  $("heroDescriptionEn").value = data.hero_description_en || DEFAULT_COPY.heroDescriptionEn;
+  $("heroDescriptionAr").value = data.hero_description_ar || DEFAULT_COPY.heroDescriptionAr;
 
-  $("aboutTitleEn").value = data.about_title_en || "";
-  $("aboutTitleAr").value = data.about_title_ar || "";
+  $("aboutTitleEn").value = data.about_title_en || DEFAULT_COPY.aboutTitleEn;
+  $("aboutTitleAr").value = data.about_title_ar || DEFAULT_COPY.aboutTitleAr;
 
-  $("aboutTextEn").value = data.about_text_en || "";
-  $("aboutTextAr").value = data.about_text_ar || "";
+  $("aboutTextEn").value = data.about_text_en || DEFAULT_COPY.aboutTextEn;
+  $("aboutTextAr").value = data.about_text_ar || DEFAULT_COPY.aboutTextAr;
 
-  $("workTitleEn").value = data.work_title_en || "";
-  $("workTitleAr").value = data.work_title_ar || "";
+  $("workTitleEn").value = data.work_title_en || DEFAULT_COPY.workTitleEn;
+  $("workTitleAr").value = data.work_title_ar || DEFAULT_COPY.workTitleAr;
 
-  $("workNoteEn").value = data.work_note_en || "";
-  $("workNoteAr").value = data.work_note_ar || "";
+  $("workNoteEn").value = data.work_note_en || DEFAULT_COPY.workNoteEn;
+  $("workNoteAr").value = data.work_note_ar || DEFAULT_COPY.workNoteAr;
 
-  $("contactTitleEn").value = data.contact_title_en || "";
-  $("contactTitleAr").value = data.contact_title_ar || "";
+  $("contactTitleEn").value = data.contact_title_en || DEFAULT_COPY.contactTitleEn;
+  $("contactTitleAr").value = data.contact_title_ar || DEFAULT_COPY.contactTitleAr;
 
-  $("contactNoteEn").value = data.contact_note_en || "";
-  $("contactNoteAr").value = data.contact_note_ar || "";
+  $("contactNoteEn").value = data.contact_note_en || DEFAULT_COPY.contactNoteEn;
+  $("contactNoteAr").value = data.contact_note_ar || DEFAULT_COPY.contactNoteAr;
 
   $("logoUrl").value = data.logo_url || "";
   showLogoPreview(data.logo_url || "");
@@ -422,7 +423,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: readCustomTextFields(),
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm() },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
@@ -696,3 +697,41 @@ async function deleteProject(id) {
 }
 
 checkSession();
+
+
+// Workspace navigation
+document.querySelectorAll("[data-page-target]").forEach(button => button.addEventListener("click", () => {
+  const target = button.dataset.pageTarget;
+  document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item === button));
+  document.querySelectorAll("[data-admin-page]").forEach(page => page.classList.toggle("active", page.dataset.adminPage === target));
+}));
+$("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
+
+// Preserve existing website copy in editable fields when no override has been saved yet.
+const DEFAULT_COPY = {
+ heroTitleEn:"Visual stories.\\nLasting impact.", heroTitleAr:"حكايات بصرية.\\nتأثير يدوم.",
+ heroDescriptionEn:"I turn ideas into visual experiences through video, motion, design and photography.",
+ heroDescriptionAr:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
+ aboutTitleEn:"Creative thinking.\\nVisual execution.", aboutTitleAr:"تفكير إبداعي.\\nتنفيذ بصري.",
+ aboutTextEn:"I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.",
+ aboutTextAr:"أنا مبدع بصري أعمل في مونتاج الفيديو والموشن جرافيك والتصميم الجرافيكي والتصوير الفوتوغرافي. أستمتع بتحويل الأفكار إلى قصص بصرية واضحة وجذابة تصل إلى الناس.",
+ workTitleEn:"A selection of what I create.", workTitleAr:"نماذج من إبداعي.",
+ workNoteEn:"A growing collection of visual projects, crafted with purpose.", workNoteAr:"مجموعة متجددة من المشاريع البصرية المنفذة بهدف ورسالة.",
+ contactTitleEn:"Let’s create something meaningful.", contactTitleAr:"لنصنع شيئاً مميزاً.",
+ contactNoteEn:"For collaborations, freelance projects or creative opportunities.", contactNoteAr:"للتعاون أو مشاريع العمل الحر أو الفرص الإبداعية."
+};
+const originalLoadWebsiteSettings = loadWebsiteSettings;
+
+function readBackgroundSettings(){return {type:$("backgroundType").value,url:backgroundDraftUrl || $("backgroundUrl").value.trim(),overlay:Number($("backgroundOverlay").value)||0};}
+function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";const url=bg.url||"";if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}host.prepend(media);}
+$("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
+$("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
+$("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
+$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
+$("backgroundReset")?.addEventListener("click",async()=>{ $("backgroundType").value="none";$("backgroundUrl").value="";$("backgroundFile").value="";backgroundDraftUrl="";previewBackground({});$("backgroundForm").requestSubmit();});
+function readPartnersFromForm(){return partners;}
+function renderPartners(items=[]){partners=Array.isArray(items)?items:[];const host=$("partnerList");if(!host)return;host.innerHTML=partners.length?partners.map((p,i)=>'<div class="partner-card">'+(p.logo?'<img src="'+safe(p.logo)+'" alt="">':'<div class="partner-card img">◇</div>')+'<div class="partner-copy"><strong>'+safe(p.name)+'</strong><small>'+(p.visible?"Visible":"Hidden")+' · Order '+Number(p.order||0)+'</small></div><div class="admin-actions"><button class="admin-button secondary" type="button" data-partner-edit="'+i+'">Edit</button><button class="admin-button danger" type="button" data-partner-delete="'+i+'">Delete</button></div></div>').join(""):'<p class="hint">No companies added yet.</p>';host.querySelectorAll("[data-partner-edit]").forEach(b=>b.onclick=()=>{const p=partners[Number(b.dataset.partnerEdit)];$("partnerId").value=b.dataset.partnerEdit;$("partnerName").value=p.name;$("partnerOrder").value=p.order||0;$("partnerLogoUrl").value=p.logo||"";$("partnerVisible").checked=p.visible!==false;});host.querySelectorAll("[data-partner-delete]").forEach(b=>b.onclick=()=>{partners.splice(Number(b.dataset.partnerDelete),1);savePartners();});}
+async function savePartners(){const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:settingsData?.site_content?.background||{},partners};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error){status("partnerStatus",error.message,true);return;}settingsData={...(settingsData||{}),site_content:next};renderPartners(partners);status("partnerStatus","Company list saved.");}
+$("partnerLogoFile")?.addEventListener("change",()=>{const f=$("partnerLogoFile").files[0];if(!f)return;const u=URL.createObjectURL(f);$("partnerLogoPreview").innerHTML='<img class="settings-logo-preview" src="'+u+'" alt="Logo preview">';});
+$("partnerForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let logo=$("partnerLogoUrl").value.trim();const f=$("partnerLogoFile").files[0];if(f)logo=await uploadFile(f,"partnerLogoProgress","partnerLogoStatus");const item={name:$("partnerName").value.trim(),logo,order:Number($("partnerOrder").value)||0,visible:$("partnerVisible").checked};const idx=$("partnerId").value;if(idx==="")partners.push(item);else partners[Number(idx)]=item;partners.sort((a,b)=>(a.order||0)-(b.order||0));await savePartners();$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";}catch(err){status("partnerStatus",err.message,true);}});
+$("partnerReset")?.addEventListener("click",()=>{$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";$("partnerLogoPreview").innerHTML="";});
