@@ -19,6 +19,10 @@ A bilingual (Arabic / English), dark cinematic portfolio with a private Supabase
    - Do not use the `service_role` key in browser code.
 5. Open SQL Editor, create a query, paste all of `supabase-schema.sql`, and run it.
 
+## Database migration note (after these fixes)
+
+The current admin uploader stores files in the Supabase bucket named `maged-media`. The SQL file also creates the `site_settings` table used by the website customization panel. After the code changes are merged, open Supabase → SQL Editor and run the updated `supabase-schema.sql` file. It is designed to keep existing project rows and uploaded objects; it does not delete portfolio content. It replaces legacy media policies with administrator-checked policies for `maged-media`.
+
 ## Step 2 — Create your private admin login
 1. In Supabase, open Authentication → Users.
 2. Add a user using your own email and a strong password.
