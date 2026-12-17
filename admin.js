@@ -757,7 +757,7 @@ async function loadMediaLibrary(){
   if(!session){host.textContent="Sign in to view media.";return;}
   const {data:files,error}=await supabase.storage.from(MEDIA_BUCKET).list(session.user.id,{limit:100,sortBy:{column:"created_at",order:"desc"}});
   if(error)throw error;
-  const items=(files||[]).filter(f=>f.name&&!f.id?.endsWith("/"));
+  const items=(files||[]).filter(f=>f.name&&f.id);
   if(!items.length){host.innerHTML='<p class="hint">No uploaded files found yet. Upload media from a project or the design page.</p>';return;}
   host.innerHTML=items.map(file=>{
    const path=session.user.id+"/"+file.name;
