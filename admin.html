@@ -58,6 +58,23 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 .settings-logo-preview{max-width:190px;max-height:110px;object-fit:contain;display:block;margin-top:12px;background:#080808;padding:12px;border:1px solid #40382b;border-radius:8px}
 #adminProjectList:empty:after{content:"No projects yet";color:var(--admin-muted)}
 @media(max-width:700px){.admin-wrap{width:min(100% - 24px,600px);padding-top:12px}.admin-top{padding:14px;align-items:flex-start;flex-direction:column}.admin-form{grid-template-columns:1fr}.admin-form .wide,.settings-heading{grid-column:1}.admin-panel .admin-top{margin-bottom:14px}.admin-row{align-items:flex-start;flex-direction:column}.admin-row .admin-actions{width:100%}.admin-row .admin-button{flex:1}}
+
+/* Admin workspace redesign */
+.admin-workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.admin-sidebar{position:sticky;top:18px;display:grid;gap:7px;padding:14px;background:#111;border:1px solid var(--admin-line);border-radius:16px}
+.admin-sidebar .side-label{padding:8px 11px;color:var(--admin-muted);font-size:.66rem;letter-spacing:.18em;font-weight:700}
+.admin-nav{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:1px solid transparent;color:#c9c1b3;padding:12px;border-radius:10px;cursor:pointer;font:inherit;font-size:.86rem}
+.admin-nav:hover{background:#1b1915;color:#fff}.admin-nav.active{background:linear-gradient(110deg,#d1ad7022,#d1ad7008);border-color:#705a36;color:var(--admin-gold-soft)}
+.admin-nav .nav-icon{width:22px;text-align:center;color:var(--admin-gold)}
+.admin-content{min-width:0}.admin-page{display:none;animation:pageIn .22s ease}.admin-page.active{display:block}
+@keyframes pageIn{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.admin-page>.admin-panel{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--admin-line);border-radius:16px;padding:clamp(20px,3vw,34px);margin:0 0 18px;box-shadow:0 18px 50px #0005}
+.admin-page-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.admin-page-head h1{margin:3px 0;font-size:clamp(1.55rem,3vw,2rem)}
+.admin-stat{padding:17px;background:#101010;border:1px solid #302a20;border-radius:12px}.admin-stat strong{display:block;font-size:1.4rem;color:var(--admin-gold-soft)}.admin-stat span{font-size:.78rem;color:var(--admin-muted)}
+.partner-card{display:flex;align-items:center;gap:14px;background:#101010;border:1px solid #302a20;border-radius:11px;padding:13px}.partner-card img{width:62px;height:52px;object-fit:contain;background:#171717;border-radius:7px;padding:5px}.partner-card .partner-copy{flex:1;min-width:0}.partner-card small{display:block;color:var(--admin-muted)}
+.background-preview{height:190px;border:1px solid #40382b;border-radius:12px;background:#090909;overflow:hidden;position:relative;display:grid;place-items:center;color:var(--admin-muted)}.background-preview img,.background-preview video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.background-preview span{position:relative;z-index:1;background:#0009;padding:8px 12px;border-radius:8px}
+@media(max-width:850px){.admin-workspace{grid-template-columns:1fr}.admin-sidebar{position:static;display:flex;overflow-x:auto;gap:6px}.admin-sidebar .side-label{display:none}.admin-nav{white-space:nowrap;width:auto;flex:0 0 auto}.admin-nav .nav-icon{display:none}}
+@media(max-width:560px){.admin-wrap{width:calc(100% - 20px)}.admin-sidebar{padding:8px}.admin-nav{padding:10px;font-size:.76rem}.admin-page>.admin-panel{padding:17px}}
 </style>
 </head>
 
@@ -89,9 +106,9 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
       <p class="status" id="loginStatus"></p>
     </section>
 
-    <section id="dashboard" class="hidden">
+    <section id="dashboard" class="hidden"><div class="admin-workspace"><aside class="admin-sidebar" aria-label="Dashboard navigation"><div class="side-label">WORKSPACE</div><button class="admin-nav active" data-page-target="content"><span class="nav-icon">✦</span> Website content</button><button class="admin-nav" data-page-target="projects"><span class="nav-icon">▦</span> Projects</button><button class="admin-nav" data-page-target="partners"><span class="nav-icon">◇</span> Collaborations</button><button class="admin-nav" data-page-target="design"><span class="nav-icon">◈</span> Background & design</button><button class="admin-nav" data-page-target="media"><span class="nav-icon">▧</span> Media library</button><div class="side-label">ACCOUNT</div><button class="admin-nav" id="sidebarLogout"><span class="nav-icon">↪</span> Sign out</button></aside><div class="admin-content">
 
-      <!-- WEBSITE SETTINGS -->
+<div class="admin-page active" data-admin-page="content">
       <div class="admin-panel">
         <div class="admin-top">
           <div>
@@ -216,8 +233,9 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 
         <p class="status" id="settingsStatus"></p>
       </div>
+</div>
+<div class="admin-page" data-admin-page="projects">
 
-      <!-- PROJECT MANAGEMENT -->
       <div class="admin-panel">
         <div class="admin-top">
           <div>
@@ -330,6 +348,11 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
         <div class="admin-list" id="adminProjectList">Loading…</div>
       </div>
 
+</div>
+<div class="admin-page" data-admin-page="partners"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">YOUR NETWORK</p><h1>Collaborations</h1><p class="hint">Add company names and logos, control their order and visibility.</p></div></div><form id="partnerForm" class="admin-form"><input type="hidden" id="partnerId"><label>Company name<input id="partnerName" required maxlength="100"></label><label>Display order<input id="partnerOrder" type="number" value="0"></label><label class="wide">Logo URL<input id="partnerLogoUrl" placeholder="https://..."></label><div class="wide upload-box"><label>Upload company logo<input id="partnerLogoFile" type="file" accept="image/*"></label><div id="partnerLogoPreview"></div><progress id="partnerLogoProgress" class="upload-progress hidden" max="100" value="0"></progress><p id="partnerLogoStatus" class="status"></p></div><label class="checkline"><input id="partnerVisible" type="checkbox" checked> Show on public website</label><div class="wide admin-actions"><button class="admin-button" type="submit" id="partnerSave">Save company</button><button class="admin-button secondary" type="button" id="partnerReset">Clear</button></div></form><p class="status" id="partnerStatus"></p><h2>Companies</h2><div class="admin-list" id="partnerList"></div></div></div>
+<div class="admin-page" data-admin-page="design"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">VISUAL IDENTITY</p><h1>Background & design</h1><p class="hint">Choose a still image or a looping video background for the hero section.</p></div></div><form id="backgroundForm" class="admin-form"><label>Background type<select id="backgroundType"><option value="none">Default design</option><option value="image">Image background</option><option value="video">Animated video background</option></select></label><label>Overlay darkness<input id="backgroundOverlay" type="range" min="0" max="90" value="55"></label><label class="wide">Background URL<input id="backgroundUrl" placeholder="https://..."></label><div class="wide upload-box"><label>Upload image or video (MP4 / WebM)<input id="backgroundFile" type="file" accept="image/*,video/mp4,video/webm"></label><div class="background-preview" id="backgroundPreview"><span>Background preview</span></div><progress id="backgroundProgress" class="upload-progress hidden" max="100" value="0"></progress><p id="backgroundStatus" class="status"></p></div><div class="wide admin-actions"><button class="admin-button" type="submit">Save background</button><button class="admin-button secondary" type="button" id="backgroundReset">Use default background</button></div></form><p class="hint">Use compressed MP4/WebM video for a smoother experience. The default design remains available.</p></div></div>
+<div class="admin-page" data-admin-page="media"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">ASSET MANAGEMENT</p><h1>Media library</h1><p class="hint">Browse uploaded images, videos and PDF documents stored in your existing media bucket.</p></div><button class="admin-button secondary" type="button" id="refreshMediaLibrary">Refresh</button></div><div class="admin-list" id="mediaLibraryList">Loading media…</div></div></div>
+      </div></div>
     </section>
   </main>
 
