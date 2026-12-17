@@ -1,51 +1,191 @@
+
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>MAGED — Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
   <style>
-    body{min-height:100vh}.admin-wrap{max-width:980px;margin:55px auto;padding:0 22px}.admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}.admin-panel{background:#191919;border:1px solid #383329;padding:26px;margin:18px 0}.admin-panel h2{font-size:1.1rem;margin-top:0;color:var(--gold)}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.admin-form label{display:grid;gap:6px;color:#bdb6a9;font-size:.8rem}.admin-form input,.admin-form textarea,.admin-form select{width:100%;background:#101010;color:#eee;border:1px solid #494338;padding:11px;font:inherit;border-radius:2px}.admin-form textarea{min-height:85px}.admin-form .wide{grid-column:1/-1}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.admin-button{background:var(--gold);border:0;color:#16120c;padding:11px 17px;font-weight:700;cursor:pointer}.admin-button.secondary{background:transparent;border:1px solid #5a503e;color:var(--gold)}.admin-button.danger{background:#713c34;color:white}.admin-list{display:grid;gap:10px}.admin-row{display:flex;justify-content:space-between;gap:15px;align-items:center;background:#101010;padding:13px}.admin-row small{display:block;color:#a9a295}.status{color:var(--gold);font-size:.85rem;min-height:22px}.hidden{display:none!important}.login-box{max-width:420px;margin:12vh auto}.login-box input{width:100%;padding:12px;background:#101010;color:#fff;border:1px solid #494338;margin:7px 0 15px}.hint{color:#999;font-size:.8rem}.checkline{display:flex!important;align-items:center;gap:9px!important}.checkline input{width:auto!important}@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-top{align-items:flex-start;gap:15px;flex-direction:column}}
+    body{min-height:100vh}
+    .admin-wrap{max-width:980px;margin:55px auto;padding:0 22px}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+    .admin-panel{background:#191919;border:1px solid #383329;padding:26px;margin:18px 0}
+    .admin-panel h2{font-size:1.1rem;margin-top:0;color:var(--gold)}
+    .admin-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .admin-form label{display:grid;gap:6px;color:#bdb6a9;font-size:.8rem}
+    .admin-form input,.admin-form textarea,.admin-form select{
+      width:100%;background:#101010;color:#eee;border:1px solid #494338;
+      padding:11px;font:inherit;border-radius:2px
+    }
+    .admin-form input[type=file]{padding:10px}
+    .admin-form textarea{min-height:85px}
+    .admin-form .wide{grid-column:1/-1}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .admin-button{background:var(--gold);border:0;color:#16120c;padding:11px 17px;font-weight:700;cursor:pointer}
+    .admin-button.secondary{background:transparent;border:1px solid #5a503e;color:var(--gold)}
+    .admin-button.danger{background:#713c34;color:white}
+    .admin-list{display:grid;gap:10px}
+    .admin-row{display:flex;justify-content:space-between;gap:15px;align-items:center;background:#101010;padding:13px}
+    .admin-row small{display:block;color:#a9a295}
+    .status{color:var(--gold);font-size:.85rem;min-height:22px}
+    .hidden{display:none!important}
+    .login-box{max-width:420px;margin:12vh auto}
+    .login-box input{width:100%;padding:12px;background:#101010;color:#fff;border:1px solid #494338;margin:7px 0 15px}
+    .hint{color:#999;font-size:.8rem}
+    .checkline{display:flex!important;align-items:center;gap:9px!important}
+    .checkline input{width:auto!important}
+    .upload-box{background:#101010;border:1px solid #494338;padding:15px;margin-top:8px}
+    .upload-box label{margin-bottom:12px}
+    .upload-preview{max-width:100%;max-height:220px;display:block;margin-top:12px;border:1px solid #494338}
+    .upload-progress{width:100%;height:9px;margin-top:12px;accent-color:var(--gold)}
+    .upload-note{font-size:.78rem;color:#999;margin-top:7px}
+    @media(max-width:650px){
+      .admin-form{grid-template-columns:1fr}
+      .admin-form .wide{grid-column:auto}
+      .admin-top{align-items:flex-start;gap:15px;flex-direction:column}
+    }
   </style>
 </head>
+
 <body>
   <main class="admin-wrap">
-    <div class="admin-top"><a class="wordmark" href="index.html">MAGED<span>.</span> <small style="font-size:.65rem;color:#a99a7b">ADMIN</small></a><a href="index.html">← View website</a></div>
+
+    <div class="admin-top">
+      <a class="wordmark" href="index.html">
+        MAGED<span>.</span>
+        <small style="font-size:.65rem;color:#a99a7b">ADMIN</small>
+      </a>
+      <a href="index.html">← View website</a>
+    </div>
+
     <section class="admin-panel login-box" id="loginPanel">
-      <p class="eyebrow">PRIVATE AREA</p><h1>Admin sign in</h1>
+      <p class="eyebrow">PRIVATE AREA</p>
+      <h1>Admin sign in</h1>
       <p class="hint">This area is for the site owner only.</p>
-      <label>Email<input id="loginEmail" type="email" autocomplete="username" placeholder="Your admin email"></label>
-      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></label>
+
+      <label>Email
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="Your admin email">
+      </label>
+
+      <label>Password
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+      </label>
+
       <button class="admin-button" id="loginButton">Sign in</button>
       <p class="status" id="loginStatus"></p>
     </section>
 
     <section id="dashboard" class="hidden">
+
       <div class="admin-panel">
-        <div class="admin-top"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Projects</h1></div><button class="admin-button secondary" id="logoutButton">Sign out</button></div>
-        <p class="hint">Add a project, update its links, or remove it. Only approved admin accounts can save changes.</p>
+        <div class="admin-top">
+          <div>
+            <p class="eyebrow">CONTENT MANAGEMENT</p>
+            <h1>Projects</h1>
+          </div>
+          <button class="admin-button secondary" id="logoutButton">Sign out</button>
+        </div>
+
+        <p class="hint">
+          Add a project, upload media from your computer, update links, or remove projects.
+        </p>
+
         <form id="projectForm" class="admin-form">
           <input type="hidden" id="projectId">
-          <label>Project title (English)<input id="title" required maxlength="120"></label>
-          <label>عنوان المشروع (عربي)<input id="titleAr" maxlength="120"></label>
-          <label>Category<select id="category"><option value="video">Video</option><option value="motion">Motion Graphics</option><option value="design">Graphic Design</option><option value="photo">Photography</option></select></label>
-          <label>Media type<select id="mediaType"><option value="youtube">YouTube video</option><option value="drive">Google Drive video</option><option value="video">Direct video URL</option><option value="image">Image</option><option value="embed">Other embed URL</option></select></label>
-          <label class="wide">Media URL<input id="mediaUrl" placeholder="Paste YouTube / Drive / video / image URL"></label>
-          <label class="wide">Cover image URL (optional)<input id="coverUrl" placeholder="Paste image URL"></label>
-          <label>Description (English)<textarea id="description"></textarea></label>
-          <label>الوصف (عربي)<textarea id="descriptionAr"></textarea></label>
-          <label>Sort order<input id="sortOrder" type="number" value="0"></label>
-          <label class="checkline"><input id="published" type="checkbox" checked> Published on public website</label>
-          <div class="wide admin-actions"><button class="admin-button" type="submit" id="saveButton">Save project</button><button class="admin-button secondary" type="button" id="resetButton">Clear form</button></div>
+
+          <label>Project title (English)
+            <input id="title" required maxlength="120">
+          </label>
+
+          <label>عنوان المشروع (عربي)
+            <input id="titleAr" maxlength="120">
+          </label>
+
+          <label>Category
+            <select id="category">
+              <option value="video">Video</option>
+              <option value="motion">Motion Graphics</option>
+              <option value="design">Graphic Design</option>
+              <option value="photo">Photography</option>
+            </select>
+          </label>
+
+          <label>Media type
+            <select id="mediaType">
+              <option value="youtube">YouTube video</option>
+              <option value="drive">Google Drive video</option>
+              <option value="video">Direct video URL</option>
+              <option value="image">Image</option>
+              <option value="embed">Other embed URL</option>
+            </select>
+          </label>
+
+          <div class="wide upload-box">
+            <label>Upload project media from your computer
+              <input id="mediaFile" type="file" accept="video/*,image/*">
+            </label>
+            <p class="upload-note">Maximum file size: 50 MB. You can also use an external link below.</p>
+            <div id="mediaPreview"></div>
+            <progress id="mediaProgress" class="upload-progress hidden" max="100" value="0"></progress>
+            <p id="mediaUploadStatus" class="status"></p>
+          </div>
+
+          <label class="wide">Media URL
+            <input id="mediaUrl" placeholder="Paste YouTube / Drive / video / image URL">
+          </label>
+
+          <div class="wide upload-box">
+            <label>Upload cover image from your computer (optional)
+              <input id="coverFile" type="file" accept="image/*">
+            </label>
+            <div id="coverPreview"></div>
+            <progress id="coverProgress" class="upload-progress hidden" max="100" value="0"></progress>
+            <p id="coverUploadStatus" class="status"></p>
+          </div>
+
+          <label class="wide">Cover image URL (optional)
+            <input id="coverUrl" placeholder="Paste image URL">
+          </label>
+
+          <label>Description (English)
+            <textarea id="description"></textarea>
+          </label>
+
+          <label>الوصف (عربي)
+            <textarea id="descriptionAr"></textarea>
+          </label>
+
+          <label>Sort order
+            <input id="sortOrder" type="number" value="0">
+          </label>
+
+          <label class="checkline">
+            <input id="published" type="checkbox" checked>
+            Published on public website
+          </label>
+
+          <div class="wide admin-actions">
+            <button class="admin-button" type="submit" id="saveButton">Save project</button>
+            <button class="admin-button secondary" type="button" id="resetButton">Clear form</button>
+          </div>
         </form>
+
         <p class="status" id="formStatus"></p>
       </div>
-      <div class="admin-panel"><h2>Existing projects</h2><div class="admin-list" id="adminProjectList">Loading…</div></div>
+
+      <div class="admin-panel">
+        <h2>Existing projects</h2>
+        <div class="admin-list" id="adminProjectList">Loading…</div>
+      </div>
+
     </section>
   </main>
+
   <script type="module" src="admin.js"></script>
 </body>
 </html>
