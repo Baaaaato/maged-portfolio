@@ -3,6 +3,91 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
+const MEDIA_BUCKET = "maged-media";
+
+const CUSTOM_TEXT_FIELDS = [
+  ["navWork", "Navigation: Work / الأعمال"],
+  ["navAbout", "Navigation: About / من أنا"],
+  ["navContact", "Navigation: Contact / تواصل"],
+  ["eyebrow", "Hero small heading / العنوان الصغير"],
+  ["exploreWork", "Explore work button / زر استكشف أعمالي"],
+  ["heroSide", "Hero side label / النص الجانبي"],
+  ["heroFooter", "Hero footer label / النص السفلي"],
+  ["selectedWork", "Work section eyebrow / عنوان قسم الأعمال"],
+  ["all", "All filter / فلتر الكل"],
+  ["video", "Video filter / فلتر الفيديو"],
+  ["motion", "Motion filter / فلتر الموشن"],
+  ["design", "Design filter / فلتر التصميم"],
+  ["photo", "Photography filter / فلتر التصوير"],
+  ["loading", "Loading message / رسالة التحميل"],
+  ["aboutEyebrow", "About small heading / عنوان من أنا الصغير"],
+  ["contactEyebrow", "Contact small heading / عنوان التواصل الصغير"],
+  ["getInTouch", "Contact button / زر التواصل"],
+  ["rights", "Copyright text / حقوق النشر"],
+  ["backTop", "Back to top / العودة للأعلى"],
+  ["noProjects", "Empty projects message / رسالة عدم وجود أعمال"],
+  ["openProject", "View project / عرض المشروع"],
+  ["videoLabel", "Video category label / تصنيف الفيديو"],
+  ["motionLabel", "Motion category label / تصنيف الموشن"],
+  ["designLabel", "Design category label / تصنيف التصميم"],
+  ["photoLabel", "Photography category label / تصنيف التصوير"]
+];
+
+function renderCustomTextFields(saved = {}) {
+  const host = $("customTextFields");
+  if (!host) return;
+  host.innerHTML = CUSTOM_TEXT_FIELDS.map(([key, label]) => {
+    const en = saved.en?.[key] || "";
+    const ar = saved.ar?.[key] || "";
+    return `
+      <label>${label} — English
+        <textarea data-custom-lang="en" data-custom-key="${key}" rows="2">${safe(en)}</textarea>
+      </label>
+      <label>${label} — عربي
+        <textarea data-custom-lang="ar" data-custom-key="${key}" rows="2" dir="rtl">${safe(ar)}</textarea>
+      </label>
+    `;
+  }).join("");
+}
+
+function readCustomTextFields() {
+  const result = { en: {}, ar: {} };
+  document.querySelectorAll("[data-custom-lang][data-custom-key]").forEach(field => {
+    const lang = field.dataset.customLang;
+    const key = field.dataset.customKey;
+    result[lang][key] = field.value.trim();
+  });
+  return result;
+}
+
+function renderPdfList(urls = []) {
+  const host = $("pdfList");
+  if (!host) return;
+  const safeUrls = Array.isArray(urls) ? urls.filter(url => typeof url === "string" && /^https:\/\//i.test(url)) : [];
+  $("pdfUrls").value = JSON.stringify(safeUrls);
+  host.innerHTML = safeUrls.length
+    ? safeUrls.map((url, index) => `<div class="admin-row"><span>PDF ${index + 1}: ${safe(url.split("/").pop().split("?")[0])}</span><button class="admin-button danger" type="button" data-remove-pdf="${index}">Remove</button></div>`).join("")
+    : '<p class="hint">No PDF attachments yet.</p>';
+  host.querySelectorAll("[data-remove-pdf]").forEach(button => {
+    button.addEventListener("click", () => {
+      const current = JSON.parse($("pdfUrls").value || "[]");
+      current.splice(Number(button.dataset.removePdf), 1);
+      renderPdfList(current);
+    });
+  });
+}
+
+$("pdfFiles")?.addEventListener("change", () => {
+  const files = Array.from($("pdfFiles").files || []);
+  const invalid = files.find(file => file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf"));
+  if (invalid) {
+    status("pdfUploadStatus", "Please select PDF files only.", true);
+    $("pdfFiles").value = "";
+    return;
+  }
+  status("pdfUploadStatus", files.length ? `${files.length} PDF file(s) selected. Save the project to upload.` : "");
+}
+);
 const loginPanel = $("loginPanel");
 const dashboard = $("dashboard");
 
@@ -187,7 +272,7 @@ async function uploadFile(file, progressId, statusId) {
     .replace(/-+/g, "-");
 
   const filePath = `${session.user.id}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
-  const bucket = "maged-media";
+  const bucket = MEDIA_BUCKET;
 
   const encodedPath = filePath
     .split("/")
@@ -273,6 +358,9 @@ async function loadWebsiteSettings() {
     return;
   }
 
+  $("siteName").value = data.site_name || "MAGED";
+  renderCustomTextFields(data.site_content || {});
+
   $("heroTitleEn").value = data.hero_title_en || "";
   $("heroTitleAr").value = data.hero_title_ar || "";
 
@@ -333,6 +421,8 @@ $("settingsForm").addEventListener("submit", async event => {
 
     const payload = {
       id: 1,
+      site_name: $("siteName").value.trim() || "MAGED",
+      site_content: readCustomTextFields(),
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
@@ -396,12 +486,15 @@ function resetForm() {
 
   $("mediaPreview").innerHTML = "";
   $("coverPreview").innerHTML = "";
-
+  $("pdfFiles").value = "";
+  renderPdfList([]);
   $("mediaProgress").classList.add("hidden");
   $("coverProgress").classList.add("hidden");
+  $("pdfProgress").classList.add("hidden");
 
   status("mediaUploadStatus", "");
   status("coverUploadStatus", "");
+  status("pdfUploadStatus", "");
 }
 
 $("resetButton").addEventListener("click", resetForm);
@@ -421,6 +514,9 @@ $("projectForm").addEventListener("submit", async event => {
 
     const mediaFile = $("mediaFile").files[0];
     const coverFile = $("coverFile").files[0];
+    const pdfFiles = Array.from($("pdfFiles").files || []);
+    let pdfUrls = [];
+    try { pdfUrls = JSON.parse($("pdfUrls").value || "[]"); } catch { pdfUrls = []; }
 
     // Upload main media
     if (mediaFile) {
@@ -457,6 +553,14 @@ $("projectForm").addEventListener("submit", async event => {
       $("coverUrl").value = coverUrl;
     }
 
+    for (const pdfFile of pdfFiles) {
+      if (pdfFile.type !== "application/pdf" && !pdfFile.name.toLowerCase().endsWith(".pdf")) {
+        throw new Error("Only PDF attachments are allowed.");
+      }
+      const uploadedPdf = await uploadFile(pdfFile, "pdfProgress", "pdfUploadStatus");
+      if (uploadedPdf) pdfUrls.push(uploadedPdf);
+    }
+
     const id = $("projectId").value;
 
     const payload = {
@@ -466,6 +570,7 @@ $("projectForm").addEventListener("submit", async event => {
       media_type: $("mediaType").value,
       media_url: mediaUrl,
       cover_url: coverUrl,
+      pdf_urls: pdfUrls,
       description: $("description").value.trim(),
       description_ar: $("descriptionAr").value.trim(),
       sort_order: Number($("sortOrder").value) || 0,
@@ -561,6 +666,7 @@ function editProject(project) {
   $("mediaType").value = project.media_type;
   $("mediaUrl").value = project.media_url || "";
   $("coverUrl").value = project.cover_url || "";
+  renderPdfList(project.pdf_urls || []);
   $("description").value = project.description || "";
   $("descriptionAr").value = project.description_ar || "";
   $("sortOrder").value = project.sort_order || 0;

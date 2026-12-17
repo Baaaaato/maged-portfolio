@@ -130,8 +130,19 @@ function safeRichText(value = "") {
    WEBSITE SETTINGS
 ========================= */
 
+function localizedTranslations() {
+  const custom = websiteSettings?.site_content?.[language] || {};
+  const nonEmptyCustom = Object.fromEntries(
+    Object.entries(custom).filter(([, value]) => String(value || "").trim())
+  );
+  return {
+    ...translations[language],
+    ...nonEmptyCustom
+  };
+}
+
 function getWebsiteText(settingKey, translationKey) {
-  const fallback = translations[language][translationKey];
+  const fallback = localizedTranslations()[translationKey];
 
   if (!websiteSettings) return fallback;
 
@@ -197,6 +208,26 @@ function applyWebsiteSettings() {
   });
 
   applyLogo(websiteSettings.logo_url);
+  applySiteName(websiteSettings.site_name || "MAGED");
+}
+
+function applySiteName(name) {
+  const cleanName = String(name || "MAGED").trim() || "MAGED";
+  document.title = `${cleanName} — Creative Visual Artist`;
+  ["headerWordmark", "footerWordmark"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = "";
+      el.append(document.createTextNode(cleanName));
+      const dot = document.createElement("span");
+      dot.textContent = ".";
+      el.appendChild(dot);
+    }
+  });
+  ["headerLogo", "footerLogo"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.alt = `${cleanName} Logo`;
+  });
 }
 
 function applyLogo(logoUrl) {
@@ -255,7 +286,7 @@ async function loadWebsiteSettings() {
 ========================= */
 
 function applyLanguage() {
-  const t = translations[language];
+  const t = localizedTranslations();
 
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
@@ -324,7 +355,7 @@ document.querySelector("#languageToggle")?.addEventListener("click", () => {
 ========================= */
 
 function categoryLabel(category) {
-  const t = translations[language];
+  const t = localizedTranslations();
 
   return ({
     video: t.videoLabel,
@@ -338,38 +369,72 @@ function categoryLabel(category) {
    PROJECT MEDIA
 ========================= */
 
+function extractYouTubeId(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    let id = "";
+    if (host === "youtu.be") {
+      id = url.pathname.split("/").filter(Boolean)[0] || "";
+    } else if (host === "youtube.com" || host.endsWith(".youtube.com")) {
+      if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+      else {
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (["embed", "shorts", "live"].includes(parts[0])) id = parts[1] || "";
+      }
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : "";
+  } catch { return ""; }
+}
+
+function extractDriveId(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    if (host !== "drive.google.com" && host !== "docs.google.com") return "";
+    const pathMatch = url.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    const id = pathMatch?.[1] || url.searchParams.get("id") || "";
+    return /^[a-zA-Z0-9_-]+$/.test(id) ? id : "";
+  } catch { return ""; }
+}
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch { return ""; }
+}
+
 function mediaMarkup(project) {
-  if (project.media_type === "youtube" && project.media_url) {
-    const id = project.media_url.match(
-      /(?:youtu\.be\/|v=|embed\/)([^?&/]+)/
-    )?.[1];
+  const mediaUrl = safeHttpsUrl(project.media_url || "");
 
+  if (project.media_type === "youtube" && mediaUrl) {
+    const id = extractYouTubeId(mediaUrl);
     return id
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="' + escapeAttr(project.title || "YouTube video") + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
       : "";
   }
 
-  if (project.media_type === "drive" && project.media_url) {
-    const id = project.media_url.match(/\/d\/([^/]+)/)?.[1];
-
+  if (project.media_type === "drive" && mediaUrl) {
+    const id = extractDriveId(mediaUrl);
     return id
-      ? `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay" allowfullscreen></iframe>`
+      ? '<iframe src="https://drive.google.com/file/d/' + id + '/preview" title="' + escapeAttr(project.title || "Google Drive video") + '" loading="lazy" allow="autoplay" allowfullscreen></iframe>'
       : "";
   }
 
-  if (project.media_type === "video" && project.media_url) {
-    return `<video src="${escapeAttr(project.media_url)}" controls playsinline></video>`;
+  if (project.media_type === "video" && mediaUrl) {
+    return '<video src="' + escapeAttr(mediaUrl) + '" controls playsinline preload="metadata"></video>';
   }
 
-  if (
-    project.media_type === "image" &&
-    (project.cover_url || project.media_url)
-  ) {
-    return `<img src="${escapeAttr(project.cover_url || project.media_url)}" alt="${escapeAttr(project.title)}">`;
+  if (project.media_type === "image") {
+    const imageUrl = safeHttpsUrl(project.cover_url || project.media_url || "");
+    return imageUrl
+      ? '<img src="' + escapeAttr(imageUrl) + '" alt="' + escapeAttr(project.title) + '" loading="lazy">'
+      : "";
   }
 
-  if (project.media_url) {
-    return `<iframe src="${escapeAttr(project.media_url)}" allowfullscreen></iframe>`;
+  if (project.media_type === "embed" && mediaUrl) {
+    return '<iframe src="' + escapeAttr(mediaUrl) + '" title="' + escapeAttr(project.title || "Embedded project") + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   }
 
   return "";
@@ -401,8 +466,11 @@ function renderProjects() {
         ? p.title_ar
         : p.title;
 
-    const cover = p.cover_url
-      ? `<img src="${escapeAttr(p.cover_url)}" alt="${escapeAttr(title)}" loading="lazy">`
+    const coverUrl = safeHttpsUrl(
+      p.cover_url || (p.media_type === "image" ? p.media_url : "")
+    );
+    const cover = coverUrl
+      ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
       : `<span class="project-placeholder">M.</span>`;
 
     const play = ["youtube", "drive", "video"].includes(p.media_type)
@@ -451,6 +519,16 @@ function openProject(id) {
       ? p.description_ar
       : p.description;
 
+  const pdfUrls = Array.isArray(p.pdf_urls)
+    ? p.pdf_urls.filter(url => safeHttpsUrl(url))
+    : [];
+  const pdfMarkup = pdfUrls.length
+    ? `<div class="project-pdf-list"><h3>${language === "ar" ? "ملفات المشروع" : "Project files"}</h3><ul>${pdfUrls.map((url, index) => {
+        const fileName = decodeURIComponent((url.split("/").pop() || "").split("?")[0]);
+        return `<li><a href="${escapeAttr(url)}" target="_blank" rel="noopener" download>${escapeHtml(fileName || (language === "ar" ? `ملف PDF ${index + 1}` : `PDF file ${index + 1}`))}</a></li>`;
+      }).join("")}</ul></div>`
+    : "";
+
   dialogContent.innerHTML = `
     <div class="dialog-media">
       ${mediaMarkup(p)}
@@ -459,6 +537,7 @@ function openProject(id) {
       <span class="project-category">${categoryLabel(p.category)}</span>
       <h2>${escapeHtml(title || "")}</h2>
       <p>${escapeHtml(description || "")}</p>
+      ${pdfMarkup}
     </div>
   `;
 
