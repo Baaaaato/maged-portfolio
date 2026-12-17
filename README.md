@@ -7,9 +7,9 @@ A bilingual (Arabic / English), dark cinematic portfolio with a private Supabase
 - `admin.html`: private admin sign-in and project manager.
 - `styles.css`: responsive black and gold design.
 - `app.js`: public project listing, category filters, language switch, project viewer.
-- `admin.js`: sign-in, create/edit/delete projects.
+- `admin.js`: sign-in, project management, bilingual website text editor, contact/brand settings, skills editor, and PDF library manager.
 - `config.js`: Supabase URL, public anon/publishable key, and public contact details.
-- `supabase-schema.sql`: database tables, row-level security and media bucket policies.
+- `supabase-schema.sql`: database tables, row-level security, media bucket policies, editable site content, and PDF document library.
 
 ## Step 1 — Create the Supabase project
 1. Create a project at https://supabase.com/dashboard.
@@ -22,6 +22,12 @@ A bilingual (Arabic / English), dark cinematic portfolio with a private Supabase
 ## Database migration note (after these fixes)
 
 The current admin uploader stores files in the Supabase bucket named `maged-media`. The SQL file also creates the `site_settings` table used by the website customization panel. After the code changes are merged, open Supabase → SQL Editor and run the updated `supabase-schema.sql` file. It is designed to keep existing project rows and uploaded objects; it does not delete portfolio content. It replaces legacy media policies with administrator-checked policies for `maged-media`.
+
+## Flexible content and PDF documents
+
+The admin dashboard includes editable English and Arabic text for the navigation, hero labels, buttons, category filters, footer, PDF section, and other visible copy. The site name, logo, contact details, and skills can also be changed without editing code.
+
+PDF files can be uploaded from the admin dashboard (up to 50 MB each) and displayed in a public Documents section with view and download links. The migration adds the `portfolio_documents` table and its access policies while preserving existing projects and stored media.
 
 ## Step 2 — Create your private admin login
 1. In Supabase, open Authentication → Users.
