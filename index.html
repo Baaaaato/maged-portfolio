@@ -7,13 +7,16 @@
   <meta name="description" content="MAGED — Creative Visual Artist. Video editing, motion graphics, photography and graphic design.">
   <meta name="theme-color" content="#101010">
   <title>MAGED — Creative Visual Artist</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 
   <style>
     .site-logo {
+      display: none;
       max-width: 150px;
       max-height: 48px;
       width: auto;
@@ -26,13 +29,24 @@
       max-width: 130px;
       max-height: 42px;
     }
+
+    .wordmark img {
+      display: none;
+    }
+
+    .wordmark img[src]:not([src=""]) {
+      object-fit: contain;
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- HEADER -->
   <header class="site-header">
+
     <a class="wordmark" href="#home" aria-label="MAGED home">
-      <img id="headerLogo" class="site-logo" src="" alt="MAGED" hidden>
+      <img id="headerLogo" class="site-logo" alt="MAGED">
       <span id="headerWordmark">MAGED<span>.</span></span>
     </a>
 
@@ -42,41 +56,75 @@
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
 
-    <button class="language-switch" id="languageToggle" type="button">العربية</button>
+    <button class="language-switch" id="languageToggle" type="button">
+      العربية
+    </button>
+
   </header>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero section-shell" id="home">
+
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="eyebrow">CREATIVE VISUAL ARTIST</p>
-        <h1 data-i18n="heroTitle">Visual stories.<br><em>Lasting impact.</em></h1>
-        <p class="hero-description" data-i18n="heroDescription">I turn ideas into visual experiences through video, motion, design and photography.</p>
-        <a class="gold-button" href="#work" data-i18n="exploreWork">Explore my work <span>↗</span></a>
+        <p class="eyebrow" data-i18n="eyebrow">
+          CREATIVE VISUAL ARTIST
+        </p>
+
+        <h1 data-i18n="heroTitle">
+          Visual stories.<br><em>Lasting impact.</em>
+        </h1>
+
+        <p class="hero-description" data-i18n="heroDescription">
+          I turn ideas into visual experiences through video, motion, design and photography.
+        </p>
+
+        <a class="gold-button" href="#work" data-i18n="exploreWork">
+          Explore my work <span>↗</span>
+        </a>
       </div>
 
       <div class="hero-art" aria-label="Featured portfolio artwork">
         <div class="hero-art-glow"></div>
+
         <div class="hero-art-frame">
           <span class="frame-top">M / 01</span>
           <span class="frame-center">MAGED</span>
           <span class="frame-bottom">IDEAS IN MOTION</span>
         </div>
-        <span class="hero-side-note" data-i18n="heroSide">SELECTED CREATIVE WORK</span>
+
+        <span class="hero-side-note" data-i18n="heroSide">
+          SELECTED CREATIVE WORK
+        </span>
       </div>
 
       <div class="hero-footer">
         <span>01 — 04</span>
-        <span data-i18n="heroFooter">INDEPENDENT CREATIVE PORTFOLIO</span>
+        <span data-i18n="heroFooter">
+          INDEPENDENT CREATIVE PORTFOLIO
+        </span>
       </div>
+
     </section>
 
+    <!-- WORK -->
     <section class="work-section section-shell" id="work">
+
       <div class="section-heading">
         <div>
-          <p class="eyebrow" data-i18n="selectedWork">SELECTED WORK</p>
-          <h2 data-i18n="workTitle">A selection of <em>what I create.</em></h2>
+          <p class="eyebrow" data-i18n="selectedWork">
+            SELECTED WORK
+          </p>
+
+          <h2 data-i18n="workTitle">
+            A selection of <em>what I create.</em>
+          </h2>
         </div>
-        <p class="section-note" data-i18n="workNote">A growing collection of visual projects, crafted with purpose.</p>
+
+        <p class="section-note" data-i18n="workNote">
+          A growing collection of visual projects, crafted with purpose.
+        </p>
       </div>
 
       <div class="filters" id="filters">
@@ -88,17 +136,31 @@
       </div>
 
       <div class="project-grid" id="projectGrid">
-        <div class="empty-state" data-i18n="loading">Loading projects…</div>
+        <div class="empty-state" data-i18n="loading">
+          Loading projects…
+        </div>
       </div>
+
     </section>
 
+    <!-- ABOUT -->
     <section class="about-section section-shell" id="about">
+
       <div class="about-mark">M<span>.</span></div>
 
       <div class="about-copy">
-        <p class="eyebrow" data-i18n="aboutEyebrow">A LITTLE ABOUT ME</p>
-        <h2 data-i18n="aboutTitle">Creative thinking.<br><em>Visual execution.</em></h2>
-        <p data-i18n="aboutText">I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.</p>
+
+        <p class="eyebrow" data-i18n="aboutEyebrow">
+          A LITTLE ABOUT ME
+        </p>
+
+        <h2 data-i18n="aboutTitle">
+          Creative thinking.<br><em>Visual execution.</em>
+        </h2>
+
+        <p data-i18n="aboutText">
+          I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.
+        </p>
 
         <div class="skills-list">
           <span>Premiere Pro</span>
@@ -107,43 +169,79 @@
           <span>Illustrator</span>
           <span>Photography</span>
         </div>
+
       </div>
+
     </section>
 
-    <section class="contact-section section-shell">
-      <p class="eyebrow" data-i18n="contactEyebrow">HAVE A PROJECT IN MIND?</p>
-      <h2 data-i18n="contactTitle">Let’s create something <em>meaningful.</em></h2>
-      <p class="contact-note" data-i18n="contactNote">For collaborations, freelance projects or creative opportunities.</p>
+    <!-- CONTACT -->
+    <section class="contact-section section-shell" id="contact">
+
+      <p class="eyebrow" data-i18n="contactEyebrow">
+        HAVE A PROJECT IN MIND?
+      </p>
+
+      <h2 data-i18n="contactTitle">
+        Let’s create something <em>meaningful.</em>
+      </h2>
+
+      <p class="contact-note" data-i18n="contactNote">
+        For collaborations, freelance projects or creative opportunities.
+      </p>
 
       <div class="contact-actions">
+
         <a class="gold-button" id="contactEmail" href="mailto:baaaaato@gmail.com">
           <span data-i18n="getInTouch">Get in touch</span>
           <span>↗</span>
         </a>
 
-        <a class="contact-detail" id="contactPhone" href="tel:0567123941">0567123941</a>
+        <a class="contact-detail" id="contactPhone" href="tel:0567123941">
+          0567123941
+        </a>
 
-        <a class="contact-detail" id="contactWhatsApp" href="https://wa.me/971567123941" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="contact-detail" id="contactWhatsApp" href="https://wa.me/971567123941" target="_blank" rel="noopener">
+          WhatsApp ↗
+        </a>
+
       </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
+
     <a class="wordmark" href="#home" aria-label="MAGED home">
-      <img id="footerLogo" class="site-logo footer-logo" src="" alt="MAGED" hidden>
+      <img id="footerLogo" class="site-logo footer-logo" alt="MAGED">
       <span id="footerWordmark">MAGED<span>.</span></span>
     </a>
 
-    <span>© <span id="year"></span> MAGED. <span data-i18n="rights">All rights reserved.</span></span>
+    <span>
+      © <span id="year"></span> MAGED.
+      <span data-i18n="rights">All rights reserved.</span>
+    </span>
 
-    <a href="#home" data-i18n="backTop">Back to top ↑</a>
+    <a href="#home" data-i18n="backTop">
+      Back to top ↑
+    </a>
+
   </footer>
 
+  <!-- PROJECT DETAILS -->
   <dialog class="project-dialog" id="projectDialog">
-    <button class="dialog-close" id="dialogClose" aria-label="Close project">×</button>
+
+    <button class="dialog-close" id="dialogClose" aria-label="Close project">
+      ×
+    </button>
+
     <div id="dialogContent"></div>
+
   </dialog>
 
+  <!-- MAIN JAVASCRIPT -->
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
