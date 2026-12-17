@@ -5,10 +5,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
 const DEFAULT_COPY = {
- heroTitleEn:"Visual stories.\\nLasting impact.", heroTitleAr:"حكايات بصرية.\\nتأثير يدوم.",
+ heroTitleEn:"Visual stories.\nLasting impact.", heroTitleAr:"حكايات بصرية.\nتأثير يدوم.",
  heroDescriptionEn:"I turn ideas into visual experiences through video, motion, design and photography.",
  heroDescriptionAr:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
- aboutTitleEn:"Creative thinking.\\nVisual execution.", aboutTitleAr:"تفكير إبداعي.\\nتنفيذ بصري.",
+ aboutTitleEn:"Creative thinking.\nVisual execution.", aboutTitleAr:"تفكير إبداعي.\nتنفيذ بصري.",
  aboutTextEn:"I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.",
  aboutTextAr:"أنا مبدع بصري أعمل في مونتاج الفيديو والموشن جرافيك والتصميم الجرافيكي والتصوير الفوتوغرافي. أستمتع بتحويل الأفكار إلى قصص بصرية واضحة وجذابة تصل إلى الناس.",
  workTitleEn:"A selection of what I create.", workTitleAr:"نماذج من إبداعي.",
@@ -371,8 +371,14 @@ async function loadWebsiteSettings() {
     return;
   }
 
-  settingsData = data;\n  $("siteName").value = data.site_name || "MAGED";
-  const content = data.site_content || {};\n  $("backgroundType").value = content.background?.type || "none";\n  $("backgroundUrl").value = content.background?.url || "";\n  $("backgroundOverlay").value = content.background?.overlay ?? 55;\n  previewBackground(content.background || {});\n  renderPartners(content.partners || []);
+  settingsData = data;
+  $("siteName").value = data.site_name || "MAGED";
+  const content = data.site_content || {};
+  $("backgroundType").value = content.background?.type || "none";
+  $("backgroundUrl").value = content.background?.url || "";
+  $("backgroundOverlay").value = content.background?.overlay ?? 55;
+  previewBackground(content.background || {});
+  renderPartners(content.partners || []);
   renderCustomTextFields(data.site_content || {});
 
   $("heroTitleEn").value = data.hero_title_en || DEFAULT_COPY.heroTitleEn;
