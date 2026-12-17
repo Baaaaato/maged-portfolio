@@ -592,23 +592,33 @@ function renderProjects() {
 
     const mediaIcon = `<span class="media-type-mark" title="${escapeAttr(categoryLabel(p.category))}">${mediaTypeIcon(p.media_type)}</span>`;
 
+    const category = ["video", "motion", "design", "photo"].includes(p.category) ? p.category : "design";
+    const mediaType = ["youtube", "drive", "video", "image", "embed"].includes(p.media_type) ? p.media_type : "image";
+
     return `
-      <article class="project-card" data-id="${escapeAttr(p.id)}">
+      <article class="project-card" data-id="${escapeAttr(p.id)}" data-category="${category}" data-media-type="${mediaType}" role="button" tabindex="0" aria-label="${escapeAttr(title || "Untitled project")} — ${escapeAttr(t.openProject)}">
         <div class="project-thumb">
           ${cover}
           ${mediaIcon}
+          <span class="project-open-hint" aria-hidden="true">↗</span>
         </div>
         <div class="project-info">
           <span class="project-category">${categoryLabel(p.category)}</span>
           <h3>${escapeHtml(title || "Untitled project")}</h3>
+          <span class="project-view-link">${escapeHtml(t.openProject)} <span aria-hidden="true">↗</span></span>
         </div>
       </article>
     `;
   }).join("");
 
   grid.querySelectorAll(".project-card").forEach(card => {
-    card.addEventListener("click", () => {
-      openProject(card.dataset.id);
+    const activate = () => openProject(card.dataset.id);
+    card.addEventListener("click", activate);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activate();
+      }
     });
   });
 }
