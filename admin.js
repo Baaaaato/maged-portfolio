@@ -1,88 +1,418 @@
+
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
-const loginPanel = $("loginPanel"), dashboard = $("dashboard");
+const loginPanel = $("loginPanel");
+const dashboard = $("dashboard");
+
 let supabase = null;
 
-function status(id, message, isError=false) {
+function status(id, message, isError = false) {
   $(id).textContent = message;
   $(id).style.color = isError ? "#e08d7c" : "#c9a96e";
 }
+
 function configured() {
-  return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("YOUR_");
+  return SUPABASE_URL.startsWith("https://") &&
+    SUPABASE_ANON_KEY &&
+    !SUPABASE_ANON_KEY.includes("YOUR_");
 }
+
 function showDashboard(show) {
   loginPanel.classList.toggle("hidden", show);
   dashboard.classList.toggle("hidden", !show);
 }
+
 async function checkSession() {
   if (!configured()) {
-    status("loginStatus", "First connect Supabase by following README.md and editing config.js.", true);
+    status("loginStatus", "Supabase is not configured. Check config.js.", true);
     return;
   }
+
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  const {data:{session}} = await supabase.auth.getSession();
+
+  const { data: { session } } = await supabase.auth.getSession();
+
   if (session) {
-    const {data:admin,error} = await supabase.from("admin_users").select("user_id").eq("user_id", session.user.id).maybeSingle();
-    if (admin && !error) { showDashboard(true); await loadAdminProjects(); }
-    else { await supabase.auth.signOut(); status("loginStatus","This account is not authorized as an administrator.",true); }
+    const { data: admin, error } = await supabase
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    if (admin && !error) {
+      showDashboard(true);
+      await loadAdminProjects();
+    } else {
+      await supabase.auth.signOut();
+      status("loginStatus", "This account is not authorized as an administrator.", true);
+    }
   }
 }
+
+// Login
 $("loginButton").addEventListener("click", async () => {
-  if (!configured()) return status("loginStatus","Supabase is not configured yet. See README.md.",true);
-  if (!supabase) supabase = createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  status("loginStatus","Signing in…");
-  const {data,error} = await supabase.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
-  if (error) return status("loginStatus",error.message,true);
-  const {data:admin,error:adminError} = await supabase.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();
+  if (!configured()) {
+    return status("loginStatus", "Supabase is not configured.", true);
+  }
+
+  if (!supabase) {
+    supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+
+  status("loginStatus", "Signing in…");
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: $("loginEmail").value.trim(),
+    password: $("loginPassword").value
+  });
+
+  if (error) {
+    return status("loginStatus", error.message, true);
+  }
+
+  const { data: admin, error: adminError } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
+
   if (!admin || adminError) {
     await supabase.auth.signOut();
-    return status("loginStatus","Signed in, but this account is not on the admin allow-list.",true);
+    return status("loginStatus", "This account is not authorized as an administrator.", true);
   }
-  showDashboard(true); await loadAdminProjects();
-});
-$("logoutButton").addEventListener("click", async()=>{await supabase.auth.signOut();showDashboard(false);status("loginStatus","You have signed out.");});
-function resetForm(){$("projectForm").reset();$("projectId").value="";$("sortOrder").value="0";$("published").checked=true;$("saveButton").textContent="Save project";}
-$("resetButton").addEventListener("click",resetForm);
 
-$("projectForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!supabase)return;
-  const id=$("projectId").value;
-  const payload={
-    title:$("title").value.trim(),title_ar:$("titleAr").value.trim(),
-    category:$("category").value,media_type:$("mediaType").value,
-    media_url:$("mediaUrl").value.trim(),cover_url:$("coverUrl").value.trim(),
-    description:$("description").value.trim(),description_ar:$("descriptionAr").value.trim(),
-    sort_order:Number($("sortOrder").value)||0,published:$("published").checked
-  };
-  status("formStatus","Saving…");
-  const result=id?await supabase.from("projects").update(payload).eq("id",id):await supabase.from("projects").insert(payload);
-  if(result.error)return status("formStatus",result.error.message,true);
-  status("formStatus","Project saved successfully.");
-  resetForm();await loadAdminProjects();
+  showDashboard(true);
+  await loadAdminProjects();
 });
-async function loadAdminProjects(){
-  const {data,error}=await supabase.from("projects").select("*").order("sort_order").order("created_at",{ascending:false});
-  if(error){$("adminProjectList").textContent=error.message;return;}
-  if(!data.length){$("adminProjectList").textContent="No projects yet. Add your first project above.";return;}
-  $("adminProjectList").innerHTML=data.map(p=>`<div class="admin-row"><div><strong>${safe(p.title)}</strong><small>${safe(p.category)} · ${p.published?"Published":"Draft"}</small></div><div class="admin-actions"><button class="admin-button secondary" data-edit="${p.id}">Edit</button><button class="admin-button danger" data-delete="${p.id}">Delete</button></div></div>`).join("");
-  $("adminProjectList").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editProject(data.find(p=>String(p.id)===b.dataset.edit))));
-  $("adminProjectList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteProject(b.dataset.delete)));
+
+// Logout
+$("logoutButton").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  showDashboard(false);
+  status("loginStatus", "You have signed out.");
+});
+
+// Preview files
+function previewFile(inputId, previewId) {
+  $(inputId).addEventListener("change", () => {
+    const file = $(inputId).files[0];
+    const preview = $(previewId);
+
+    preview.innerHTML = "";
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    if (file.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = url;
+      img.className = "upload-preview";
+      img.alt = "File preview";
+      preview.appendChild(img);
+    } else if (file.type.startsWith("video/")) {
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      video.className = "upload-preview";
+      preview.appendChild(video);
+    }
+  });
 }
-function safe(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function editProject(p){
-  $("projectId").value=p.id;$("title").value=p.title||"";$("titleAr").value=p.title_ar||"";
-  $("category").value=p.category;$("mediaType").value=p.media_type;$("mediaUrl").value=p.media_url||"";
-  $("coverUrl").value=p.cover_url||"";$("description").value=p.description||"";$("descriptionAr").value=p.description_ar||"";
-  $("sortOrder").value=p.sort_order||0;$("published").checked=!!p.published;$("saveButton").textContent="Update project";
-  window.scrollTo({top:0,behavior:"smooth"});
+
+previewFile("mediaFile", "mediaPreview");
+previewFile("coverFile", "coverPreview");
+
+// Upload directly to Supabase Storage with progress tracking
+async function uploadFile(file, progressId, statusId) {
+  if (!file) return null;
+
+  const MAX_SIZE = 50 * 1024 * 1024;
+
+  if (file.size > MAX_SIZE) {
+    throw new Error("File exceeds the 50 MB upload limit.");
+  }
+
+  const { data: { session }, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError || !session) {
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+
+  const safeName = file.name
+    .normalize("NFKD")
+    .replace(/[^a-zA-Z0-9._-]/g, "-")
+    .replace(/-+/g, "-");
+
+  const filePath = `${session.user.id}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+  const bucket = "maged-media";
+
+  const encodedPath = filePath
+    .split("/")
+    .map(encodeURIComponent)
+    .join("/");
+
+  const endpoint =
+    `${SUPABASE_URL}/storage/v1/object/${bucket}/${encodedPath}`;
+
+  const progress = $(progressId);
+  progress.classList.remove("hidden");
+  progress.value = 0;
+
+  status(statusId, "Uploading…");
+
+  const publicUrl = await new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("POST", endpoint);
+    xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
+    xhr.setRequestHeader("Authorization", `Bearer ${session.access_token}`);
+    xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+    xhr.setRequestHeader("x-upsert", "false");
+
+    xhr.upload.addEventListener("progress", event => {
+      if (event.lengthComputable) {
+        const percent = Math.round((event.loaded / event.total) * 100);
+        progress.value = percent;
+        status(statusId, `Uploading… ${percent}%`);
+      }
+    });
+
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        const { data } = supabase.storage
+          .from(bucket)
+          .getPublicUrl(filePath);
+
+        progress.value = 100;
+        status(statusId, "Upload completed successfully.");
+        resolve(data.publicUrl);
+      } else {
+        let message = `Upload failed (${xhr.status}).`;
+
+        try {
+          const response = JSON.parse(xhr.responseText);
+          message = response.message || response.error || message;
+        } catch {}
+
+        reject(new Error(message));
+      }
+    };
+
+    xhr.onerror = () => reject(new Error("Network error during upload."));
+    xhr.onabort = () => reject(new Error("Upload cancelled."));
+
+    xhr.send(file);
+  });
+
+  return publicUrl;
 }
-async function deleteProject(id){
-  if(!confirm("Delete this project permanently?"))return;
-  const {error}=await supabase.from("projects").delete().eq("id",id);
-  if(error)status("formStatus",error.message,true);else status("formStatus","Project deleted.");
+
+// Clear form
+function resetForm() {
+  $("projectForm").reset();
+
+  $("projectId").value = "";
+  $("sortOrder").value = "0";
+  $("published").checked = true;
+  $("saveButton").textContent = "Save project";
+
+  $("mediaPreview").innerHTML = "";
+  $("coverPreview").innerHTML = "";
+
+  $("mediaProgress").classList.add("hidden");
+  $("coverProgress").classList.add("hidden");
+
+  status("mediaUploadStatus", "");
+  status("coverUploadStatus", "");
+}
+
+$("resetButton").addEventListener("click", resetForm);
+
+// Save project and upload selected files
+$("projectForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!supabase) return;
+
+  const saveButton = $("saveButton");
+  saveButton.disabled = true;
+
+  try {
+    let mediaUrl = $("mediaUrl").value.trim();
+    let coverUrl = $("coverUrl").value.trim();
+
+    const mediaFile = $("mediaFile").files[0];
+    const coverFile = $("coverFile").files[0];
+
+    // Upload main media
+    if (mediaFile) {
+      if (!mediaFile.type.startsWith("image/") &&
+          !mediaFile.type.startsWith("video/")) {
+        throw new Error("Choose a valid image or video file.");
+      }
+
+      mediaUrl = await uploadFile(
+        mediaFile,
+        "mediaProgress",
+        "mediaUploadStatus"
+      );
+
+      $("mediaUrl").value = mediaUrl;
+
+      $("mediaType").value = mediaFile.type.startsWith("image/")
+        ? "image"
+        : "video";
+    }
+
+    // Upload cover image
+    if (coverFile) {
+      if (!coverFile.type.startsWith("image/")) {
+        throw new Error("Cover file must be an image.");
+      }
+
+      coverUrl = await uploadFile(
+        coverFile,
+        "coverProgress",
+        "coverUploadStatus"
+      );
+
+      $("coverUrl").value = coverUrl;
+    }
+
+    const id = $("projectId").value;
+
+    const payload = {
+      title: $("title").value.trim(),
+      title_ar: $("titleAr").value.trim(),
+      category: $("category").value,
+      media_type: $("mediaType").value,
+      media_url: mediaUrl,
+      cover_url: coverUrl,
+      description: $("description").value.trim(),
+      description_ar: $("descriptionAr").value.trim(),
+      sort_order: Number($("sortOrder").value) || 0,
+      published: $("published").checked
+    };
+
+    if (!payload.title) {
+      throw new Error("Project title is required.");
+    }
+
+    if (!payload.media_url) {
+      throw new Error("Upload a file or enter a media URL.");
+    }
+
+    status("formStatus", "Saving project…");
+
+    const result = id
+      ? await supabase.from("projects").update(payload).eq("id", id)
+      : await supabase.from("projects").insert(payload);
+
+    if (result.error) throw result.error;
+
+    status("formStatus", "Project saved successfully.");
+
+    resetForm();
+    await loadAdminProjects();
+
+  } catch (error) {
+    status("formStatus", error.message || "Something went wrong.", true);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+// Load projects
+async function loadAdminProjects() {
+  const { data, error } = await supabase
+    .from("projects")
+    .select("*")
+    .order("sort_order")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("adminProjectList").textContent = error.message;
+    return;
+  }
+
+  if (!data.length) {
+    $("adminProjectList").textContent = "No projects yet. Add your first project above.";
+    return;
+  }
+
+  $("adminProjectList").innerHTML = data.map(project => `
+    <div class="admin-row">
+      <div>
+        <strong>${safe(project.title)}</strong>
+        <small>${safe(project.category)} · ${project.published ? "Published" : "Draft"}</small>
+      </div>
+      <div class="admin-actions">
+        <button class="admin-button secondary" data-edit="${safe(project.id)}">Edit</button>
+        <button class="admin-button danger" data-delete="${safe(project.id)}">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  $("adminProjectList").querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => {
+      editProject(data.find(project => String(project.id) === button.dataset.edit));
+    });
+  });
+
+  $("adminProjectList").querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteProject(button.dataset.delete));
+  });
+}
+
+function safe(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+// Edit project
+function editProject(project) {
+  $("projectId").value = project.id;
+  $("title").value = project.title || "";
+  $("titleAr").value = project.title_ar || "";
+  $("category").value = project.category;
+  $("mediaType").value = project.media_type;
+  $("mediaUrl").value = project.media_url || "";
+  $("coverUrl").value = project.cover_url || "";
+  $("description").value = project.description || "";
+  $("descriptionAr").value = project.description_ar || "";
+  $("sortOrder").value = project.sort_order || 0;
+  $("published").checked = !!project.published;
+
+  $("saveButton").textContent = "Update project";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Delete project
+async function deleteProject(id) {
+  if (!confirm("Delete this project permanently?")) return;
+
+  const { error } = await supabase
+    .from("projects")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    status("formStatus", error.message, true);
+  } else {
+    status("formStatus", "Project deleted.");
+  }
+
   await loadAdminProjects();
 }
+
 checkSession();
