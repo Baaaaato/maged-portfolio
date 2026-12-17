@@ -106,6 +106,12 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 
         <form id="settingsForm" class="admin-form">
 
+          <h3 class="settings-heading">Website Identity</h3>
+
+          <label>Website name
+            <input id="siteName" maxlength="80" placeholder="MAGED">
+          </label>
+
           <h3 class="settings-heading">Website Logo</h3>
 
           <div class="wide upload-box">
@@ -123,6 +129,10 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
               <input id="logoUrl" placeholder="Logo image URL">
             </label>
           </div>
+
+          <h3 class="settings-heading">Other Website Texts — Editable in Both Languages</h3>
+          <p class="hint wide">Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.</p>
+          <div id="customTextFields" class="wide admin-form"></div>
 
           <h3 class="settings-heading">Hero Section — Main Header</h3>
 
@@ -277,6 +287,17 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <label class="wide">Cover image URL (optional)
             <input id="coverUrl" placeholder="Paste image URL">
           </label>
+
+          <div class="wide upload-box">
+            <label>Attach PDF files (optional, multiple files allowed)
+              <input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
+            </label>
+            <p class="upload-note">PDF documents will appear with this project. Maximum 50 MB per file.</p>
+            <input id="pdfUrls" type="hidden" value="[]">
+            <div id="pdfList" class="admin-list"></div>
+            <progress id="pdfProgress" class="upload-progress hidden" max="100" value="0"></progress>
+            <p id="pdfUploadStatus" class="status"></p>
+          </div>
 
           <label>Description (English)
             <textarea id="description"></textarea>
