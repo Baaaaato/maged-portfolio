@@ -422,3 +422,53 @@ button:focus-visible,a:focus-visible,article:focus-visible{outline:2px solid var
   .project-view-link{margin-top:12px}
   .project-open-hint{opacity:1;transform:none;width:32px;height:32px}
 }
+
+
+/* Image zoom controls inside project detail view */
+.image-zoom-stage{
+  position:relative;width:100%;height:100%;min-height:240px;
+  overflow:hidden;background:#080909;display:grid;place-items:center;
+  touch-action:pan-y;
+}
+.image-zoom-stage>img{
+  display:block;max-width:100%;max-height:min(72vh,760px);
+  width:auto;height:auto;object-fit:contain;
+  transform:scale(1);transform-origin:center center;
+  transition:transform .22s ease;cursor:zoom-in;
+  will-change:transform;
+}
+.image-zoom-stage.is-zoomed>img{cursor:zoom-out}
+.image-zoom-controls{
+  position:absolute;z-index:5;top:14px;right:14px;
+  display:flex;gap:6px;padding:6px;border:1px solid rgba(223,193,138,.25);
+  border-radius:999px;background:rgba(8,10,10,.78);
+  backdrop-filter:blur(12px);
+}
+.image-zoom-controls button{
+  display:grid;place-items:center;width:36px;height:36px;
+  border:1px solid rgba(223,193,138,.3);border-radius:50%;
+  background:rgba(255,255,255,.045);color:var(--gold-light);
+  font:inherit;font-size:1.15rem;line-height:1;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,opacity .2s ease;
+}
+.image-zoom-controls button:hover:not(:disabled){
+  background:rgba(198,164,106,.18);border-color:var(--gold-light);
+}
+.image-zoom-controls button:disabled{opacity:.3;cursor:not-allowed}
+.image-zoom-hint{
+  position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);
+  padding:6px 11px;border-radius:30px;background:rgba(0,0,0,.62);
+  color:rgba(255,255,255,.72);font-size:.68rem;white-space:nowrap;
+  pointer-events:none;opacity:0;transition:opacity .25s ease;
+}
+.image-zoom-stage:hover .image-zoom-hint{opacity:1}
+[dir=rtl] .image-zoom-controls{right:auto;left:14px}
+@media(max-width:620px){
+  .image-zoom-controls{top:9px;right:9px;gap:4px;padding:4px}
+  .image-zoom-controls button{width:33px;height:33px}
+  [dir=rtl] .image-zoom-controls{right:auto;left:9px}
+  .image-zoom-stage>img{max-height:68vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .image-zoom-stage>img,.image-zoom-controls button,.image-zoom-hint{transition:none}
+}
