@@ -6,3 +6,17 @@
 .contact-actions{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
 .contact-detail{color:var(--gold2);border-bottom:1px solid #75613e;padding:8px 2px;font-size:.85rem}
 .contact-detail:hover{color:#fff}
+
+
+/* PDF documents section */
+.documents-section{padding-top:100px;padding-bottom:110px;background:#101010}
+.documents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:38px}
+.document-card{display:flex;align-items:center;gap:18px;padding:22px;background:#191919;border:1px solid #34312b;min-width:0}
+.document-icon{width:58px;height:68px;flex:0 0 58px;display:grid;place-items:center;background:#30271b;border:1px solid #8a6c3d;color:#e1c58f;font-weight:700;letter-spacing:.08em}
+.document-copy{min-width:0;flex:1}
+.document-copy h3{font-family:var(--serif);font-size:1.15rem;font-weight:500;margin:0 0 5px;overflow-wrap:anywhere}
+.document-copy p{color:var(--muted);font-size:.82rem;margin:0}
+.document-actions{display:flex;gap:8px;flex-wrap:wrap}
+.document-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;background:var(--gold);color:#17130d;font-size:.72rem;font-weight:700;white-space:nowrap}
+.document-link.secondary{background:transparent;color:var(--gold2);border:1px solid #665333}
+@media(max-width:760px){.documents-grid{grid-template-columns:1fr}.document-card{align-items:flex-start;flex-wrap:wrap}.document-actions{width:100%}.document-actions a{flex:1}}
