@@ -5,10 +5,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
 const DEFAULT_COPY = {
- heroTitleEn:"Visual stories.\nLasting impact.", heroTitleAr:"حكايات بصرية.\nتأثير يدوم.",
+ heroTitleEn:"Visual stories.<br><em>Lasting impact.</em>", heroTitleAr:"حكايات بصرية.<br><em>تأثير يدوم.</em>",
  heroDescriptionEn:"I turn ideas into visual experiences through video, motion, design and photography.",
  heroDescriptionAr:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
- aboutTitleEn:"Creative thinking.\nVisual execution.", aboutTitleAr:"تفكير إبداعي.\nتنفيذ بصري.",
+ aboutTitleEn:"Creative thinking.<br><em>Visual execution.</em>", aboutTitleAr:"تفكير إبداعي.<br><em>تنفيذ بصري.</em>",
  aboutTextEn:"I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.",
  aboutTextAr:"أنا مبدع بصري أعمل في مونتاج الفيديو والموشن جرافيك والتصميم الجرافيكي والتصوير الفوتوغرافي. أستمتع بتحويل الأفكار إلى قصص بصرية واضحة وجذابة تصل إلى الناس.",
  workTitleEn:"A selection of <em>what I create.</em>", workTitleAr:"نماذج من <em>إبداعي.</em>",
@@ -482,7 +482,8 @@ $("settingsForm").addEventListener("submit", async event => {
     $("logoFile").value = "";
     showLogoPreview(logoUrl);
 
-    settingsData = { ...(settingsData || {}), ...payload };\n    status("settingsStatus", "Website settings saved successfully.");
+    settingsData = { ...(settingsData || {}), ...payload };
+    status("settingsStatus", "Website settings saved successfully.");
 
   } catch (error) {
     status("settingsStatus", error.message || "Could not save settings.", true);
