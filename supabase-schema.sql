@@ -177,6 +177,60 @@ using (bucket_id = 'maged-media' and exists (
   select 1 from public.admin_users a where a.user_id = auth.uid()
 ));
 
+
+-- Flexible site identity, editable copy, contact details, and skills.
+alter table public.site_settings add column if not exists brand_name_en text default 'MAGED';
+alter table public.site_settings add column if not exists brand_name_ar text default 'ماجد';
+alter table public.site_settings add column if not exists text_content_en jsonb not null default '{}'::jsonb;
+alter table public.site_settings add column if not exists text_content_ar jsonb not null default '{}'::jsonb;
+alter table public.site_settings add column if not exists skills_en jsonb not null default '["Premiere Pro","After Effects","Photoshop","Illustrator","Photography"]'::jsonb;
+alter table public.site_settings add column if not exists skills_ar jsonb not null default '["Premiere Pro","After Effects","Photoshop","Illustrator","التصوير"]'::jsonb;
+alter table public.site_settings add column if not exists contact_email text default '';
+alter table public.site_settings add column if not exists contact_phone text default '';
+alter table public.site_settings add column if not exists whatsapp_phone text default '';
+
+-- Standalone PDF documents shown in a dedicated public portfolio section.
+create table if not exists public.portfolio_documents (
+  id uuid primary key default gen_random_uuid(),
+  title_en text not null default '',
+  title_ar text default '',
+  description_en text default '',
+  description_ar text default '',
+  file_url text not null,
+  file_name text default '',
+  sort_order integer not null default 0,
+  published boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.portfolio_documents enable row level security;
+
+drop policy if exists "Public can view published portfolio documents" on public.portfolio_documents;
+create policy "Public can view published portfolio documents"
+on public.portfolio_documents for select to anon, authenticated
+using (published = true or exists (
+  select 1 from public.admin_users a where a.user_id = auth.uid()
+));
+
+drop policy if exists "Admins can insert portfolio documents" on public.portfolio_documents;
+create policy "Admins can insert portfolio documents"
+on public.portfolio_documents for insert to authenticated
+with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+
+drop policy if exists "Admins can update portfolio documents" on public.portfolio_documents;
+create policy "Admins can update portfolio documents"
+on public.portfolio_documents for update to authenticated
+using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
+with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+
+drop policy if exists "Admins can delete portfolio documents" on public.portfolio_documents;
+create policy "Admins can delete portfolio documents"
+on public.portfolio_documents for delete to authenticated
+using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+
+grant select on public.portfolio_documents to anon, authenticated;
+grant insert, update, delete on public.portfolio_documents to authenticated;
+
 -- Admin setup:
 -- 1) Create your user in Supabase Authentication > Users.
 -- 2) Copy the user's UUID.

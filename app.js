@@ -14,8 +14,8 @@ import {
 
 const translations = {
   en: {
-    navWork:"Work", navAbout:"About", navContact:"Contact",
-    eyebrow:"CREATIVE VISUAL ARTIST",
+    navWork:"Work", navDocuments:"Documents", navAbout:"About", navContact:"Contact",
+    eyebrow:"CREATIVE VISUAL ARTIST", frameTop:"M / 01", frameBottom:"IDEAS IN MOTION", heroCount:"01 — 04", whatsappLabel:"WhatsApp ↗", documentsEyebrow:"DOCUMENTS & DOWNLOADS", documentsTitle:"Profiles, CVs <em>& documents.</em>", documentsNote:"Useful documents available to view or download.", documentsLoading:"Loading documents…", documentsEmpty:"No documents available yet.", documentsView:"View PDF", documentsDownload:"Download PDF",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
     exploreWork:"Explore my work",
@@ -45,8 +45,8 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل",
-    eyebrow:"مبدع بصري",
+    navWork:"الأعمال", navDocuments:"الملفات", navAbout:"من أنا", navContact:"تواصل",
+    eyebrow:"مبدع بصري", frameTop:"م / 01", frameBottom:"أفكار تتحرك", heroCount:"٠١ — ٠٤", whatsappLabel:"واتساب ↗", documentsEyebrow:"ملفات ومستندات", documentsTitle:"السيرة الذاتية <em>والملفات.</em>", documentsNote:"ملفات يمكنك معاينتها أو تحميلها.", documentsLoading:"جاري تحميل الملفات…", documentsEmpty:"لا توجد ملفات متاحة حالياً.", documentsView:"عرض PDF", documentsDownload:"تحميل PDF",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
     exploreWork:"استكشف أعمالي",
@@ -136,8 +136,10 @@ function getWebsiteText(settingKey, translationKey) {
   if (!websiteSettings) return fallback;
 
   const suffix = language === "ar" ? "ar" : "en";
+  const content = websiteSettings[`text_content_${suffix}`] || {};
+  const flexibleValue = content[translationKey];
+  if (flexibleValue !== undefined && String(flexibleValue).trim()) return flexibleValue;
   const value = websiteSettings[`${settingKey}_${suffix}`];
-
   return value && String(value).trim() ? value : fallback;
 }
 
@@ -213,7 +215,7 @@ function applyLogo(logoUrl) {
 
     if (logoUrl && String(logoUrl).trim()) {
       image.src = logoUrl;
-      image.alt = "MAGED Logo";
+      image.alt = (language === "ar" ? (websiteSettings?.brand_name_ar || "ماجد") : (websiteSettings?.brand_name_en || "MAGED")) + " logo";
       image.style.display = "block";
 
       if (wordmark) wordmark.style.display = "none";
@@ -246,6 +248,8 @@ async function loadWebsiteSettings() {
 
   if (data) {
     websiteSettings = data;
+    Object.assign(translations.en, data.text_content_en || {});
+    Object.assign(translations.ar, data.text_content_ar || {});
     applyLanguage();
   }
 }
@@ -256,6 +260,20 @@ async function loadWebsiteSettings() {
 
 function applyLanguage() {
   const t = translations[language];
+
+  const brandName = language === "ar"
+    ? (websiteSettings?.brand_name_ar || "ماجد")
+    : (websiteSettings?.brand_name_en || "MAGED");
+  ["headerWordmark", "footerWordmark"].forEach(id => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = brandName + ".";
+  });
+  document.querySelectorAll(".frame-center").forEach(node => {
+    node.textContent = brandName;
+  });
+  const aboutMark = document.querySelector(".about-mark");
+  if (aboutMark) aboutMark.firstChild.textContent = brandName.charAt(0);
+  document.title = brandName + " — " + (language === "ar" ? "معرض الأعمال" : "Creative Portfolio");
 
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
@@ -271,7 +289,7 @@ function applyLanguage() {
     const key = el.dataset.i18n;
 
     if (t[key] !== undefined) {
-      el.innerHTML = t[key];
+      el.innerHTML = safeRichText(t[key]);
     }
   });
 
@@ -281,24 +299,27 @@ function applyLanguage() {
   const emailLink = document.querySelector("#contactEmail");
   const phoneLink = document.querySelector("#contactPhone");
   const whatsappLink = document.querySelector("#contactWhatsApp");
+  const contactEmail = websiteSettings?.contact_email || CONTACT_EMAIL;
+  const contactPhone = websiteSettings?.contact_phone || CONTACT_PHONE;
+  const whatsappPhone = websiteSettings?.whatsapp_phone || WHATSAPP_PHONE;
 
   if (emailLink) {
-    emailLink.href = CONTACT_EMAIL
-      ? `mailto:${CONTACT_EMAIL}`
+    emailLink.href = contactEmail
+      ? `mailto:${contactEmail}`
       : "#contact";
   }
 
   if (phoneLink) {
-    phoneLink.href = CONTACT_PHONE
-      ? `tel:${CONTACT_PHONE}`
+    phoneLink.href = contactPhone
+      ? `tel:${contactPhone}`
       : "#contact";
 
-    phoneLink.textContent = CONTACT_PHONE || "";
+    phoneLink.textContent = contactPhone || "";
   }
 
   if (whatsappLink) {
-    whatsappLink.href = WHATSAPP_PHONE
-      ? `https://wa.me/${WHATSAPP_PHONE}`
+    whatsappLink.href = whatsappPhone
+      ? `https://wa.me/${String(whatsappPhone).replace(/\\D/g, "")}`
       : "#contact";
   }
 
@@ -309,6 +330,18 @@ function applyLanguage() {
   }
 
   renderProjects();
+  renderDocuments();
+  renderSkills();
+}
+
+function renderSkills() {
+  const list = document.getElementById("skillsList");
+  if (!list) return;
+  const values = language === "ar"
+    ? (websiteSettings?.skills_ar || ["Premiere Pro","After Effects","Photoshop","Illustrator","التصوير"])
+    : (websiteSettings?.skills_en || ["Premiere Pro","After Effects","Photoshop","Illustrator","Photography"]);
+  list.innerHTML = (Array.isArray(values) ? values : [])
+    .map(value => "<span>" + escapeHtml(value) + "</span>").join("");
 }
 
 document.querySelector("#languageToggle")?.addEventListener("click", () => {
@@ -527,6 +560,53 @@ document.querySelectorAll(".filter-button").forEach(btn => {
   });
 });
 
+
+/* =========================
+   PDF DOCUMENTS
+========================= */
+
+function renderDocuments() {
+  const container = document.getElementById("documentsGrid");
+  if (!container) return;
+  const docs = window.magedDocuments || [];
+  const t = translations[language];
+  if (!docs.length) {
+    container.innerHTML = '<div class="empty-state">' + escapeHtml(t.documentsEmpty) + '</div>';
+    return;
+  }
+  container.innerHTML = docs.map(doc => {
+    const title = language === "ar" && doc.title_ar ? doc.title_ar : doc.title_en;
+    const description = language === "ar" && doc.description_ar ? doc.description_ar : doc.description_en;
+    const url = safeHttpsUrl(doc.file_url || "");
+    if (!url) return "";
+    const downloadName = (doc.file_name || (title || "document") + ".pdf").replace(/[\r\n"]/g, "");
+    const downloadUrl = url + (url.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(downloadName);
+    return `<article class="document-card">
+      <div class="document-icon">PDF</div>
+      <div class="document-copy"><h3>${escapeHtml(title || doc.file_name || "PDF document")}</h3>
+      <p>${escapeHtml(description || "")}</p></div>
+      <div class="document-actions">
+        <a class="document-link" href="${escapeAttr(url)}" target="_blank" rel="noopener">${escapeHtml(t.documentsView)}</a>
+        <a class="document-link secondary" href="${escapeAttr(downloadUrl)}" rel="noopener">${escapeHtml(t.documentsDownload)}</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+async function loadDocuments() {
+  window.magedDocuments = [];
+  if (!supabase) return renderDocuments();
+  const { data, error } = await supabase
+    .from("portfolio_documents")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (!error && data) window.magedDocuments = data;
+  else console.warn("Could not load PDF documents:", error?.message);
+  renderDocuments();
+}
+
 /* =========================
    LOAD PROJECTS
 ========================= */
@@ -567,3 +647,4 @@ if (supabase) {
 }
 
 loadProjects();
+loadDocuments();

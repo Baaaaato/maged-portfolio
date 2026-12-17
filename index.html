@@ -52,6 +52,7 @@
 
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#work" data-i18n="navWork">Work</a>
+      <a href="#documents" data-i18n="navDocuments">Documents</a>
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
@@ -89,9 +90,9 @@
         <div class="hero-art-glow"></div>
 
         <div class="hero-art-frame">
-          <span class="frame-top">M / 01</span>
+          <span class="frame-top" data-i18n="frameTop">M / 01</span>
           <span class="frame-center">MAGED</span>
-          <span class="frame-bottom">IDEAS IN MOTION</span>
+          <span class="frame-bottom" data-i18n="frameBottom">IDEAS IN MOTION</span>
         </div>
 
         <span class="hero-side-note" data-i18n="heroSide">
@@ -100,7 +101,7 @@
       </div>
 
       <div class="hero-footer">
-        <span>01 — 04</span>
+        <span data-i18n="heroCount">01 — 04</span>
         <span data-i18n="heroFooter">
           INDEPENDENT CREATIVE PORTFOLIO
         </span>
@@ -143,6 +144,21 @@
 
     </section>
 
+
+    <!-- DOCUMENTS -->
+    <section class="documents-section section-shell" id="documents">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="documentsEyebrow">DOCUMENTS & DOWNLOADS</p>
+          <h2 data-i18n="documentsTitle">Profiles, CVs <em>& documents.</em></h2>
+        </div>
+        <p class="section-note" data-i18n="documentsNote">Useful documents available to view or download.</p>
+      </div>
+      <div class="documents-grid" id="documentsGrid">
+        <div class="empty-state" data-i18n="documentsLoading">Loading documents…</div>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section class="about-section section-shell" id="about">
 
@@ -162,7 +178,7 @@
           I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.
         </p>
 
-        <div class="skills-list">
+        <div class="skills-list" id="skillsList">
           <span>Premiere Pro</span>
           <span>After Effects</span>
           <span>Photoshop</span>
@@ -201,7 +217,7 @@
         </a>
 
         <a class="contact-detail" id="contactWhatsApp" href="https://wa.me/971567123941" target="_blank" rel="noopener">
-          WhatsApp ↗
+          <span data-i18n="whatsappLabel">WhatsApp ↗</span>
         </a>
 
       </div>
