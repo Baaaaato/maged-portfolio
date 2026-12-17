@@ -15,7 +15,7 @@ import {
 const translations = {
   en: {
     navWork:"Work", navDocuments:"Documents", navAbout:"About", navContact:"Contact",
-    eyebrow:"CREATIVE VISUAL ARTIST", frameTop:"M / 01", frameBottom:"IDEAS IN MOTION", documentsEyebrow:"DOCUMENTS & DOWNLOADS", documentsTitle:"Profiles, CVs <em>& documents.</em>", documentsNote:"Useful documents available to view or download.", documentsLoading:"Loading documents…", documentsEmpty:"No documents available yet.", documentsView:"View PDF", documentsDownload:"Download PDF",
+    eyebrow:"CREATIVE VISUAL ARTIST", frameTop:"M / 01", frameBottom:"IDEAS IN MOTION", heroCount:"01 — 04", whatsappLabel:"WhatsApp ↗", documentsEyebrow:"DOCUMENTS & DOWNLOADS", documentsTitle:"Profiles, CVs <em>& documents.</em>", documentsNote:"Useful documents available to view or download.", documentsLoading:"Loading documents…", documentsEmpty:"No documents available yet.", documentsView:"View PDF", documentsDownload:"Download PDF",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
     exploreWork:"Explore my work",
@@ -46,7 +46,7 @@ const translations = {
 
   ar: {
     navWork:"الأعمال", navDocuments:"الملفات", navAbout:"من أنا", navContact:"تواصل",
-    eyebrow:"مبدع بصري", frameTop:"م / 01", frameBottom:"أفكار تتحرك", documentsEyebrow:"ملفات ومستندات", documentsTitle:"السيرة الذاتية <em>والملفات.</em>", documentsNote:"ملفات يمكنك معاينتها أو تحميلها.", documentsLoading:"جاري تحميل الملفات…", documentsEmpty:"لا توجد ملفات متاحة حالياً.", documentsView:"عرض PDF", documentsDownload:"تحميل PDF",
+    eyebrow:"مبدع بصري", frameTop:"م / 01", frameBottom:"أفكار تتحرك", heroCount:"٠١ — ٠٤", whatsappLabel:"واتساب ↗", documentsEyebrow:"ملفات ومستندات", documentsTitle:"السيرة الذاتية <em>والملفات.</em>", documentsNote:"ملفات يمكنك معاينتها أو تحميلها.", documentsLoading:"جاري تحميل الملفات…", documentsEmpty:"لا توجد ملفات متاحة حالياً.", documentsView:"عرض PDF", documentsDownload:"تحميل PDF",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
     exploreWork:"استكشف أعمالي",
