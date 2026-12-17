@@ -3,6 +3,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
+const MEDIA_BUCKET = "maged-media";
 const loginPanel = $("loginPanel");
 const dashboard = $("dashboard");
 
@@ -187,7 +188,7 @@ async function uploadFile(file, progressId, statusId) {
     .replace(/-+/g, "-");
 
   const filePath = `${session.user.id}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
-  const bucket = "maged-media";
+  const bucket = MEDIA_BUCKET;
 
   const encodedPath = filePath
     .split("/")
