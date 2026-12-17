@@ -44,6 +44,7 @@ async function checkSession() {
     if (admin && !error) {
       showDashboard(true);
       await loadAdminProjects();
+      await loadWebsiteSettings();
     } else {
       await supabase.auth.signOut();
       status("loginStatus", "This account is not authorized as an administrator.", true);
@@ -85,6 +86,7 @@ $("loginButton").addEventListener("click", async () => {
 
   showDashboard(true);
   await loadAdminProjects();
+  await loadWebsiteSettings();
 });
 
 // Logout
@@ -124,6 +126,43 @@ function previewFile(inputId, previewId) {
 
 previewFile("mediaFile", "mediaPreview");
 previewFile("coverFile", "coverPreview");
+
+// Logo preview
+function showLogoPreview(url) {
+  const preview = $("logoPreview");
+  preview.innerHTML = "";
+
+  if (!url) return;
+
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "Website logo preview";
+  img.className = "settings-logo-preview";
+
+  preview.appendChild(img);
+}
+
+$("logoFile").addEventListener("change", () => {
+  const file = $("logoFile").files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    status("logoUploadStatus", "Please choose an image file.", true);
+    $("logoFile").value = "";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  showLogoPreview(url);
+  status("logoUploadStatus", "Logo selected. Save settings to upload it.");
+});
+
+$("logoUrl").addEventListener("input", () => {
+  if (!$("logoFile").files[0]) {
+    showLogoPreview($("logoUrl").value.trim());
+  }
+});
 
 // Upload directly to Supabase Storage with progress tracking
 async function uploadFile(file, progressId, statusId) {
@@ -210,6 +249,141 @@ async function uploadFile(file, progressId, statusId) {
 
   return publicUrl;
 }
+
+// ========================================
+// WEBSITE SETTINGS
+// ========================================
+
+async function loadWebsiteSettings() {
+  status("settingsStatus", "Loading website settings…");
+
+  const { data, error } = await supabase
+    .from("site_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error) {
+    status("settingsStatus", error.message, true);
+    return;
+  }
+
+  if (!data) {
+    status("settingsStatus", "No saved settings yet. You can add them below.");
+    return;
+  }
+
+  $("heroTitleEn").value = data.hero_title_en || "";
+  $("heroTitleAr").value = data.hero_title_ar || "";
+
+  $("heroDescriptionEn").value = data.hero_description_en || "";
+  $("heroDescriptionAr").value = data.hero_description_ar || "";
+
+  $("aboutTitleEn").value = data.about_title_en || "";
+  $("aboutTitleAr").value = data.about_title_ar || "";
+
+  $("aboutTextEn").value = data.about_text_en || "";
+  $("aboutTextAr").value = data.about_text_ar || "";
+
+  $("workTitleEn").value = data.work_title_en || "";
+  $("workTitleAr").value = data.work_title_ar || "";
+
+  $("workNoteEn").value = data.work_note_en || "";
+  $("workNoteAr").value = data.work_note_ar || "";
+
+  $("contactTitleEn").value = data.contact_title_en || "";
+  $("contactTitleAr").value = data.contact_title_ar || "";
+
+  $("contactNoteEn").value = data.contact_note_en || "";
+  $("contactNoteAr").value = data.contact_note_ar || "";
+
+  $("logoUrl").value = data.logo_url || "";
+  showLogoPreview(data.logo_url || "");
+
+  status("settingsStatus", "Website settings loaded.");
+}
+
+// Save website settings
+$("settingsForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!supabase) return;
+
+  const saveButton = $("saveSettingsButton");
+  saveButton.disabled = true;
+
+  try {
+    let logoUrl = $("logoUrl").value.trim();
+    const logoFile = $("logoFile").files[0];
+
+    // Upload new logo if selected
+    if (logoFile) {
+      if (!logoFile.type.startsWith("image/")) {
+        throw new Error("Logo must be an image file.");
+      }
+
+      logoUrl = await uploadFile(
+        logoFile,
+        "logoProgress",
+        "logoUploadStatus"
+      );
+
+      $("logoUrl").value = logoUrl;
+    }
+
+    const payload = {
+      id: 1,
+
+      hero_title_en: $("heroTitleEn").value.trim(),
+      hero_title_ar: $("heroTitleAr").value.trim(),
+
+      hero_description_en: $("heroDescriptionEn").value.trim(),
+      hero_description_ar: $("heroDescriptionAr").value.trim(),
+
+      about_title_en: $("aboutTitleEn").value.trim(),
+      about_title_ar: $("aboutTitleAr").value.trim(),
+
+      about_text_en: $("aboutTextEn").value.trim(),
+      about_text_ar: $("aboutTextAr").value.trim(),
+
+      work_title_en: $("workTitleEn").value.trim(),
+      work_title_ar: $("workTitleAr").value.trim(),
+
+      work_note_en: $("workNoteEn").value.trim(),
+      work_note_ar: $("workNoteAr").value.trim(),
+
+      contact_title_en: $("contactTitleEn").value.trim(),
+      contact_title_ar: $("contactTitleAr").value.trim(),
+
+      contact_note_en: $("contactNoteEn").value.trim(),
+      contact_note_ar: $("contactNoteAr").value.trim(),
+
+      logo_url: logoUrl
+    };
+
+    status("settingsStatus", "Saving website settings…");
+
+    const { error } = await supabase
+      .from("site_settings")
+      .upsert(payload, { onConflict: "id" });
+
+    if (error) throw error;
+
+    $("logoFile").value = "";
+    showLogoPreview(logoUrl);
+
+    status("settingsStatus", "Website settings saved successfully.");
+
+  } catch (error) {
+    status("settingsStatus", error.message || "Could not save settings.", true);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+// ========================================
+// PROJECT MANAGEMENT
+// ========================================
 
 // Clear form
 function resetForm() {
