@@ -383,7 +383,9 @@ async function loadWebsiteSettings() {
   $("backgroundUrl").value = content.background?.url || "";
   $("backgroundOverlay").value = content.background?.overlay ?? 55;
   previewBackground(content.background || {});
-  renderPartners(content.partners || []);\n  renderTeamMembers(content.team || []);\n  renderClientReviews(content.reviews || []);
+  renderPartners(content.partners || []);
+  renderTeamMembers(content.team || []);
+  renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
 
   $("heroTitleEn").value = data.hero_title_en || DEFAULT_COPY.heroTitleEn;
