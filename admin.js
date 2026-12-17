@@ -11,9 +11,9 @@ const DEFAULT_COPY = {
  aboutTitleEn:"Creative thinking.\nVisual execution.", aboutTitleAr:"تفكير إبداعي.\nتنفيذ بصري.",
  aboutTextEn:"I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.",
  aboutTextAr:"أنا مبدع بصري أعمل في مونتاج الفيديو والموشن جرافيك والتصميم الجرافيكي والتصوير الفوتوغرافي. أستمتع بتحويل الأفكار إلى قصص بصرية واضحة وجذابة تصل إلى الناس.",
- workTitleEn:"A selection of what I create.", workTitleAr:"نماذج من إبداعي.",
+ workTitleEn:"A selection of <em>what I create.</em>", workTitleAr:"نماذج من <em>إبداعي.</em>",
  workNoteEn:"A growing collection of visual projects, crafted with purpose.", workNoteAr:"مجموعة متجددة من المشاريع البصرية المنفذة بهدف ورسالة.",
- contactTitleEn:"Let’s create something meaningful.", contactTitleAr:"لنصنع شيئاً مميزاً.",
+ contactTitleEn:"Let’s create something <em>meaningful.</em>", contactTitleAr:"لنصنع شيئاً <em>مميزاً.</em>",
  contactNoteEn:"For collaborations, freelance projects or creative opportunities.", contactNoteAr:"للتعاون أو مشاريع العمل الحر أو الفرص الإبداعية."
 };
 const CUSTOM_TEXT_DEFAULTS = {"navWork":["Work","الأعمال"],"navAbout":["About","من أنا"],"navContact":["Contact","تواصل"],"eyebrow":["CREATIVE VISUAL ARTIST","مبدع بصري"],"exploreWork":["Explore my work","استكشف أعمالي"],"heroSide":["SELECTED CREATIVE WORK","أعمال إبداعية مختارة"],"heroFooter":["INDEPENDENT CREATIVE PORTFOLIO","معرض أعمال إبداعي مستقل"],"selectedWork":["SELECTED WORK","أعمال مختارة"],"all":["All","الكل"],"video":["Video","الفيديو"],"motion":["Motion","موشن جرافيك"],"design":["Graphic Design","تصميم جرافيك"],"photo":["Photography","التصوير"],"loading":["Loading projects…","جاري تحميل الأعمال…"],"aboutEyebrow":["A LITTLE ABOUT ME","نبذة عني"],"contactEyebrow":["HAVE A PROJECT IN MIND?","لديك مشروع؟"],"getInTouch":["Get in touch","تواصل معي"],"rights":["All rights reserved.","جميع الحقوق محفوظة."],"backTop":["Back to top ↑","العودة للأعلى ↑"],"noProjects":["Projects will appear here soon.","ستظهر الأعمال هنا قريباً."],"openProject":["View project","عرض المشروع"],"videoLabel":["VIDEO","فيديو"],"motionLabel":["MOTION","موشن"],"designLabel":["DESIGN","تصميم"],"photoLabel":["PHOTOGRAPHY","تصوير"]};
