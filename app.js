@@ -391,6 +391,40 @@ document.querySelector("#languageToggle")?.addEventListener("click", () => {
    PROJECT CATEGORIES
 ========================= */
 
+const categoryIcons = {
+  video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>',
+  motion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>',
+  design: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 6.2 3 3"/></svg>',
+  photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.5-2h7L17 8h4v11H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>'
+};
+
+function categoryIcon(category) {
+  return categoryIcons[category] || categoryIcons.design;
+}
+
+function mediaTypeIcon(type) {
+  const icons = {
+    video: categoryIcons.video,
+    youtube: categoryIcons.video,
+    drive: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-6 11 4 7 6-11zM8 3h8l6 11h-8zM6 21h12l4-7H10z"/></svg>',
+    image: categoryIcons.photo,
+    photo: categoryIcons.photo,
+    pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M8 14h8M8 18h6"/></svg>'
+  };
+  return icons[String(type || "").toLowerCase()] || categoryIcons.design;
+}
+
+function addFilterIcons() {
+  document.querySelectorAll(".filter-button").forEach(button => {
+    if (button.querySelector(".filter-icon")) return;
+    const category = button.dataset.category;
+    const icon = category === "all"
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>'
+      : categoryIcon(category);
+    button.insertAdjacentHTML("afterbegin", '<span class="filter-icon">' + icon + '</span>');
+  });
+}
+
 function categoryLabel(category) {
   const t = localizedTranslations();
 
@@ -485,6 +519,7 @@ function renderProjects() {
   if (!grid) return;
 
   const t = translations[language];
+  addFilterIcons();
 
   let list = window.magedProjects || [];
 
@@ -510,15 +545,13 @@ function renderProjects() {
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
       : `<span class="project-placeholder">M.</span>`;
 
-    const play = ["youtube", "drive", "video"].includes(p.media_type)
-      ? `<span class="play-mark">▶</span>`
-      : "";
+    const mediaIcon = `<span class="media-type-mark" title="${escapeAttr(categoryLabel(p.category))}">${mediaTypeIcon(p.media_type)}</span>`;
 
     return `
       <article class="project-card" data-id="${escapeAttr(p.id)}">
         <div class="project-thumb">
           ${cover}
-          ${play}
+          ${mediaIcon}
         </div>
         <div class="project-info">
           <span class="project-category">${categoryLabel(p.category)}</span>
