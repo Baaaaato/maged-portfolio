@@ -50,8 +50,8 @@ function renderCustomTextFields(saved = {}) {
   const host = $("customTextFields");
   if (!host) return;
   host.innerHTML = CUSTOM_TEXT_FIELDS.map(([key, label]) => {
-    const en = saved.en?.[key] || "";
-    const ar = saved.ar?.[key] || "";
+    const en = saved.en?.[key] || CUSTOM_TEXT_DEFAULTS[key]?.[0] || "";
+    const ar = saved.ar?.[key] || CUSTOM_TEXT_DEFAULTS[key]?.[1] || "";
     return `
       <label>${label} — English
         <textarea data-custom-lang="en" data-custom-key="${key}" rows="2">${safe(en)}</textarea>
