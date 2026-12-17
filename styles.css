@@ -185,7 +185,7 @@ button:focus-visible,a:focus-visible,article:focus-visible{outline:2px solid var
 [dir=rtl] body{font-family:"Cairo",Arial,sans-serif}
 [dir=rtl] .main-nav{direction:rtl}
 [dir=rtl] .hero{direction:rtl}
-[dir=rtl] .hero-copy,. [dir=rtl] .about-copy{text-align:right}
+[dir=rtl] .hero-copy,[dir=rtl] .about-copy{text-align:right}
 [dir=rtl] .hero-side-note{right:auto;left:-34px;writing-mode:vertical-lr}
 [dir=rtl] .hero-footer{direction:ltr}
 [dir=rtl] .section-heading{direction:rtl}
