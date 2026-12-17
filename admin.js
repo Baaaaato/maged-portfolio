@@ -452,7 +452,7 @@ $("settingsForm").addEventListener("submit", async event => {
       contact_email: $("siteContactEmail").value.trim(),
       contact_phone: $("siteContactPhone").value.trim(),
       whatsapp_phone: $("siteWhatsAppPhone").value.trim(),
-      skills_en: $("skillsEn").value.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean),
+      skills_en: $("skillsEn").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
       skills_ar: $("skillsAr").value.split("\\n").map(x => x.trim()).filter(Boolean),
       text_content_en: readFlexibleTextFields("en"),
       text_content_ar: readFlexibleTextFields("ar")
