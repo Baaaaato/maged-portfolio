@@ -759,12 +759,31 @@ async function loadMediaLibrary(){
   if(error)throw error;
   const items=(files||[]).filter(f=>f.name&&f.id);
   if(!items.length){host.innerHTML='<p class="hint">No uploaded files found yet. Upload media from a project or the design page.</p>';return;}
-  host.innerHTML=items.map(file=>{
+  host.innerHTML=items.map((file,index)=>{
    const path=session.user.id+"/"+file.name;
    const url=supabase.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
    const kind=(file.metadata?.mimetype||"").split("/")[0]||"file";
-   return '<div class="admin-row"><div><strong>'+safe(file.name)+'</strong><small>'+safe(kind.toUpperCase())+' · '+(file.metadata?.size?Math.round(file.metadata.size/1024/1024*10)/10+" MB":"Stored media")+'</small></div><div class="admin-actions"><a class="admin-button secondary" href="'+safe(url)+'" target="_blank" rel="noopener">Open file</a></div></div>';
+   return '<div class="admin-row"><div><strong>'+safe(file.name)+'</strong><small>'+safe(kind.toUpperCase())+' · '+(file.metadata?.size?Math.round(file.metadata.size/1024/1024*10)/10+" MB":"Stored media")+'</small></div><div class="admin-actions"><a class="admin-button secondary" href="'+safe(url)+'" target="_blank" rel="noopener">Open file</a><button class="admin-button danger" type="button" data-media-delete="'+index+'">Delete</button></div></div>';
   }).join("");
+  host.querySelectorAll("[data-media-delete]").forEach(button=>{
+   button.addEventListener("click",async()=>{
+    const file=items[Number(button.dataset.mediaDelete)];
+    if(!file)return;
+    if(!confirm('Delete "'+file.name+'" permanently? This cannot be undone.'))return;
+    button.disabled=true;
+    button.textContent="Deleting…";
+    try{
+     const {error:deleteError}=await supabase.storage.from(MEDIA_BUCKET).remove([session.user.id+"/"+file.name]);
+     if(deleteError)throw deleteError;
+     status("mediaLibraryStatus","File deleted successfully.");
+     await loadMediaLibrary();
+    }catch(deleteError){
+     button.disabled=false;
+     button.textContent="Delete";
+     status("mediaLibraryStatus",deleteError.message||"Could not delete this file.",true);
+    }
+   });
+  });
  }catch(error){host.textContent=error.message||"Could not load media.";}
 }
 $("refreshMediaLibrary")?.addEventListener("click",loadMediaLibrary);
