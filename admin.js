@@ -7,11 +7,11 @@ const MEDIA_BUCKET = "maged-media";
 
 const TEXT_FIELDS = [
   ["navWork","Navigation: Work"],["navDocuments","Navigation: Documents"],["navAbout","Navigation: About"],["navContact","Navigation: Contact"],
-  ["eyebrow","Hero eyebrow"],["frameTop","Hero frame top"],["frameBottom","Hero frame bottom"],["exploreWork","Hero button"],
+  ["eyebrow","Hero eyebrow"],["frameTop","Hero frame top"],["frameBottom","Hero frame bottom"],["heroCount","Hero footer counter"],["exploreWork","Hero button"],
   ["heroSide","Hero side note"],["heroFooter","Hero footer"],["selectedWork","Projects eyebrow"],
   ["all","Filter: All"],["video","Filter: Video"],["motion","Filter: Motion"],["design","Filter: Design"],["photo","Filter: Photography"],
   ["loading","Projects loading message"],["aboutEyebrow","About eyebrow"],["contactEyebrow","Contact eyebrow"],
-  ["getInTouch","Contact button"],["rights","Footer copyright text"],["backTop","Back to top"],
+  ["getInTouch","Contact button"],["whatsappLabel","WhatsApp link label"],["rights","Footer copyright text"],["backTop","Back to top"],
   ["noProjects","Empty projects message"],["openProject","Project details button"],
   ["videoLabel","Video category label"],["motionLabel","Motion category label"],["designLabel","Design category label"],["photoLabel","Photography category label"],
   ["documentsEyebrow","PDF section eyebrow"],["documentsTitle","PDF section title"],["documentsNote","PDF section description"],
@@ -20,10 +20,10 @@ const TEXT_FIELDS = [
 const TEXT_DEFAULTS = {
   en: {
     navWork:"Work",navDocuments:"Documents",navAbout:"About",navContact:"Contact",eyebrow:"CREATIVE VISUAL ARTIST",
-    frameTop:"M / 01",frameBottom:"IDEAS IN MOTION",exploreWork:"Explore my work",heroSide:"SELECTED CREATIVE WORK",
+    frameTop:"M / 01",frameBottom:"IDEAS IN MOTION",heroCount:"01 — 04",exploreWork:"Explore my work",heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",selectedWork:"SELECTED WORK",all:"All",video:"Video",motion:"Motion",
     design:"Graphic Design",photo:"Photography",loading:"Loading projects…",aboutEyebrow:"A LITTLE ABOUT ME",
-    contactEyebrow:"HAVE A PROJECT IN MIND?",getInTouch:"Get in touch",rights:"All rights reserved.",
+    contactEyebrow:"HAVE A PROJECT IN MIND?",getInTouch:"Get in touch",whatsappLabel:"WhatsApp ↗",rights:"All rights reserved.",
     backTop:"Back to top ↑",noProjects:"Projects will appear here soon.",openProject:"View project",
     videoLabel:"VIDEO",motionLabel:"MOTION",designLabel:"DESIGN",photoLabel:"PHOTOGRAPHY",
     documentsEyebrow:"DOCUMENTS & DOWNLOADS",documentsTitle:"Profiles, CVs <em>& documents.</em>",
@@ -32,10 +32,10 @@ const TEXT_DEFAULTS = {
   },
   ar: {
     navWork:"الأعمال",navDocuments:"الملفات",navAbout:"من أنا",navContact:"تواصل",eyebrow:"مبدع بصري",
-    frameTop:"م / 01",frameBottom:"أفكار تتحرك",exploreWork:"استكشف أعمالي",heroSide:"أعمال إبداعية مختارة",
+    frameTop:"م / 01",frameBottom:"أفكار تتحرك",heroCount:"٠١ — ٠٤",exploreWork:"استكشف أعمالي",heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",selectedWork:"أعمال مختارة",all:"الكل",video:"الفيديو",motion:"موشن جرافيك",
     design:"تصميم جرافيك",photo:"التصوير",loading:"جاري تحميل الأعمال…",aboutEyebrow:"نبذة عني",
-    contactEyebrow:"لديك مشروع؟",getInTouch:"تواصل معي",rights:"جميع الحقوق محفوظة.",
+    contactEyebrow:"لديك مشروع؟",getInTouch:"تواصل معي",whatsappLabel:"واتساب ↗",rights:"جميع الحقوق محفوظة.",
     backTop:"العودة للأعلى ↑",noProjects:"ستظهر الأعمال هنا قريباً.",openProject:"عرض المشروع",
     videoLabel:"فيديو",motionLabel:"موشن",designLabel:"تصميم",photoLabel:"تصوير",
     documentsEyebrow:"ملفات ومستندات",documentsTitle:"السيرة الذاتية <em>والملفات.</em>",
@@ -335,6 +335,7 @@ function readFlexibleTextFields(lang) {
 
 async function loadWebsiteSettings() {
   buildFlexibleTextFields();
+  fillFlexibleTextFields({});
   status("settingsStatus", "Loading website settings…");
 
   const { data, error } = await supabase
