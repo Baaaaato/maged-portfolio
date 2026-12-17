@@ -58,6 +58,16 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 .settings-logo-preview{max-width:190px;max-height:110px;object-fit:contain;display:block;margin-top:12px;background:#080808;padding:12px;border:1px solid #40382b;border-radius:8px}
 #adminProjectList:empty:after{content:"No projects yet";color:var(--admin-muted)}
 @media(max-width:700px){.admin-wrap{width:min(100% - 24px,600px);padding-top:12px}.admin-top{padding:14px;align-items:flex-start;flex-direction:column}.admin-form{grid-template-columns:1fr}.admin-form .wide,.settings-heading{grid-column:1}.admin-panel .admin-top{margin-bottom:14px}.admin-row{align-items:flex-start;flex-direction:column}.admin-row .admin-actions{width:100%}.admin-row .admin-button{flex:1}}
+
+.flexible-text-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flexible-text-item{min-width:0;background:#101010;border:1px solid #302a20;border-radius:10px;padding:14px;display:grid;gap:10px}
+.flexible-text-item strong{color:var(--admin-gold-soft);font-size:.86rem}
+.flexible-text-item label{display:grid;gap:6px;color:#c9c1b4;font-size:.78rem}
+.flexible-text-item textarea{width:100%;min-width:0;background:#0c0c0c;color:#f6f1e7;border:1px solid #40382b;padding:10px 12px;border-radius:8px;font:inherit;resize:vertical}
+.flexible-text-item textarea:focus{outline:none;border-color:var(--admin-gold)}
+.documents-section{margin-top:0}
+@media(max-width:700px){.flexible-text-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
