@@ -579,7 +579,7 @@ function renderDocuments() {
     const description = language === "ar" && doc.description_ar ? doc.description_ar : doc.description_en;
     const url = safeHttpsUrl(doc.file_url || "");
     if (!url) return "";
-    const downloadName = (doc.file_name || (title || "document") + ".pdf").replace(/[\\r\\n"]/g, "");
+    const downloadName = (doc.file_name || (title || "document") + ".pdf").replace(/[\r\n"]/g, "");
     const downloadUrl = url + (url.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(downloadName);
     return `<article class="document-card">
       <div class="document-icon">PDF</div>
