@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maged-portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "previews": {}
+}
