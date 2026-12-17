@@ -300,3 +300,62 @@ button:focus-visible,a:focus-visible,article:focus-visible{outline:2px solid var
 .team-admin-person img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reviews-section{padding-inline:6vw}}
 @media(max-width:620px){.team-section,.reviews-section{padding-top:78px;padding-bottom:82px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.team-copy{padding:13px 12px 16px}.team-copy h3{font-size:1.05rem}.team-role{font-size:.62rem}.team-bio{font-size:.7rem}.reviews-grid{grid-template-columns:1fr;gap:13px;margin-top:28px}.review-card{min-height:0;padding:23px 21px}.review-card blockquote{font-size:1rem;margin:15px 0 19px}}
+
+
+/* MAGED signature atmosphere — restrained cinematic motion */
+@keyframes magedAmbientDrift {
+  0% { background-position: 0% 45%; }
+  50% { background-position: 100% 55%; }
+  100% { background-position: 0% 65%; }
+}
+@keyframes magedGoldAura {
+  0%,100% { opacity:.22; transform:translate3d(-3%,0,0) scale(.96); }
+  50% { opacity:.48; transform:translate3d(3%,2%,0) scale(1.06); }
+}
+@keyframes magedBorderSheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.hero,.work-section,.about-section,.team-section,.reviews-section,.partners-section,.contact-section {
+  background-size:220% 220%;
+  animation:magedAmbientDrift 34s ease-in-out infinite;
+}
+.hero { position:relative; isolation:isolate; }
+.hero:before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  width:min(68vw,900px); aspect-ratio:1; border-radius:50%;
+  inset:8% auto auto 38%;
+  background:radial-gradient(circle,rgba(198,164,106,.13),rgba(198,164,106,.035) 36%,transparent 69%);
+  filter:blur(18px); animation:magedGoldAura 16s ease-in-out infinite;
+}
+.team-card,.review-card,.partner-logo-card,.project-card {
+  position:relative;
+}
+.team-card:after,.review-card:after,.partner-logo-card:after {
+  content:""; position:absolute; inset:0; padding:1px; pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(115deg,transparent 12%,rgba(221,190,132,.34) 48%,transparent 78%);
+  background-size:200% 100%; background-position:0% 50%;
+  opacity:0; transition:opacity .45s ease;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+.team-card:hover:after,.review-card:hover:after,.partner-logo-card:hover:after {
+  opacity:1; animation:magedBorderSheen 2.8s linear infinite;
+}
+.team-card,.review-card { box-shadow:0 18px 55px rgba(0,0,0,.12); }
+.review-card { transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
+.review-card:hover { transform:translateY(-4px); box-shadow:0 22px 60px rgba(0,0,0,.24); }
+.team-photo img { will-change:transform; }
+.hero-background-media { transform:scale(1.025); animation:magedMediaDrift 28s ease-in-out infinite alternate; }
+@keyframes magedMediaDrift {
+  from { transform:scale(1.025) translate3d(-.5%,0,0); }
+  to { transform:scale(1.09) translate3d(.5%,1%,0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero,.work-section,.about-section,.team-section,.reviews-section,.partners-section,.contact-section,
+  .hero:before,.hero-background-media,.team-card:after,.review-card:after,.partner-logo-card:after {
+    animation:none!important;
+  }
+  .review-card:hover { transform:none; }
+}
