@@ -44,9 +44,27 @@
     .upload-preview{max-width:100%;max-height:220px;display:block;margin-top:12px;border:1px solid #494338}
     .upload-progress{width:100%;height:9px;margin-top:12px;accent-color:var(--gold)}
     .upload-note{font-size:.78rem;color:#999;margin-top:7px}
+    .settings-heading{
+      grid-column:1/-1;
+      color:var(--gold);
+      border-bottom:1px solid #494338;
+      padding-bottom:9px;
+      margin:15px 0 3px;
+      font-size:.95rem;
+    }
+    .settings-logo-preview{
+      max-width:180px;
+      max-height:100px;
+      object-fit:contain;
+      display:block;
+      margin-top:12px;
+      background:#080808;
+      padding:12px;
+      border:1px solid #494338;
+    }
     @media(max-width:650px){
       .admin-form{grid-template-columns:1fr}
-      .admin-form .wide{grid-column:auto}
+      .admin-form .wide,.settings-heading{grid-column:auto}
       .admin-top{align-items:flex-start;gap:15px;flex-direction:column}
     }
   </style>
@@ -82,6 +100,123 @@
 
     <section id="dashboard" class="hidden">
 
+      <!-- WEBSITE SETTINGS -->
+      <div class="admin-panel">
+        <div class="admin-top">
+          <div>
+            <p class="eyebrow">WEBSITE CUSTOMIZATION</p>
+            <h1>Website Settings</h1>
+          </div>
+        </div>
+
+        <p class="hint">
+          Edit your website text in Arabic and English, and update your logo.
+        </p>
+
+        <form id="settingsForm" class="admin-form">
+
+          <h3 class="settings-heading">Website Logo</h3>
+
+          <div class="wide upload-box">
+            <label>Upload logo
+              <input id="logoFile" type="file" accept="image/*">
+            </label>
+
+            <div id="logoPreview"></div>
+
+            <progress id="logoProgress" class="upload-progress hidden" max="100" value="0"></progress>
+
+            <p id="logoUploadStatus" class="status"></p>
+
+            <label>Logo URL
+              <input id="logoUrl" placeholder="Logo image URL">
+            </label>
+          </div>
+
+          <h3 class="settings-heading">Hero Section — Main Header</h3>
+
+          <label>Main title (English)
+            <input id="heroTitleEn" maxlength="200">
+          </label>
+
+          <label>العنوان الرئيسي (عربي)
+            <input id="heroTitleAr" maxlength="200">
+          </label>
+
+          <label>Main description (English)
+            <textarea id="heroDescriptionEn"></textarea>
+          </label>
+
+          <label>الوصف الرئيسي (عربي)
+            <textarea id="heroDescriptionAr"></textarea>
+          </label>
+
+          <h3 class="settings-heading">About Section — من أنا</h3>
+
+          <label>About title (English)
+            <input id="aboutTitleEn">
+          </label>
+
+          <label>عنوان من أنا (عربي)
+            <input id="aboutTitleAr">
+          </label>
+
+          <label>About text (English)
+            <textarea id="aboutTextEn"></textarea>
+          </label>
+
+          <label>نبذة عني (عربي)
+            <textarea id="aboutTextAr"></textarea>
+          </label>
+
+          <h3 class="settings-heading">Work Section — أعمالي</h3>
+
+          <label>Work title (English)
+            <input id="workTitleEn">
+          </label>
+
+          <label>عنوان أعمالي (عربي)
+            <input id="workTitleAr">
+          </label>
+
+          <label>Work description (English)
+            <textarea id="workNoteEn"></textarea>
+          </label>
+
+          <label>وصف الأعمال (عربي)
+            <textarea id="workNoteAr"></textarea>
+          </label>
+
+          <h3 class="settings-heading">Contact Section — التواصل</h3>
+
+          <label>Contact title (English)
+            <input id="contactTitleEn">
+          </label>
+
+          <label>عنوان التواصل (عربي)
+            <input id="contactTitleAr">
+          </label>
+
+          <label>Contact description (English)
+            <textarea id="contactNoteEn"></textarea>
+          </label>
+
+          <label>وصف التواصل (عربي)
+            <textarea id="contactNoteAr"></textarea>
+          </label>
+
+          <div class="wide admin-actions">
+            <button class="admin-button" type="submit" id="saveSettingsButton">
+              Save Website Settings
+            </button>
+          </div>
+
+        </form>
+
+        <p class="status" id="settingsStatus"></p>
+      </div>
+
+      <!-- PROJECT MANAGEMENT -->
       <div class="admin-panel">
         <div class="admin-top">
           <div>
