@@ -19,6 +19,20 @@ create table if not exists public.projects (
   created_at timestamptz not null default now()
 );
 
+-- Bring an existing projects table up to the columns used by admin.js/app.js.
+-- IF NOT EXISTS keeps this safe for projects tables created by earlier versions.
+alter table public.projects add column if not exists title text not null default '';
+alter table public.projects add column if not exists title_ar text default '';
+alter table public.projects add column if not exists category text not null default 'video';
+alter table public.projects add column if not exists media_type text not null default 'youtube';
+alter table public.projects add column if not exists media_url text default '';
+alter table public.projects add column if not exists cover_url text default '';
+alter table public.projects add column if not exists description text default '';
+alter table public.projects add column if not exists description_ar text default '';
+alter table public.projects add column if not exists sort_order integer not null default 0;
+alter table public.projects add column if not exists published boolean not null default false;
+alter table public.projects add column if not exists created_at timestamptz not null default now();
+
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
