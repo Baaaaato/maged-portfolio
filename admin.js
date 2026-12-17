@@ -383,7 +383,7 @@ async function loadWebsiteSettings() {
   $("backgroundUrl").value = content.background?.url || "";
   $("backgroundOverlay").value = content.background?.overlay ?? 55;
   previewBackground(content.background || {});
-  renderPartners(content.partners || []);
+  renderPartners(content.partners || []);\n  renderTeamMembers(content.team || []);\n  renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
 
   $("heroTitleEn").value = data.hero_title_en || DEFAULT_COPY.heroTitleEn;
@@ -748,6 +748,132 @@ async function savePartners(){const next={...(settingsData?.site_content||{}),..
 $("partnerLogoFile")?.addEventListener("change",()=>{const f=$("partnerLogoFile").files[0];if(!f)return;const u=URL.createObjectURL(f);$("partnerLogoPreview").innerHTML='<img class="settings-logo-preview" src="'+u+'" alt="Logo preview">';});
 $("partnerForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let logo=$("partnerLogoUrl").value.trim();const f=$("partnerLogoFile").files[0];if(f)logo=await uploadFile(f,"partnerLogoProgress","partnerLogoStatus");const item={name:$("partnerName").value.trim(),logo,order:Number($("partnerOrder").value)||0,visible:$("partnerVisible").checked};const idx=$("partnerId").value;if(idx==="")partners.push(item);else partners[Number(idx)]=item;partners.sort((a,b)=>(a.order||0)-(b.order||0));await savePartners();$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";}catch(err){status("partnerStatus",err.message,true);}});
 $("partnerReset")?.addEventListener("click",()=>{$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";$("partnerLogoPreview").innerHTML="";});
+
+
+/* Team members and client reviews are stored in the existing site_content JSONB. */
+let teamMembers = [];
+let clientReviews = [];
+
+function renderTeamMembers(items = []) {
+  teamMembers = Array.isArray(items) ? items : [];
+  const host = $("teamList");
+  if (!host) return;
+  host.innerHTML = teamMembers.length ? teamMembers.map((p,i) =>
+    '<div class="admin-row"><div class="team-admin-person">'+
+    (p.photo ? '<img src="'+safe(p.photo)+'" alt="">' : '')+
+    '<div><strong>'+safe(p.name_en || p.name_ar || "Team member")+'</strong><small>'+safe(p.role_en || p.role_ar || "")+' · '+(p.visible===false?"Hidden":"Visible")+'</small></div></div>'+
+    '<div class="admin-actions"><button class="admin-button secondary" type="button" data-team-edit="'+i+'">Edit</button><button class="admin-button danger" type="button" data-team-delete="'+i+'">Delete</button></div></div>'
+  ).join("") : '<p class="hint">No team members added yet.</p>';
+  host.querySelectorAll("[data-team-edit]").forEach(button => button.onclick = () => {
+    const p = teamMembers[Number(button.dataset.teamEdit)];
+    $("teamId").value = button.dataset.teamEdit;
+    $("teamNameEn").value = p.name_en || "";
+    $("teamNameAr").value = p.name_ar || "";
+    $("teamRoleEn").value = p.role_en || "";
+    $("teamRoleAr").value = p.role_ar || "";
+    $("teamBioEn").value = p.bio_en || "";
+    $("teamBioAr").value = p.bio_ar || "";
+    $("teamOrder").value = p.order || 0;
+    $("teamVisible").checked = p.visible !== false;
+    $("teamPhotoUrl").value = p.photo || "";
+    $("teamPhotoPreview").innerHTML = p.photo ? '<img class="settings-logo-preview" src="'+safe(p.photo)+'" alt="Photo preview">' : "";
+  });
+  host.querySelectorAll("[data-team-delete]").forEach(button => button.onclick = async () => {
+    if (!confirm("Delete this team member?")) return;
+    teamMembers.splice(Number(button.dataset.teamDelete),1);
+    await saveTeamMembers();
+  });
+}
+
+async function saveTeamMembers() {
+  const next = {...(settingsData?.site_content || {}), ...readCustomTextFields(), background:settingsData?.site_content?.background || {}, partners:settingsData?.site_content?.partners || [], team:teamMembers};
+  const {error} = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
+  if (error) { status("teamStatus",error.message,true); return false; }
+  settingsData = {...(settingsData || {}),site_content:next};
+  renderTeamMembers(teamMembers);
+  status("teamStatus","Team members saved.");
+  return true;
+}
+
+$("teamPhotoFile")?.addEventListener("change", () => {
+  const file = $("teamPhotoFile").files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { status("teamPhotoStatus","Please select an image file.",true); $("teamPhotoFile").value=""; return; }
+  $("teamPhotoPreview").innerHTML = '<img class="settings-logo-preview" src="'+URL.createObjectURL(file)+'" alt="Photo preview">';
+});
+
+$("teamForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  try {
+    let photo = $("teamPhotoUrl").value.trim();
+    const file = $("teamPhotoFile").files[0];
+    if (file) photo = await uploadFile(file,"teamPhotoProgress","teamPhotoStatus");
+    const item = {
+      name_en:$("teamNameEn").value.trim(), name_ar:$("teamNameAr").value.trim(),
+      role_en:$("teamRoleEn").value.trim(), role_ar:$("teamRoleAr").value.trim(),
+      bio_en:$("teamBioEn").value.trim(), bio_ar:$("teamBioAr").value.trim(),
+      photo, order:Number($("teamOrder").value)||0, visible:$("teamVisible").checked
+    };
+    const index = $("teamId").value;
+    if (index === "") teamMembers.push(item); else teamMembers[Number(index)] = item;
+    teamMembers.sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+    if (await saveTeamMembers()) $("teamReset").click();
+  } catch (error) { status("teamStatus",error.message,true); }
+});
+
+$("teamReset")?.addEventListener("click", () => {
+  $("teamForm").reset(); $("teamId").value=""; $("teamOrder").value="0"; $("teamPhotoUrl").value="";
+  $("teamPhotoPreview").innerHTML=""; $("teamPhotoFile").value="";
+});
+
+function renderClientReviews(items = []) {
+  clientReviews = Array.isArray(items) ? items : [];
+  const host = $("reviewList");
+  if (!host) return;
+  host.innerHTML = clientReviews.length ? clientReviews.map((p,i) =>
+    '<div class="admin-row"><div><strong>'+safe(p.name || "Client")+'</strong><small>'+Number(p.rating||5)+'/5 stars · '+(p.visible===false?"Hidden":"Visible")+' · '+safe(p.company||"")+'</small><p class="hint">'+safe(p.text_en || p.text_ar || "")+'</p></div><div class="admin-actions"><button class="admin-button secondary" type="button" data-review-edit="'+i+'">Edit</button><button class="admin-button danger" type="button" data-review-delete="'+i+'">Delete</button></div></div>'
+  ).join("") : '<p class="hint">No client reviews added yet.</p>';
+  host.querySelectorAll("[data-review-edit]").forEach(button => button.onclick = () => {
+    const p = clientReviews[Number(button.dataset.reviewEdit)];
+    $("reviewId").value = button.dataset.reviewEdit; $("reviewName").value = p.name || "";
+    $("reviewCompany").value = p.company || ""; $("reviewRating").value = String(p.rating || 5);
+    $("reviewOrder").value = p.order || 0; $("reviewTextEn").value = p.text_en || "";
+    $("reviewTextAr").value = p.text_ar || ""; $("reviewVisible").checked = p.visible !== false;
+  });
+  host.querySelectorAll("[data-review-delete]").forEach(button => button.onclick = async () => {
+    if (!confirm("Delete this client review?")) return;
+    clientReviews.splice(Number(button.dataset.reviewDelete),1);
+    await saveClientReviews();
+  });
+}
+
+async function saveClientReviews() {
+  const next = {...(settingsData?.site_content || {}), ...readCustomTextFields(), background:settingsData?.site_content?.background || {}, partners:settingsData?.site_content?.partners || [], team:settingsData?.site_content?.team || teamMembers, reviews:clientReviews};
+  const {error} = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
+  if (error) { status("reviewStatus",error.message,true); return false; }
+  settingsData = {...(settingsData || {}),site_content:next};
+  renderClientReviews(clientReviews);
+  status("reviewStatus","Client reviews saved.");
+  return true;
+}
+
+$("reviewForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const item = {
+    name:$("reviewName").value.trim(), company:$("reviewCompany").value.trim(),
+    rating:Math.min(5,Math.max(1,Number($("reviewRating").value)||5)),
+    order:Number($("reviewOrder").value)||0, text_en:$("reviewTextEn").value.trim(),
+    text_ar:$("reviewTextAr").value.trim(), visible:$("reviewVisible").checked
+  };
+  const index = $("reviewId").value;
+  if (index === "") clientReviews.push(item); else clientReviews[Number(index)] = item;
+  clientReviews.sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  if (await saveClientReviews()) $("reviewReset").click();
+});
+
+$("reviewReset")?.addEventListener("click", () => {
+  $("reviewForm").reset(); $("reviewId").value=""; $("reviewOrder").value="0"; $("reviewRating").value="5";
+});
 
 async function loadMediaLibrary(){
  const host=$("mediaLibraryList");if(!host||!supabase)return;
