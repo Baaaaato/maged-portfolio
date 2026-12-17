@@ -207,7 +207,7 @@ function applyWebsiteSettings() {
     }
   });
 
-  applyLogo(websiteSettings.logo_url);
+  applyLogo(websiteSettings.logo_url);\n  applySiteBackground();\n  renderPartners();
   applySiteName(websiteSettings.site_name || "MAGED");
 }
 
