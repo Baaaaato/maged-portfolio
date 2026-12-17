@@ -435,7 +435,9 @@ function renderProjects() {
         ? p.title_ar
         : p.title;
 
-    const coverUrl = p.cover_url || (p.media_type === "image" ? p.media_url : "");
+    const coverUrl = safeHttpsUrl(
+      p.cover_url || (p.media_type === "image" ? p.media_url : "")
+    );
     const cover = coverUrl
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
       : `<span class="project-placeholder">M.</span>`;
