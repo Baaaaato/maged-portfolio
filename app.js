@@ -579,13 +579,15 @@ function renderDocuments() {
     const description = language === "ar" && doc.description_ar ? doc.description_ar : doc.description_en;
     const url = safeHttpsUrl(doc.file_url || "");
     if (!url) return "";
+    const downloadName = (doc.file_name || (title || "document") + ".pdf").replace(/[\\r\\n"]/g, "");
+    const downloadUrl = url + (url.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(downloadName);
     return `<article class="document-card">
       <div class="document-icon">PDF</div>
       <div class="document-copy"><h3>${escapeHtml(title || doc.file_name || "PDF document")}</h3>
       <p>${escapeHtml(description || "")}</p></div>
       <div class="document-actions">
         <a class="document-link" href="${escapeAttr(url)}" target="_blank" rel="noopener">${escapeHtml(t.documentsView)}</a>
-        <a class="document-link secondary" href="${escapeAttr(url)}" download>${escapeHtml(t.documentsDownload)}</a>
+        <a class="document-link secondary" href="${escapeAttr(downloadUrl)}" rel="noopener">${escapeHtml(t.documentsDownload)}</a>
       </div>
     </article>`;
   }).join("");
