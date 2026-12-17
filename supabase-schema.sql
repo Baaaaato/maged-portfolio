@@ -89,11 +89,19 @@ alter table public.projects enable row level security;
 alter table public.admin_users enable row level security;
 alter table public.site_settings enable row level security;
 
--- Public visitors see published projects; an authenticated admin sees all.
+-- Keep public visibility independent from admin lookup permissions.
+-- Visitors (including signed-in non-admin users) can read published projects only.
+-- Admins can read all projects, including drafts.
 drop policy if exists "Public can view published projects" on public.projects;
+drop policy if exists "Admins can view all projects" on public.projects;
+
 create policy "Public can view published projects"
 on public.projects for select to anon, authenticated
-using (published = true or exists (
+using (published = true);
+
+create policy "Admins can view all projects"
+on public.projects for select to authenticated
+using (exists (
   select 1 from public.admin_users a where a.user_id = auth.uid()
 ));
 
