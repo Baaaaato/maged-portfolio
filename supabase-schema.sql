@@ -131,14 +131,12 @@ insert into storage.buckets (id, name, public)
 values ('maged-media', 'maged-media', true)
 on conflict (id) do update set public = excluded.public;
 
--- Remove legacy policies from earlier versions if present, then recreate
--- admin-checked policies for the actual maged-media bucket.
-drop policy if exists "Public can view portfolio media" on storage.objects;
-drop policy if exists "Admins can upload portfolio media" on storage.objects;
-drop policy if exists "Admins can update portfolio media" on storage.objects;
-drop policy if exists "Admins can delete portfolio media" on storage.objects;
-drop policy if exists "read media Public" on storage.objects;
-drop policy if exists "upload media Admin" on storage.objects;
+-- Recreate only this migration's policies. Do not remove policies that may
+-- belong to another bucket or an older portfolio-media setup.
+drop policy if exists "MAGED public can read media" on storage.objects;
+drop policy if exists "MAGED admins can upload media" on storage.objects;
+drop policy if exists "MAGED admins can update media" on storage.objects;
+drop policy if exists "MAGED admins can delete media" on storage.objects;
 
 create policy "MAGED public can read media"
 on storage.objects for select to anon, authenticated
