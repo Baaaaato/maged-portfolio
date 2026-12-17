@@ -215,7 +215,7 @@ function applyLogo(logoUrl) {
 
     if (logoUrl && String(logoUrl).trim()) {
       image.src = logoUrl;
-      image.alt = "MAGED Logo";
+      image.alt = (language === "ar" ? (websiteSettings?.brand_name_ar || "ماجد") : (websiteSettings?.brand_name_en || "MAGED")) + " logo";
       image.style.display = "block";
 
       if (wordmark) wordmark.style.display = "none";
@@ -271,6 +271,8 @@ function applyLanguage() {
   document.querySelectorAll(".frame-center").forEach(node => {
     node.textContent = brandName;
   });
+  const aboutMark = document.querySelector(".about-mark");
+  if (aboutMark) aboutMark.firstChild.textContent = brandName.charAt(0);
   document.title = brandName + " — " + (language === "ar" ? "معرض الأعمال" : "Creative Portfolio");
 
   document.documentElement.lang = language;
@@ -287,7 +289,7 @@ function applyLanguage() {
     const key = el.dataset.i18n;
 
     if (t[key] !== undefined) {
-      el.innerHTML = t[key];
+      el.innerHTML = safeRichText(t[key]);
     }
   });
 
