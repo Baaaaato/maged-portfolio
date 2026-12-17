@@ -654,9 +654,25 @@ function openProject(id) {
       }).join("")}</ul></div>`
     : "";
 
+  const isImageProject = p.media_type === "image";
+  const zoomLabels = language === "ar"
+    ? { in: "تكبير", out: "تصغير", reset: "إعادة ضبط", hint: "استخدم عجلة الفأرة للتكبير" }
+    : { in: "Zoom in", out: "Zoom out", reset: "Reset", hint: "Use mouse wheel to zoom" };
+  const projectMedia = isImageProject
+    ? `<div class="image-zoom-stage">
+        ${mediaMarkup(p)}
+        <div class="image-zoom-controls" role="group" aria-label="Image zoom controls">
+          <button type="button" data-zoom="in" aria-label="${zoomLabels.in}" title="${zoomLabels.in}">+</button>
+          <button type="button" data-zoom="out" aria-label="${zoomLabels.out}" title="${zoomLabels.out}">−</button>
+          <button type="button" data-zoom="reset" aria-label="${zoomLabels.reset}" title="${zoomLabels.reset}">↺</button>
+        </div>
+        <span class="image-zoom-hint">${zoomLabels.hint}</span>
+      </div>`
+    : mediaMarkup(p);
+
   dialogContent.innerHTML = `
     <div class="dialog-media">
-      ${mediaMarkup(p)}
+      ${projectMedia}
     </div>
     <div class="dialog-copy">
       <span class="project-category">${categoryLabel(p.category)}</span>
@@ -667,6 +683,41 @@ function openProject(id) {
   `;
 
   dialog.showModal();
+
+  if (isImageProject) {
+    const stage = dialogContent.querySelector(".image-zoom-stage");
+    const image = stage?.querySelector("img");
+    let zoom = 1;
+    const applyZoom = () => {
+      if (!image) return;
+      image.style.transform = `scale(${zoom})`;
+      stage?.classList.toggle("is-zoomed", zoom > 1);
+      stage?.querySelectorAll("[data-zoom]").forEach(button => {
+        button.disabled = (button.dataset.zoom === "in" && zoom >= 4) ||
+          (button.dataset.zoom === "out" && zoom <= 1);
+      });
+    };
+    stage?.querySelectorAll("[data-zoom]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.zoom === "in") zoom = Math.min(4, +(zoom + .5).toFixed(2));
+        if (button.dataset.zoom === "out") zoom = Math.max(1, +(zoom - .5).toFixed(2));
+        if (button.dataset.zoom === "reset") zoom = 1;
+        applyZoom();
+      });
+    });
+    stage?.addEventListener("wheel", event => {
+      event.preventDefault();
+      zoom = event.deltaY < 0
+        ? Math.min(4, +(zoom + .25).toFixed(2))
+        : Math.max(1, +(zoom - .25).toFixed(2));
+      applyZoom();
+    }, { passive: false });
+    image?.addEventListener("dblclick", () => {
+      zoom = zoom === 1 ? 2 : 1;
+      applyZoom();
+    });
+    applyZoom();
+  }
 }
 
 document.querySelector("#dialogClose")?.addEventListener("click", () => {
