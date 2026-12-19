@@ -75,6 +75,33 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 .background-preview{height:190px;border:1px solid #40382b;border-radius:12px;background:#090909;overflow:hidden;position:relative;display:grid;place-items:center;color:var(--admin-muted)}.background-preview img,.background-preview video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.background-preview span{position:relative;z-index:1;background:#0009;padding:8px 12px;border-radius:8px}
 @media(max-width:850px){.admin-workspace{grid-template-columns:1fr}.admin-sidebar{position:static;display:flex;overflow-x:auto;gap:6px}.admin-sidebar .side-label{display:none}.admin-nav{white-space:nowrap;width:auto;flex:0 0 auto}.admin-nav .nav-icon{display:none}}
 @media(max-width:560px){.admin-wrap{width:calc(100% - 20px)}.admin-sidebar{padding:8px}.admin-nav{padding:10px;font-size:.76rem}.admin-page>.admin-panel{padding:17px}}
+
+.theme-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.theme-choice{position:relative;display:grid;gap:8px;padding:12px;background:#101010;border:1px solid #38332b;border-radius:12px;cursor:pointer;transition:border-color .2s,transform .2s}
+.theme-choice:has(input:checked){border-color:var(--admin-gold);box-shadow:0 0 0 2px #d1ad7020}
+.theme-choice input{position:absolute;top:12px;right:12px;width:17px;height:17px;accent-color:var(--admin-gold)}
+.theme-choice strong{font-size:.9rem;color:#f4f0e8}
+.theme-choice small{font-size:.72rem;color:var(--admin-muted);font-weight:400}
+.theme-swatch{height:76px;border-radius:7px;border:1px solid #ffffff22}
+.theme-glass{background:radial-gradient(circle at 70% 25%,#8e9fc9,transparent 40%),linear-gradient(130deg,#09101f,#29294a 55%,#101629)}
+.theme-luxury{background:radial-gradient(circle at 80% 20%,#73562f,transparent 40%),linear-gradient(130deg,#050505,#1a1916 60%,#080808)}
+.theme-retro{background:repeating-linear-gradient(135deg,#2d3948 0 3px,#121923 3px 8px);box-shadow:inset 0 0 24px #c5d8eb55}
+.theme-neon{background:radial-gradient(circle at 65% 40%,#7732bd,transparent 35%),linear-gradient(120deg,#090617,#201044,#101d42)}
+.type-range{display:flex;align-items:center;gap:10px}.type-range input{flex:1}.type-range output{min-width:46px;color:var(--admin-gold-soft);font-size:.78rem}
+.theme-preview-card{--preview-bg:#0b0c0d;margin-top:20px;min-height:190px;padding:25px;border-radius:16px;background:linear-gradient(135deg,#141414,#090909);border:1px solid #ffffff20;display:flex;flex-direction:column;justify-content:center;gap:9px;color:#f7f2e9}
+.theme-preview-card>span{font-size:.62rem;letter-spacing:.18em;color:#d1ad70}
+.theme-preview-card strong{font-family:"Cormorant Garamond","Cairo",serif;font-size:2.4rem;line-height:1.1}
+.theme-preview-card strong em{color:#d1ad70}
+.theme-preview-card p{font-size:.86rem;color:#c4c0b8;margin:0}
+.theme-preview-card button{align-self:flex-start;border:0;background:#d1ad70;color:#111;padding:9px 15px;border-radius:4px;font-weight:700}
+.theme-preview-card[data-theme="glass"]{background:linear-gradient(130deg,rgba(105,137,196,.4),rgba(32,36,68,.85));backdrop-filter:blur(20px);font-family:"Inter","Cairo",sans-serif}
+.theme-preview-card[data-theme="glass"] strong{font-family:"Inter","Cairo",sans-serif}
+.theme-preview-card[data-theme="retro"]{background:linear-gradient(130deg,#29394d,#0c111b);border:2px solid #bdcfe2}
+.theme-preview-card[data-theme="retro"] strong{font-family:"Space Grotesk","Cairo",sans-serif;text-transform:uppercase}
+.theme-preview-card[data-theme="neon"]{background:linear-gradient(130deg,#100821,#28104c);border-color:#a83cff;box-shadow:0 0 25px #8b32cc44}
+.theme-preview-card[data-theme="neon"] strong{font-family:"Orbitron","Cairo",sans-serif}
+@media(max-width:620px){.theme-choice-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -359,6 +386,23 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 <div class="admin-page" data-admin-page="design"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">VISUAL IDENTITY</p><h1>Background & design</h1><p class="hint">Control the main colors and brand presence across the public website. Changes are previewed immediately.</p></div></div>
 <div class="admin-panel brand-controls-panel">
   <h2>Brand colors</h2>
+  <h2>Complete visual themes</h2>
+  <p class="hint">Choose a complete visual identity. Typography, effects, surfaces and motion change together.</p>
+  <div class="theme-choice-grid">
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="glass"><span class="theme-swatch theme-glass"></span><strong>Apple Liquid Glass</strong><small>Frosted glass · soft light · clean typography</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="luxury"><span class="theme-swatch theme-luxury"></span><strong>Black Luxury</strong><small>Deep black · champagne gold · editorial serif</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="retro"><span class="theme-swatch theme-retro"></span><strong>90s Retro</strong><small>Chrome · grain · bold geometric type</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="neon"><span class="theme-swatch theme-neon"></span><strong>Neon Creative</strong><small>Midnight purple · electric glow · futuristic type</small></label>
+  </div>
+  <h3 class="settings-heading">Typography controls — التحكم في الخطوط والنصوص</h3>
+  <div class="brand-color-grid type-control-grid">
+    <label>Heading size <span class="type-range"><input id="typeHeading" type="range" min="80" max="150" step="5" value="110"><output id="typeHeadingValue">110%</output></span></label>
+    <label>Body text size <span class="type-range"><input id="typeBody" type="range" min="80" max="150" step="5" value="110"><output id="typeBodyValue">110%</output></span></label>
+    <label>Small text size <span class="type-range"><input id="typeSmall" type="range" min="80" max="150" step="5" value="105"><output id="typeSmallValue">105%</output></span></label>
+    <label>Text weight <select id="typeWeight"><option value="normal">Balanced</option><option value="bold">Bold</option><option value="light">Light</option></select></label>
+  </div>
+  <div class="theme-preview-card" id="themeLivePreview"><span>MAG​ED / CREATIVE STUDIO</span><strong>حكايات بصرية.<br><em>تأثير يدوم.</em></strong><p>Visual stories shaped with intention and imagination.</p><button type="button" tabindex="-1">Explore the work ↗</button></div>
+
   <div class="brand-color-grid">
     <label>Primary accent <span class="brand-color-field"><input id="brandAccent" type="color" value="#c6a46a"><code id="brandAccentHex">#c6a46a</code></span></label>
     <label>Light accent <span class="brand-color-field"><input id="brandAccentLight" type="color" value="#dfc18a"><code id="brandAccentLightHex">#dfc18a</code></span></label>
