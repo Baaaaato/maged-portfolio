@@ -1013,3 +1013,111 @@ body{background-image:radial-gradient(ellipse at 14% 9%,rgba(198,164,106,.075),t
   .hero-feature-image{transform:scale(1.01)}
 }
 @media(prefers-reduced-motion:reduce){.hero-feature-backdrop{filter:blur(28px) brightness(.55)}}
+
+
+/* MAGED theme system — complete visual identities with theme-specific typography */
+:root{
+  --type-heading-scale:1.1;--type-body-scale:1.1;--type-small-scale:1.05;
+  --font-display:"Playfair Display","Cairo",serif;
+  --font-ui:"DM Sans","Cairo",sans-serif;
+}
+body{font-family:var(--font-ui);font-size:calc(1rem * var(--type-body-scale))}
+[dir=rtl] body{font-family:"Cairo",var(--font-ui),sans-serif}
+.hero h1,.section-heading h2,.about-copy h2,.contact-section h2,.dialog-copy h2{font-family:var(--font-display);font-size:calc(clamp(2.65rem,4.7vw,4.65rem) * var(--type-heading-scale))}
+.hero h1{font-size:calc(clamp(3.5rem,6.4vw,6.8rem) * var(--type-heading-scale))}
+.hero-description,.about-copy>p:not(.eyebrow),.contact-note,.section-note{font-size:calc(1rem * var(--type-body-scale))}
+.eyebrow,.project-category,.project-results-line,.hero-footer,.hero-side-note{font-size:calc(.65rem * var(--type-small-scale))}
+.project-info h3,.team-copy h3{font-family:var(--font-display)}
+html[data-type-weight="bold"] body{font-weight:600}
+html[data-type-weight="light"] body{font-weight:400}
+html[data-type-weight="bold"] .hero h1,html[data-type-weight="bold"] .section-heading h2{font-weight:700}
+html[data-type-weight="light"] .hero h1,html[data-type-weight="light"] .section-heading h2{font-weight:400}
+
+/* 01 — Apple-inspired Liquid Glass */
+html[data-theme="glass"]{
+  --font-display:"Inter","Cairo",sans-serif;--font-ui:"Inter","Cairo",sans-serif;
+  --line:rgba(255,255,255,.17);--line-soft:rgba(255,255,255,.12);
+}
+html[data-theme="glass"] body{
+  background-color:#090d18;
+  background-image:radial-gradient(ellipse at 12% 10%,rgba(93,125,190,.28),transparent 38%),radial-gradient(ellipse at 88% 28%,rgba(166,126,220,.2),transparent 36%),linear-gradient(145deg,#080d18,#101729 55%,#090d18);
+}
+html[data-theme="glass"] .site-header,
+html[data-theme="glass"] .project-search-wrap,
+html[data-theme="glass"] .filter-button,
+html[data-theme="glass"] .project-card,
+html[data-theme="glass"] .team-card,
+html[data-theme="glass"] .review-card,
+html[data-theme="glass"] .gold-button,
+html[data-theme="glass"] .project-dialog{
+  background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(24px) saturate(165%);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);
+  box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.18);
+  border-radius:22px;
+}
+html[data-theme="glass"] .hero,html[data-theme="glass"] .work-section,html[data-theme="glass"] .reviews-section{background:transparent}
+html[data-theme="glass"] .hero:before{background:radial-gradient(circle,rgba(137,164,220,.28),rgba(168,139,224,.1) 40%,transparent 72%)}
+html[data-theme="glass"] .gold-button{color:#fff;background:linear-gradient(120deg,rgba(120,151,211,.7),rgba(167,134,218,.65))}
+html[data-theme="glass"] .project-thumb{border-radius:15px}
+html[data-theme="glass"] .hero h1 em,html[data-theme="glass"] .section-heading h2 em,html[data-theme="glass"] .about-copy h2 em,html[data-theme="glass"] .contact-section h2 em{color:#c9d8ff}
+html[data-theme="glass"] .main-nav{font-weight:600}
+
+/* 02 — Black Luxury editorial */
+html[data-theme="luxury"]{
+  --font-display:"Cormorant Garamond","Playfair Display","Cairo",serif;
+  --font-ui:"DM Sans","Cairo",sans-serif;
+}
+html[data-theme="luxury"] body{
+  background-color:#080909;
+  background-image:radial-gradient(ellipse at 78% 0%,rgba(181,139,76,.12),transparent 34%),linear-gradient(180deg,#090a0a,#101110 58%,#090a0a);
+}
+html[data-theme="luxury"] .hero h1,html[data-theme="luxury"] .section-heading h2,html[data-theme="luxury"] .about-copy h2,html[data-theme="luxury"] .contact-section h2{letter-spacing:-.045em}
+html[data-theme="luxury"] .project-card{border-color:rgba(213,181,125,.18);background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.008))}
+html[data-theme="luxury"] .gold-button{background:var(--brand-gradient);border-radius:2px;color:#17120a}
+html[data-theme="luxury"] .hero h1 em,html[data-theme="luxury"] .section-heading h2 em,html[data-theme="luxury"] .about-copy h2 em,html[data-theme="luxury"] .contact-section h2 em{font-style:italic}
+
+/* 03 — 90s Retro / Y2K */
+html[data-theme="retro"]{
+  --font-display:"Space Grotesk","Cairo",sans-serif;
+  --font-ui:"IBM Plex Mono","Cairo",monospace;
+}
+html[data-theme="retro"] body{
+  background-color:#10131a;
+  background-image:radial-gradient(ellipse at 20% 5%,rgba(111,145,181,.22),transparent 34%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 5px),linear-gradient(145deg,#090c12,#20232b 52%,#0b0d13);
+}
+html[data-theme="retro"] .hero h1,html[data-theme="retro"] .section-heading h2,html[data-theme="retro"] .about-copy h2,html[data-theme="retro"] .contact-section h2{font-family:"Space Grotesk","Cairo",sans-serif;font-weight:700;letter-spacing:-.065em;text-transform:uppercase}
+html[data-theme="retro"] .gold-button,html[data-theme="retro"] .filter-button,html[data-theme="retro"] .project-card,html[data-theme="retro"] .team-card,html[data-theme="retro"] .review-card{
+  border:1px solid rgba(220,235,255,.42);
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(98,116,140,.08) 38%,rgba(12,17,25,.82));
+  box-shadow:inset 1px 1px rgba(255,255,255,.4),inset -2px -2px rgba(0,0,0,.42),0 16px 45px rgba(0,0,0,.35);
+}
+html[data-theme="retro"] .gold-button{color:#0b111a;background:linear-gradient(120deg,#f7fbff,#8fa9c2 48%,#dce7f2);border-radius:3px}
+html[data-theme="retro"] .project-card{border-radius:4px}
+html[data-theme="retro"] .project-thumb{filter:saturate(1.12) contrast(1.05)}
+html[data-theme="retro"] .hero h1 em{color:#c5d8eb;text-shadow:0 0 22px rgba(174,209,240,.38)}
+
+/* 04 — Neon Creative */
+html[data-theme="neon"]{
+  --font-display:"Orbitron","Cairo",sans-serif;
+  --font-ui:"Space Grotesk","Cairo",sans-serif;
+}
+html[data-theme="neon"] body{
+  background-color:#090617;
+  background-image:radial-gradient(ellipse at 12% 12%,rgba(119,35,183,.32),transparent 38%),radial-gradient(ellipse at 90% 38%,rgba(22,94,190,.2),transparent 36%),linear-gradient(135deg,#090617,#15102b 52%,#080615);
+}
+html[data-theme="neon"] .hero:before{background:radial-gradient(circle,rgba(211,56,255,.24),rgba(48,125,255,.12) 42%,transparent 72%)}
+html[data-theme="neon"] .gold-button,html[data-theme="neon"] .filter-button,html[data-theme="neon"] .project-card,html[data-theme="neon"] .team-card,html[data-theme="neon"] .review-card{
+  border:1px solid rgba(201,79,255,.34);
+  background:linear-gradient(145deg,rgba(42,25,76,.78),rgba(13,12,32,.82));
+  box-shadow:0 0 28px rgba(155,49,255,.09),inset 0 1px rgba(255,255,255,.07);
+}
+html[data-theme="neon"] .gold-button{color:#fff;background:linear-gradient(110deg,#8d37d6,#285fe2);box-shadow:0 0 26px rgba(147,55,255,.35);border-radius:999px}
+html[data-theme="neon"] .hero h1 em,html[data-theme="neon"] .section-heading h2 em,html[data-theme="neon"] .about-copy h2 em,html[data-theme="neon"] .contact-section h2 em{color:#e86aff;text-shadow:0 0 24px rgba(232,106,255,.48)}
+html[data-theme="neon"] .project-thumb{background:#100c23}
+html[data-theme="neon"] .project-card:hover{box-shadow:0 0 36px rgba(86,102,255,.24),0 20px 60px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){html[data-theme="glass"] *,html[data-theme="neon"] *{scroll-behavior:auto;transition-duration:.01ms!important}}
+
+/* User-adjustable typography colors remain active in every visual theme */
+.hero h1,.section-heading h2,.about-copy h2,.contact-section h2,.dialog-copy h2{color:var(--heading-text,#f8f5ee)}
