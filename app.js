@@ -304,7 +304,7 @@ function applyBrandIdentity() {
   root.style.setProperty("--muted", safeColor(colors.muted, "#aaa69d"));
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
-  const theme = ["glass","luxury","retro","neon"].includes(brand.theme) ? brand.theme : "luxury";
+  const theme = ["glass","luxury","retro","neon","dark"].includes(brand.theme) ? brand.theme : "luxury";
   root.dataset.theme = theme;
   const typography = brand.typography || {};
   const clampPercent = (value, fallback) => Math.min(150,Math.max(80,Number(value)||fallback))/100;
