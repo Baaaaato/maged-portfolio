@@ -959,3 +959,57 @@ body{background-image:radial-gradient(ellipse at 14% 9%,rgba(198,164,106,.075),t
 .brand-angle-field{display:flex;align-items:center;gap:12px}
 .brand-angle-field input{flex:1}
 .brand-angle-field output{min-width:42px;color:var(--admin-muted,#a69f92)}
+
+
+/* Oversized featured artwork with a soft, matching blurred atmospheric backdrop */
+.hero-showcase{width:100%;max-width:800px;isolation:isolate}
+.hero-showcase .hero-art{
+  width:100%;
+  max-width:760px;
+  height:clamp(480px,54vw,720px);
+  position:relative;
+  isolation:isolate;
+}
+.hero-art-frame{width:96%;height:96%;position:relative;z-index:2}
+.hero-feature-image{
+  z-index:2;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:scale(1.035);
+  filter:drop-shadow(0 30px 65px rgba(0,0,0,.48));
+}
+.hero-feature-backdrop{
+  display:block;
+  position:absolute;
+  z-index:0;
+  width:138%;
+  height:122%;
+  inset:-11% -19%;
+  object-fit:cover;
+  opacity:.32;
+  filter:blur(42px) saturate(1.18) brightness(.58);
+  transform:scale(1.04);
+  pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 12%,rgba(0,0,0,.82) 38%,transparent 76%);
+  mask-image:radial-gradient(ellipse at center,#000 12%,rgba(0,0,0,.82) 38%,transparent 76%);
+}
+.hero-art-glow{z-index:0;width:110%;height:105%;background:radial-gradient(ellipse,rgba(198,164,106,.13),rgba(198,164,106,.045) 42%,transparent 72%);filter:blur(38px)}
+.hero-feature-cta{z-index:4}
+.showcase-controls,.showcase-project-title{position:relative;z-index:3}
+@media(min-width:1500px){
+  .hero-showcase{max-width:880px}
+  .hero-showcase .hero-art{max-width:840px;height:clamp(560px,48vw,790px)}
+}
+@media(max-width:900px){
+  .hero-showcase{max-width:680px}
+  .hero-showcase .hero-art{max-width:660px;height:clamp(430px,68vw,590px)}
+}
+@media(max-width:620px){
+  .hero-showcase{width:100%;max-width:100%}
+  .hero-showcase .hero-art{height:clamp(350px,105vw,470px);max-width:100%}
+  .hero-feature-backdrop{width:125%;height:112%;inset:-6% -12%;filter:blur(30px) saturate(1.1) brightness(.55);opacity:.27}
+  .hero-feature-image{transform:scale(1.01)}
+}
+@media(prefers-reduced-motion:reduce){.hero-feature-backdrop{filter:blur(28px) brightness(.55)}}
