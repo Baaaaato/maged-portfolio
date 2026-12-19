@@ -1035,6 +1035,11 @@ function updateFeaturedProject(step = 0) {
       backdrop.src = coverUrl;
       backdrop.hidden = false;
     }
+    const heroSection = document.querySelector(".hero");
+    if (heroSection) {
+      heroSection.style.setProperty("--hero-featured-background", 'url("' + coverUrl + '")');
+      heroSection.classList.add("has-featured-background");
+    }
     image.classList.remove("is-changing");
   }, 140);
   host.dataset.projectId = project.id;
