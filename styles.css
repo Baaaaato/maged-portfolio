@@ -1315,3 +1315,5 @@ html[data-theme="retro"] .client-offer-title{font-family:"Space Grotesk","Cairo"
 html[data-theme="luxury"] .client-offer-panel{background:radial-gradient(ellipse at 85% 0%,rgba(198,164,106,.2),transparent 58%),linear-gradient(145deg,#211d17,#0b0b0b)}
 @media(max-width:600px){.client-floating-cta{inset-inline-end:14px;bottom:14px;padding:11px 15px;font-size:.86rem}.client-portal-drawer{width:100vw;padding:22px 18px 26px;gap:18px}.client-offer-panel{padding:23px 20px}.client-portal-drawer .dialog-close{margin-bottom:-38px}}
 @media(prefers-reduced-motion:reduce){.client-floating-cta,.client-portal-drawer,.client-offer-contact{transition:none}}
+
+.client-floating-cta[hidden]{display:none!important}
