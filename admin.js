@@ -1114,6 +1114,27 @@ function setAdminLanguage(lang) {
   const wrap = document.querySelector(".admin-wrap");
   if (wrap) wrap.dir = adminLanguage === "ar" ? "rtl" : "ltr";
   const t = adminI18n[adminLanguage];
+  const adminTextAr = {
+    "WORKSPACE":"مساحة العمل","ACCOUNT":"الحساب","Website content":"محتوى الموقع","Projects":"المشاريع","Collaborations":"التعاونات","Team members":"أعضاء الفريق","Client reviews":"آراء العملاء","Background & design":"الخلفية والتصميم","Clients":"العملاء","Marketing insights":"ذكاء التسويق","Media library":"مكتبة الوسائط","Sign out":"تسجيل الخروج",
+    "WEBSITE CUSTOMIZATION":"تخصيص الموقع","Website Settings":"إعدادات الموقع","Edit your website text in Arabic and English, and update your logo.":"عدّل نصوص الموقع بالعربية والإنجليزية وحدّث الشعار.","Website Identity":"هوية الموقع","Website name":"اسم الموقع","Website Logo":"شعار الموقع","Upload logo":"رفع الشعار","Logo prominence — header and main display":"حجم الشعار في الترويسة والعرض الرئيسي","Other Website Texts — Editable in Both Languages":"نصوص الموقع الأخرى — قابلة للتعديل باللغتين","Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.":"عدّل القوائم والأزرار والتسميات والتصنيفات. اترك الحقل فارغاً لاستخدام النص الافتراضي.",
+    "Social media — منصات التواصل":"منصات التواصل الاجتماعي","Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.":"أضف حسابات التواصل أو عدّلها أو رتّبها أو أخفها. استخدم روابط كاملة واختر أيقونة كل منصة.","+ Add social link":"+ إضافة حساب تواصل","Hero Section — Main Header":"القسم الرئيسي","Main title (English)":"العنوان الرئيسي (إنجليزي)","العنوان الرئيسي (عربي)":"العنوان الرئيسي (عربي)","Main description (English)":"الوصف الرئيسي (إنجليزي)","الوصف الرئيسي (عربي)":"الوصف الرئيسي (عربي)","About Section — من أنا":"قسم من أنا","About title (English)":"عنوان من أنا (إنجليزي)","عنوان من أنا (عربي)":"عنوان من أنا (عربي)","About text (English)":"نبذة (إنجليزي)","نبذة عني (عربي)":"نبذة عني (عربي)","Work Section — أعمالي":"قسم الأعمال","Work title (English)":"عنوان الأعمال (إنجليزي)","عنوان أعمالي (عربي)":"عنوان الأعمال (عربي)","Work description (English)":"وصف الأعمال (إنجليزي)","وصف الأعمال (عربي)":"وصف الأعمال (عربي)","Contact Section — التواصل":"قسم التواصل","Contact title (English)":"عنوان التواصل (إنجليزي)","عنوان التواصل (عربي)":"عنوان التواصل (عربي)","Contact description (English)":"وصف التواصل (إنجليزي)","وصف التواصل (عربي)":"وصف التواصل (عربي)","Save Website Settings":"حفظ إعدادات الموقع",
+    "CONTENT MANAGEMENT":"إدارة المحتوى","Add project":"إضافة مشروع","Save project":"حفظ المشروع","Save brand colors":"حفظ ألوان الهوية","Restore default colors":"استعادة الألوان الافتراضية","Background type":"نوع الخلفية","Default design":"التصميم الافتراضي","Image background":"خلفية صورة","Animated video background":"خلفية فيديو متحركة","Overlay darkness":"درجة تعتيم الخلفية","Background URL":"رابط الخلفية","Upload image or video (MP4 / WebM)":"رفع صورة أو فيديو (MP4 / WebM)","Save background":"حفظ الخلفية","Use default background":"استخدام الخلفية الافتراضية","Refresh":"تحديث","Export consented contacts CSV":"تصدير جهات الاتصال الموافقين على التسويق CSV","No projects yet":"لا توجد مشاريع بعد","No client accounts yet.":"لا توجد حسابات عملاء بعد."
+  };
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let textNode;
+  while((textNode=walker.nextNode())){
+    const parent=textNode.parentElement;
+    if(!parent||["SCRIPT","STYLE"].includes(parent.tagName))continue;
+    if(textNode.__magedAdminOriginal===undefined)textNode.__magedAdminOriginal=textNode.nodeValue;
+    const original=textNode.__magedAdminOriginal;
+    const trimmed=original.trim();
+    const translated=adminLanguage==="ar"?(adminTextAr[trimmed]||trimmed):trimmed;
+    if(translated!==trimmed){const lead=original.match(/^\\s*/)?.[0]||"",tail=original.match(/\\s*$/)?.[0]||"";textNode.nodeValue=lead+translated+tail;}
+    else if(adminLanguage==="en")textNode.nodeValue=original;
+  }
+  const placeholderAr={"Your admin email":"بريد المسؤول","Password":"كلمة المرور","Logo image URL":"رابط صورة الشعار","Logo URL":"رابط الشعار","Background preview":"معاينة الخلفية"};
+  document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{if(!el.dataset.adminOriginalPlaceholder)el.dataset.adminOriginalPlaceholder=el.placeholder;el.placeholder=adminLanguage==="ar"?(placeholderAr[el.dataset.adminOriginalPlaceholder]||el.dataset.adminOriginalPlaceholder):el.dataset.adminOriginalPlaceholder;});
+
   document.querySelectorAll("[data-admin-i18n]").forEach(el => {
     const value = t[el.dataset.adminI18n];
     if (value) el.textContent = value;
