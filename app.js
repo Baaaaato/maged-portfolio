@@ -94,6 +94,8 @@ let projectSearchQuery = "";
 let activeProjectId = null;
 let supabase = null;
 let websiteSettings = null;
+let featuredIndex = 0;
+let featuredTimer = null;
 
 const grid = document.querySelector("#projectGrid");
 const dialog = document.querySelector("#projectDialog");
@@ -831,9 +833,19 @@ clearProjectSearch?.addEventListener("click", () => {
 });
 
 document.getElementById("heroFeatured")?.addEventListener("click", () => {
-  const featured = (window.magedProjects || []).find(p => p.cover_url || p.media_url);
+  const featured = (window.magedProjects || []).find(p => String(p.id) === document.getElementById("heroFeatured")?.dataset.projectId);
   if (featured) openProject(featured.id);
 });
+
+const featuredHost = document.querySelector(".hero-showcase");
+const featuredPrev = document.getElementById("featuredPrev");
+const featuredNext = document.getElementById("featuredNext");
+featuredPrev?.addEventListener("click", () => { updateFeaturedProject(-1); startFeaturedRotation(); });
+featuredNext?.addEventListener("click", () => { updateFeaturedProject(1); startFeaturedRotation(); });
+featuredHost?.addEventListener("mouseenter", () => { if (featuredTimer) window.clearInterval(featuredTimer); });
+featuredHost?.addEventListener("mouseleave", startFeaturedRotation);
+featuredHost?.addEventListener("focusin", () => { if (featuredTimer) window.clearInterval(featuredTimer); });
+featuredHost?.addEventListener("focusout", startFeaturedRotation);
 
 /* =========================
    LOAD PROJECTS
@@ -863,6 +875,7 @@ async function loadProjects() {
 
   renderProjects();
   updateFeaturedProject();
+  startFeaturedRotation();
 }
 
 /* =========================
@@ -880,17 +893,35 @@ loadProjects();
 /* =========================
    IMMERSIVE VISITOR EXPERIENCE
 ========================= */
-function updateFeaturedProject() {
+function updateFeaturedProject(step = 0) {
   const host = document.getElementById("heroFeatured");
   const image = document.getElementById("heroFeaturedImage");
-  const project = (window.magedProjects || []).find(p => safeHttpsUrl(p.cover_url || ""));
-  if (!host || !image || !project) return;
-  image.src = safeHttpsUrl(project.cover_url);
-  image.alt = language === "ar" ? (project.title_ar || project.title || "") : (project.title || "");
-  image.hidden = false;
+  const title = document.getElementById("featuredProjectTitle");
+  const counter = document.getElementById("featuredCounter");
+  const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
+  if (!host || !image || !projects.length) return;
+  featuredIndex = (featuredIndex + step + projects.length) % projects.length;
+  const project = projects[featuredIndex];
+  const projectTitle = language === "ar" ? (project.title_ar || project.title || "") : (project.title || "");
+  image.classList.add("is-changing");
+  window.setTimeout(() => {
+    image.src = safeHttpsUrl(project.cover_url);
+    image.alt = projectTitle;
+    image.hidden = false;
+    image.classList.remove("is-changing");
+  }, 140);
   host.dataset.projectId = project.id;
-  host.setAttribute("aria-label", language === "ar" ? "استكشف العمل المميز" : "Explore featured project");
+  host.setAttribute("aria-label", language === "ar" ? "استكشف: " + projectTitle : "Explore: " + projectTitle);
   host.classList.add("has-feature-image");
+  if (title) title.textContent = projectTitle;
+  if (counter) counter.textContent = String(featuredIndex + 1).padStart(2,"0") + " / " + String(projects.length).padStart(2,"0");
+}
+
+function startFeaturedRotation() {
+  if (featuredTimer) window.clearInterval(featuredTimer);
+  const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
+  if (projects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  featuredTimer = window.setInterval(() => updateFeaturedProject(1), 6200);
 }
 
 function initVisitorExperience() {
