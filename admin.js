@@ -1060,3 +1060,123 @@ $("exportClients")?.addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
  const a=document.createElement("a");a.href=url;a.download="maged-consented-contacts.csv";a.click();URL.revokeObjectURL(url);
 });
+
+
+// Dashboard language and privacy-first marketing guidance.
+let adminLanguage = localStorage.getItem("maged-admin-language") === "ar" ? "ar" : "en";
+const adminI18n = {
+  en: {
+    marketingEyebrow:"GROWTH & STRATEGY",marketingTitle:"Marketing insights",marketingIntro:"Practical ideas based on the content and client information currently available in MAGED.",refresh:"Refresh",
+    privacyNote:"Important: visitor-level analytics and ad retargeting are not active yet. These recommendations do not represent measured visitor behaviour. Add analytics only with the required consent.",
+    publishedProjects:"Published projects",clientAccounts:"Client accounts",marketingOptIns:"Marketing opt-ins",recommendedActions:"Recommended marketing actions",campaignIdeas:"Campaign ideas",
+    campaignVideoTitle:"Showreel campaign",campaignVideoText:"Create a short vertical reel from your strongest video and motion projects, then link directly to the relevant work.",
+    campaignSocialTitle:"Behind the scenes",campaignSocialText:"Publish a before/after edit, lighting setup or motion breakdown to demonstrate your process.",
+    campaignLeadTitle:"Lead magnet",campaignLeadText:"Offer a short creative consultation or project brief template in exchange for a voluntary contact request.",
+    campaignFollowTitle:"Follow-up",campaignFollowText:"Contact only people who explicitly requested a reply or agreed to marketing. Keep an easy unsubscribe option.",
+    recPortfolioTitle:"Strengthen the portfolio",recPortfolioText:"Publish more real examples and concise case studies. Show the brief, your role and the result; never use placeholder work.",
+    recCategoryTitle:"Build category-specific showcases",recCategoryText:"Create one focused showcase for each service you want to sell, then use a matching call-to-action on each showcase.",
+    recConsentTitle:"Grow an opted-in audience",recConsentText:"Add a useful optional newsletter or project-updates signup. Keep marketing consent separate, clear and unchecked by default.",
+    recCampaignTitle:"Nurture interested contacts",recCampaignText:"Send a helpful portfolio update or offer only to contacts who have explicitly opted in, and include an unsubscribe route.",
+    recSocialTitle:"Turn social posts into portfolio visits",recSocialText:"Publish short reels and carousel breakdowns, each linking to one relevant project rather than only the homepage.",
+    recSearchTitle:"Improve search visibility",recSearchText:"Give each project a descriptive title and summary, add useful image alt text, and share project pages with relevant keywords.",
+    noProjects:"There are no published projects yet. Publish your strongest real work before spending on promotion.",
+    noClientAccounts:"No client accounts have been created yet. Add a clear enquiry route and invite interested visitors to become clients.",
+    recommendationsDisclaimer:"These are practical recommendations, not measured visitor insights. Visitor analytics will appear only after a consent-aware analytics feature is installed.",
+    navContent:"Website content",navProjects:"Projects",navPartners:"Collaborations",navTeam:"Team members",navReviews:"Client reviews",navDesign:"Background & design",navClients:"Clients",navMarketing:"Marketing insights",navMedia:"Media library",navLogout:"Sign out",
+    loginTitle:"Admin sign in",loginNote:"This area is for the site owner only.",loginButton:"Sign in",viewSite:"← View website"
+  },
+  ar: {
+    marketingEyebrow:"النمو والاستراتيجية",marketingTitle:"ذكاء التسويق",marketingIntro:"اقتراحات عملية مبنية على محتوى الموقع وبيانات العملاء المتاحة حالياً في MAGED.",refresh:"تحديث",
+    privacyNote:"مهم: تحليلات سلوك الزوار وإعادة الاستهداف الإعلاني غير مفعّلة حالياً. الاقتراحات هنا ليست أرقاماً مقاسة لسلوك الزوار. سنضيف التحليلات بموافقة الزائر المطلوبة.",
+    publishedProjects:"الأعمال المنشورة",clientAccounts:"حسابات العملاء",marketingOptIns:"الموافقون على التسويق",recommendedActions:"اقتراحات تسويقية ننصح بها",campaignIdeas:"أفكار للحملات",
+    campaignVideoTitle:"حملة معرض الأعمال",campaignVideoText:"أنشئ مقطعاً رأسياً قصيراً من أقوى أعمال الفيديو والموشن، واربطه مباشرة بالمشروع المناسب في الموقع.",
+    campaignSocialTitle:"ما وراء الكواليس",campaignSocialText:"انشر مقارنة قبل وبعد المونتاج، أو إعداد الإضاءة، أو شرحاً مختصراً لطريقة تنفيذ العمل.",
+    campaignLeadTitle:"محتوى يجذب العملاء",campaignLeadText:"قدّم استشارة إبداعية قصيرة أو نموذجاً لكتابة موجز المشروع مقابل طلب تواصل اختياري من الزائر.",
+    campaignFollowTitle:"المتابعة",campaignFollowText:"تواصل فقط مع من طلب الرد صراحةً أو وافق على التسويق، مع توفير طريقة سهلة لإلغاء الاشتراك.",
+    recPortfolioTitle:"قوّي معرض الأعمال",recPortfolioText:"انشر أمثلة حقيقية ودراسات حالة مختصرة. وضّح المطلوب ودورك والنتيجة، وتجنب الأعمال الوهمية.",
+    recCategoryTitle:"أنشئ معارض متخصصة لكل خدمة",recCategoryText:"جهّز معرضاً واضحاً لكل خدمة تريد بيعها، وضع دعوة مناسبة للتواصل داخل كل معرض.",
+    recConsentTitle:"ابنِ جمهوراً وافق على التواصل",recConsentText:"أضف اشتراكاً اختيارياً مفيداً للأخبار أو تحديثات الأعمال، واجعل موافقة التسويق منفصلة وواضحة وغير محددة مسبقاً.",
+    recCampaignTitle:"تابع المهتمين بطريقة صحيحة",recCampaignText:"أرسل تحديثات أو عروضاً مفيدة فقط لمن وافقوا صراحةً على التسويق، مع رابط لإلغاء الاشتراك.",
+    recSocialTitle:"حوّل منشورات التواصل إلى زيارات للموقع",recSocialText:"انشر مقاطع قصيرة ومنشورات تشرح الأعمال، واربط كل منشور بمشروع محدد بدلاً من الصفحة الرئيسية فقط.",
+    recSearchTitle:"حسّن ظهور الموقع في البحث",recSearchText:"اكتب عنواناً ووصفاً واضحين لكل مشروع، وأضف وصفاً مناسباً للصور، واستخدم كلمات يبحث عنها العملاء.",
+    noProjects:"لا توجد أعمال منشورة حالياً. انشر أقوى أعمالك الحقيقية قبل إنفاق أي ميزانية على الترويج.",
+    noClientAccounts:"لا توجد حسابات عملاء حتى الآن. وضّح طريقة طلب الخدمة وادعُ المهتمين لاستخدام «كن عميلاً».",
+    recommendationsDisclaimer:"هذه اقتراحات عملية وليست تحليلات مقاسة لسلوك الزوار. لن تظهر إحصائيات الزوار إلا بعد تفعيل تحليلات تراعي الموافقة.",
+    navContent:"محتوى الموقع",navProjects:"المشاريع",navPartners:"التعاونات",navTeam:"أعضاء الفريق",navReviews:"آراء العملاء",navDesign:"الخلفية والتصميم",navClients:"العملاء",navMarketing:"ذكاء التسويق",navMedia:"مكتبة الوسائط",navLogout:"تسجيل الخروج",
+    loginTitle:"دخول المسؤول",loginNote:"هذه المنطقة مخصصة لمالك الموقع فقط.",loginButton:"تسجيل الدخول",viewSite:"← عرض الموقع"
+  }
+};
+function setAdminLanguage(lang) {
+  adminLanguage = lang === "ar" ? "ar" : "en";
+  localStorage.setItem("maged-admin-language", adminLanguage);
+  document.documentElement.lang = adminLanguage;
+  document.documentElement.dir = adminLanguage === "ar" ? "rtl" : "ltr";
+  const wrap = document.querySelector(".admin-wrap");
+  if (wrap) wrap.dir = adminLanguage === "ar" ? "rtl" : "ltr";
+  const t = adminI18n[adminLanguage];
+  document.querySelectorAll("[data-admin-i18n]").forEach(el => {
+    const value = t[el.dataset.adminI18n];
+    if (value) el.textContent = value;
+  });
+  const navKeys = {content:"navContent",projects:"navProjects",partners:"navPartners",team:"navTeam",reviews:"navReviews",design:"navDesign",clients:"navClients",marketing:"navMarketing",media:"navMedia"};
+  document.querySelectorAll(".admin-nav[data-page-target]").forEach(button => {
+    const key = navKeys[button.dataset.pageTarget];
+    if (!key) return;
+    const icon = button.querySelector(".nav-icon");
+    button.replaceChildren();
+    if (icon) button.append(icon);
+    button.append(document.createTextNode(t[key]));
+  });
+  const logout = document.querySelector("#sidebarLogout");
+  if (logout) { const icon=logout.querySelector(".nav-icon"); logout.replaceChildren(); if(icon)logout.append(icon); logout.append(document.createTextNode(t.navLogout)); }
+  const loginTitle = document.querySelector("#loginPanel h1");
+  if (loginTitle) loginTitle.textContent=t.loginTitle;
+  const loginNote = document.querySelector("#loginPanel .hint");
+  if (loginNote) loginNote.textContent=t.loginNote;
+  const loginButton = document.querySelector("#loginButton");
+  if (loginButton) loginButton.textContent=t.loginButton;
+  const view = document.querySelector(".admin-top-actions a");
+  if (view) view.textContent=t.viewSite;
+  const toggle=$("adminLanguageToggle");
+  if(toggle) toggle.textContent=adminLanguage==="ar"?"English":"العربية";
+  if (document.querySelector('[data-admin-page="marketing"].active')) loadMarketingInsights();
+}
+function renderMarketingRecommendations(metrics) {
+  const host=$("marketingRecommendations");
+  if(!host)return;
+  const t=adminI18n[adminLanguage];
+  const recs=[];
+  if(metrics.projects===0) recs.push(["✦",t.noProjects]);
+  else {
+    recs.push(["✧",t.recPortfolioTitle,t.recPortfolioText]);
+    recs.push(["▦",t.recCategoryTitle,t.recCategoryText]);
+  }
+  if(metrics.clients===0) recs.push(["♙",t.noClientAccounts]);
+  if(metrics.optIns===0) recs.push(["◎",t.recConsentTitle,t.recConsentText]);
+  else recs.push(["✉",t.recCampaignTitle,t.recCampaignText]);
+  recs.push(["↗",t.recSocialTitle,t.recSocialText],["⌕",t.recSearchTitle,t.recSearchText]);
+  host.innerHTML=recs.map(([icon,title,description])=>'<article class="marketing-recommendation"><span class="rec-icon">'+icon+'</span><div><strong>'+title+'</strong>'+(description?'<p>'+description+'</p>':'')+'</div></article>').join("")+'<p class="hint">'+t.recommendationsDisclaimer+'</p>';
+}
+async function loadMarketingInsights() {
+  const metricsHost=$("marketingMetrics");
+  if(!metricsHost||!supabase)return;
+  const t=adminI18n[adminLanguage];
+  try{
+    const [projectsResult,clientsResult]=await Promise.all([
+      supabase.from("projects").select("id,category").eq("published",true),
+      supabase.from("client_profiles").select("marketing_consent")
+    ]);
+    if(projectsResult.error)throw projectsResult.error;
+    if(clientsResult.error)throw clientsResult.error;
+    const projects=projectsResult.data||[], clients=clientsResult.data||[];
+    const metrics={projects:projects.length,clients:clients.length,optIns:clients.filter(c=>c.marketing_consent===true).length};
+    metricsHost.innerHTML='<div class="admin-stat"><strong>'+metrics.projects+'</strong><span>'+t.publishedProjects+'</span></div><div class="admin-stat"><strong>'+metrics.clients+'</strong><span>'+t.clientAccounts+'</span></div><div class="admin-stat"><strong>'+metrics.optIns+'</strong><span>'+t.marketingOptIns+'</span></div>';
+    renderMarketingRecommendations(metrics);
+  }catch(error){
+    metricsHost.innerHTML='<p class="hint">'+(adminLanguage==="ar"?"تعذر تحميل المؤشرات: ":"Could not load marketing indicators: ")+safe(error.message||"")+'</p>';
+    renderMarketingRecommendations({projects:0,clients:0,optIns:0});
+  }
+}
+$("adminLanguageToggle")?.addEventListener("click",()=>setAdminLanguage(adminLanguage==="en"?"ar":"en"));
+$("refreshMarketing")?.addEventListener("click",loadMarketingInsights);
+setAdminLanguage(adminLanguage);
