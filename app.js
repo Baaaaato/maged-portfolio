@@ -260,8 +260,8 @@ function applyLogo(logoUrl) {
     }
   });
   const header=document.getElementById("headerLogo"),footer=document.getElementById("footerLogo");
-  if(header){header.style.maxWidth=(176*scale)+"px";header.style.maxHeight=(56*scale)+"px";}
-  if(footer){footer.style.maxWidth=(116*scale)+"px";footer.style.maxHeight=(36*scale)+"px";}
+  if(header){header.style.maxWidth=Math.min(220,176*scale)+"px";header.style.maxHeight=Math.min(68,56*scale)+"px";}
+  if(footer){footer.style.maxWidth=Math.min(150,116*scale)+"px";footer.style.maxHeight=Math.min(48,36*scale)+"px";}
 }
 
 async function loadWebsiteSettings() {
