@@ -185,6 +185,20 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <h3 class="settings-heading">Social media — منصات التواصل</h3>
           <p class="hint wide">Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.</p>
           <div class="wide social-admin-wrap"><div id="socialLinksEditor" class="social-admin-list"></div><button class="admin-button secondary" type="button" id="addSocialLink">+ Add social link</button></div>
+          <h3 class="settings-heading">Client acquisition offer — كن عميلاً</h3>
+          <p class="hint wide">Customize the floating client drawer and its promotional offer in Arabic and English.</p>
+          <label class="wide"><span><input id="clientOfferEnabled" type="checkbox" checked> Show floating “Become a client” invitation</span></label>
+          <label>Offer badge (English)<input id="clientOfferBadgeEn" maxlength="60" value="SPECIAL OFFER"></label>
+          <label>شارة العرض (عربي)<input id="clientOfferBadgeAr" maxlength="60" value="عرض خاص"></label>
+          <label>Offer headline (English)<input id="clientOfferTitleEn" maxlength="100" value="Your first project is on us"></label>
+          <label>عنوان العرض (عربي)<input id="clientOfferTitleAr" maxlength="100" value="أول عمل مجاناً"></label>
+          <label class="wide">Offer description (English)<textarea id="clientOfferDescriptionEn" rows="2">Start your next creative project with a welcome offer for new clients.</textarea></label>
+          <label class="wide">وصف العرض (عربي)<textarea id="clientOfferDescriptionAr" rows="2">ابدأ مشروعك معنا واستفد من عرضنا الترحيبي للعملاء الجدد.</textarea></label>
+          <label>Offer terms (English)<input id="clientOfferTermsEn" maxlength="180" value="Terms apply. Contact us for eligibility and details."></label>
+          <label>شروط العرض (عربي)<input id="clientOfferTermsAr" maxlength="180" value="تطبق الشروط والأحكام — تواصل معنا لمعرفة التفاصيل."></label>
+          <label>CTA button (English)<input id="clientOfferButtonEn" maxlength="60" value="Claim your offer"></label>
+          <label>نص زر العرض (عربي)<input id="clientOfferButtonAr" maxlength="60" value="اطلب عرضك الآن"></label>
+          <label class="wide">Offer contact URL<input id="clientOfferUrl" type="url" placeholder="https://wa.me/..."></label>
           <h3 class="settings-heading">Hero Section — Main Header</h3>
 
           <label>Main title (English)
