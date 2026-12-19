@@ -901,6 +901,7 @@ loadProjects();
 function updateFeaturedProject(step = 0) {
   const host = document.getElementById("heroFeatured");
   const image = document.getElementById("heroFeaturedImage");
+  const backdrop = document.getElementById("heroFeaturedBackdrop");
   const title = document.getElementById("featuredProjectTitle");
   const counter = document.getElementById("featuredCounter");
   const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
@@ -910,9 +911,14 @@ function updateFeaturedProject(step = 0) {
   const projectTitle = language === "ar" ? (project.title_ar || project.title || "") : (project.title || "");
   image.classList.add("is-changing");
   window.setTimeout(() => {
-    image.src = safeHttpsUrl(project.cover_url);
+    const coverUrl = safeHttpsUrl(project.cover_url);
+    image.src = coverUrl;
     image.alt = projectTitle;
     image.hidden = false;
+    if (backdrop) {
+      backdrop.src = coverUrl;
+      backdrop.hidden = false;
+    }
     image.classList.remove("is-changing");
   }, 140);
   host.dataset.projectId = project.id;
