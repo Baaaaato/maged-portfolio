@@ -4,16 +4,19 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
-const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb" };
+const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
 function validHexColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback; }
 function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
-  Object.entries(DEFAULT_BRAND_COLORS).forEach(([key, fallback]) => {
+  ["accent","accentLight","background","text","gradientStart","gradientEnd"].forEach(key => {
     const input = $("brand" + key[0].toUpperCase() + key.slice(1));
     if (!input) return;
-    input.value = validHexColor(colors[key], fallback);
+    input.value = validHexColor(colors[key], DEFAULT_BRAND_COLORS[key]);
     const hex = $("brand" + key[0].toUpperCase() + key.slice(1) + "Hex");
     if (hex) hex.textContent = input.value;
   });
+  if ($("brandColorMode")) $("brandColorMode").value = colors.colorMode === "gradient" ? "gradient" : "solid";
+  if ($("brandGradientAngle")) $("brandGradientAngle").value = Math.min(360,Math.max(0,Number(colors.gradientAngle ?? 120)));
+  if ($("brandGradientAngleValue")) $("brandGradientAngleValue").textContent = $("brandGradientAngle").value + "°";
   previewBrandColors();
 }
 function readBrandColors() {
@@ -21,7 +24,11 @@ function readBrandColors() {
     accent: validHexColor($("brandAccent")?.value, DEFAULT_BRAND_COLORS.accent),
     accentLight: validHexColor($("brandAccentLight")?.value, DEFAULT_BRAND_COLORS.accentLight),
     background: validHexColor($("brandBackground")?.value, DEFAULT_BRAND_COLORS.background),
-    text: validHexColor($("brandText")?.value, DEFAULT_BRAND_COLORS.text)
+    text: validHexColor($("brandText")?.value, DEFAULT_BRAND_COLORS.text),
+    colorMode: $("brandColorMode")?.value === "gradient" ? "gradient" : "solid",
+    gradientStart: validHexColor($("brandGradientStart")?.value, DEFAULT_BRAND_COLORS.gradientStart),
+    gradientEnd: validHexColor($("brandGradientEnd")?.value, DEFAULT_BRAND_COLORS.gradientEnd),
+    gradientAngle: Math.min(360,Math.max(0,Number($("brandGradientAngle")?.value) || 120))
   };
 }
 function previewBrandColors() {
@@ -36,6 +43,8 @@ function previewBrandColors() {
     preview.style.setProperty("--preview-accent-light", colors.accentLight);
     preview.style.setProperty("--preview-bg", colors.background);
     preview.style.setProperty("--preview-text", colors.text);
+    preview.style.setProperty("--preview-gradient", "linear-gradient(" + colors.gradientAngle + "deg," + colors.gradientStart + "," + colors.gradientEnd + ")");
+    preview.classList.toggle("is-gradient",colors.colorMode === "gradient");
   }
 }
 const DEFAULT_COPY = {
@@ -781,7 +790,9 @@ function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)ret
 $("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
-["brandAccent","brandAccentLight","brandBackground","brandText"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+["brandAccent","brandAccentLight","brandBackground","brandText","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+$("brandColorMode")?.addEventListener("change",previewBrandColors);
+$("brandGradientAngle")?.addEventListener("input",()=>{ $("brandGradientAngleValue").textContent=$("brandGradientAngle").value+"°"; previewBrandColors(); });
 $("logoScale")?.addEventListener("input", () => { $("logoScaleValue").textContent = $("logoScale").value + "%"; });
 $("resetBrandButton")?.addEventListener("click", () => setBrandFormValues(DEFAULT_BRAND_COLORS));
 $("saveBrandButton")?.addEventListener("click", async () => {

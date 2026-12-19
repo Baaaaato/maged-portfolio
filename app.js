@@ -292,10 +292,15 @@ function applyBrandIdentity() {
   const colors = brand.colors || {};
   const root = document.documentElement;
   const safeColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback;
+  const start = safeColor(colors.gradientStart, safeColor(colors.accent, "#c6a46a"));
+  const end = safeColor(colors.gradientEnd, "#f0d7a6");
+  const angle = Math.min(360,Math.max(0,Number(colors.gradientAngle ?? 120)));
   root.style.setProperty("--gold", safeColor(colors.accent, "#c6a46a"));
   root.style.setProperty("--gold-light", safeColor(colors.accentLight, "#dfc18a"));
   root.style.setProperty("--bg", safeColor(colors.background, "#0b0c0d"));
   root.style.setProperty("--text", safeColor(colors.text, "#f2f0eb"));
+  root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
+  root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
   const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
   root.style.setProperty("--brand-logo-scale", String(scale));
 }
