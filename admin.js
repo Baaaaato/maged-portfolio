@@ -1035,3 +1035,27 @@ async function loadMediaLibrary(){
  }catch(error){host.textContent=error.message||"Could not load media.";}
 }
 $("refreshMediaLibrary")?.addEventListener("click",loadMediaLibrary);
+
+/* Private client directory. RLS restricts this data to the account owner/admin. */
+async function loadClientDirectory(){
+ const host=$("clientsList");if(!host||!supabase)return;
+ host.textContent="Loading client accounts…";status("clientsStatus","");
+ try{
+  const {data:{session}}=await supabase.auth.getSession();if(!session){host.textContent="Please sign in.";return;}
+  const {data,error}=await supabase.from("client_profiles").select("full_name,email,phone,location_lat,location_lng,marketing_consent,created_at").order("created_at",{ascending:false});
+  if(error)throw error;
+  window.magedClientDirectory=data||[];
+  host.innerHTML=window.magedClientDirectory.length?window.magedClientDirectory.map(c=>'<article class="admin-row"><div><strong>'+safe(c.full_name||"Client")+'</strong><small>'+safe(c.email)+' · '+safe(c.phone||"No phone")+'</small><small>'+(c.marketing_consent?'✓ Marketing consent granted':'No marketing consent')+' · '+new Date(c.created_at).toLocaleDateString()+'</small></div>'+(c.location_lat!=null&&c.location_lng!=null?'<a class="admin-button secondary" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(c.location_lat+","+c.location_lng)+'">View shared location</a>':'')+'</article>').join(""):'<p class="hint">No client accounts yet.</p>';
+  const allowed=window.magedClientDirectory.filter(c=>c.marketing_consent);
+  status("clientsStatus",window.magedClientDirectory.length+" accounts · "+allowed.length+" opted in to marketing.");
+ }catch(error){host.textContent=error.message||"Could not load clients.";status("clientsStatus",error.message||"Could not load clients.",true);}
+}
+$("refreshClients")?.addEventListener("click",loadClientDirectory);
+$("exportClients")?.addEventListener("click",()=>{
+ const rows=(window.magedClientDirectory||[]).filter(c=>c.marketing_consent);
+ if(!rows.length){status("clientsStatus","No contacts have opted in to marketing.",true);return;}
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=["Name,Email,Phone,Marketing consent,Created at",...rows.map(c=>[c.full_name,c.email,c.phone,"yes",c.created_at].map(quote).join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="maged-consented-contacts.csv";a.click();URL.revokeObjectURL(url);
+});
