@@ -14,7 +14,7 @@ import {
 
 const translations = {
   en: {
-    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
+    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
@@ -48,7 +48,7 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
+    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
@@ -220,6 +220,7 @@ function applyWebsiteSettings() {
   applyBrandIdentity();
   applyLogo(websiteSettings.logo_url);
   applySiteBackground();
+  renderClientOffer();
   renderPartners();
   renderTeam();
   renderReviews();
@@ -420,21 +421,51 @@ function updateFooterClock(){
 }
 let clientCoordinates=null;
 const portal=document.getElementById("clientPortalDialog");
+const drawerBackdrop=document.getElementById("clientDrawerBackdrop");
 function portalStatus(message,isError=false){const el=document.getElementById("clientPortalStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9c91":"var(--gold-light)";}}
+function openClientDrawer(){
+ if(!portal)return;
+ portal.classList.add("is-open");portal.setAttribute("aria-hidden","false");
+ if(drawerBackdrop)drawerBackdrop.hidden=false;
+ document.body.classList.add("client-drawer-open");portalStatus("");
+ if(!supabase){portalStatus(language==="ar"?"خدمة الحسابات غير مهيأة حالياً. يمكنك التواصل معنا مباشرة.":"Account service is not configured yet. You can contact us directly.",true);return;}
+ supabase.auth.getSession().then(({data:{session}})=>{
+  const account=document.getElementById("clientPortalAccount");
+  if(session){document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientLoginForm").hidden=true;account.hidden=false;document.getElementById("clientPortalAccountText").textContent=session.user.email||"";}
+  else{account.hidden=true;setClientTab("register");}
+ });
+}
+function closeClientDrawer(){
+ portal?.classList.remove("is-open");portal?.setAttribute("aria-hidden","true");
+ if(drawerBackdrop)drawerBackdrop.hidden=true;
+ document.body.classList.remove("client-drawer-open");
+}
+function renderClientOffer(){
+ const offer=websiteSettings?.site_content?.client_offer||{};
+ const enabled=offer.enabled!==false;
+ const cta=document.getElementById("clientFloatingCta");
+ const footerCta=document.getElementById("clientPortalOpen");
+ if(cta)cta.hidden=!enabled;
+ if(footerCta)footerCta.hidden=!enabled;
+ const pick=(key,fallback)=>String(offer[key+"_"+language]||offer[key+"_ar"]||offer[key+"_en"]||fallback);
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ set("clientOfferBadge",pick("badge",language==="ar"?"عرض خاص":"SPECIAL OFFER"));
+ set("clientOfferTitle",pick("title",language==="ar"?"أول عمل مجاناً":"Your first project is on us"));
+ set("clientOfferDescription",pick("description",language==="ar"?"ابدأ مشروعك معنا واستفد من عرضنا الترحيبي للعملاء الجدد.":"Start your next creative project with a welcome offer for new clients."));
+ set("clientOfferTerms",pick("terms",language==="ar"?"تطبق الشروط والأحكام — تواصل معنا لمعرفة التفاصيل.":"Terms apply. Contact us for eligibility and details."));
+ set("clientOfferContact",pick("button",language==="ar"?"اطلب عرضك الآن":"Claim your offer"));
+ const contact=document.getElementById("clientOfferContact");
+ if(contact){const url=offer.url||"https://wa.me/971567123941";contact.href=/^https:\/\//i.test(url)?url:"#contact";}
+}
 function setClientTab(tab){
  document.querySelectorAll("[data-client-tab]").forEach(b=>b.classList.toggle("active",b.dataset.clientTab===tab));
  const reg=document.getElementById("clientRegisterForm"),login=document.getElementById("clientLoginForm");
  if(reg)reg.hidden=tab!=="register";if(login)login.hidden=tab!=="login";portalStatus("");
 }
-document.getElementById("clientPortalOpen")?.addEventListener("click",async()=>{
- portal?.showModal();portalStatus("");
- if(!supabase){portalStatus(language==="ar"?"خدمة الحسابات غير مهيأة حالياً. تواصل معنا مباشرة.":"Account service is not configured yet. Please contact us.",true);return;}
- const {data:{session}}=await supabase.auth.getSession();
- const account=document.getElementById("clientPortalAccount");
- if(session){document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientLoginForm").hidden=true;account.hidden=false;document.getElementById("clientPortalAccountText").textContent=session.user.email||"";}
- else{account.hidden=true;setClientTab("register");}
-});
-document.getElementById("clientPortalClose")?.addEventListener("click",()=>portal?.close());
+["clientPortalOpen","clientFloatingCta"].forEach(id=>document.getElementById(id)?.addEventListener("click",openClientDrawer));
+document.getElementById("clientPortalClose")?.addEventListener("click",closeClientDrawer);
+drawerBackdrop?.addEventListener("click",closeClientDrawer);
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeClientDrawer();});
 portal?.querySelectorAll("[data-client-tab]").forEach(b=>b.addEventListener("click",()=>setClientTab(b.dataset.clientTab)));
 document.getElementById("clientLocationButton")?.addEventListener("click",()=>{
  const statusEl=document.getElementById("clientLocationStatus");
@@ -470,6 +501,7 @@ function applyLanguage() {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
+  renderClientOffer();
   const languageToggle = document.querySelector("#languageToggle");
 
   if (languageToggle) {
