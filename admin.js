@@ -19,6 +19,28 @@ function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
   if ($("brandGradientAngleValue")) $("brandGradientAngleValue").textContent = $("brandGradientAngle").value + "°";
   previewBrandColors();
 }
+function readThemeSettings() {
+  const selected = document.querySelector('input[name="siteTheme"]:checked')?.value || "luxury";
+  return {
+    theme: ["glass","luxury","retro","neon"].includes(selected) ? selected : "luxury",
+    typography: {
+      heading: Math.min(150,Math.max(80,Number($("typeHeading")?.value)||110)),
+      body: Math.min(150,Math.max(80,Number($("typeBody")?.value)||110)),
+      small: Math.min(150,Math.max(80,Number($("typeSmall")?.value)||105)),
+      weight: ["normal","bold","light"].includes($("typeWeight")?.value) ? $("typeWeight").value : "normal"
+    }
+  };
+}
+function updateThemePreview() {
+  const theme = readThemeSettings();
+  const preview = $("themeLivePreview");
+  if (preview) { preview.dataset.theme = theme.theme; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); }
+  ["heading","body","small"].forEach(key => {
+    const input = $("type"+key[0].toUpperCase()+key.slice(1));
+    const output = $( "type"+key[0].toUpperCase()+key.slice(1)+"Value");
+    if (input && output) output.textContent = input.value + "%";
+  });
+}
 function readBrandColors() {
   return {
     accent: validHexColor($("brandAccent")?.value, DEFAULT_BRAND_COLORS.accent),
@@ -461,6 +483,14 @@ async function loadWebsiteSettings() {
   $("logoScale").value = Number(brand.logoScale) || 150;
   $("logoScaleValue").textContent = $("logoScale").value + "%";
   setBrandFormValues(brand.colors || DEFAULT_BRAND_COLORS);
+  const typography = brand.typography || {};
+  const theme = ["glass","luxury","retro","neon"].includes(brand.theme) ? brand.theme : "luxury";
+  document.querySelectorAll('input[name="siteTheme"]').forEach(input => { input.checked = input.value === theme; });
+  $("typeHeading").value = typography.heading ?? 110;
+  $("typeBody").value = typography.body ?? 110;
+  $("typeSmall").value = typography.small ?? 105;
+  $("typeWeight").value = typography.weight || "normal";
+  updateThemePreview();
 
   status("settingsStatus", "Website settings loaded.");
 }
@@ -496,7 +526,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), brand: { ...(settingsData?.site_content?.brand || {}), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
@@ -791,6 +821,8 @@ $("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("back
 $("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
 ["brandAccent","brandAccentLight","brandBackground","brandText","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+document.querySelectorAll('input[name="siteTheme"]').forEach(input => input.addEventListener("change",updateThemePreview));
+["typeHeading","typeBody","typeSmall","typeWeight"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
 $("brandColorMode")?.addEventListener("change",previewBrandColors);
 $("brandGradientAngle")?.addEventListener("input",()=>{ $("brandGradientAngleValue").textContent=$("brandGradientAngle").value+"°"; previewBrandColors(); });
 $("logoScale")?.addEventListener("input", () => { $("logoScaleValue").textContent = $("logoScale").value + "%"; });
@@ -798,7 +830,7 @@ $("resetBrandButton")?.addEventListener("click", () => setBrandFormValues(DEFAUL
 $("saveBrandButton")?.addEventListener("click", async () => {
   const button = $("saveBrandButton"); button.disabled = true;
   try {
-    const next = { ...(settingsData?.site_content || {}), brand: { ...(settingsData?.site_content?.brand || {}), colors: readBrandColors(), logoScale: Number($("logoScale")?.value) || 150 } };
+    const next = { ...(settingsData?.site_content || {}), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), colors: readBrandColors(), logoScale: Number($("logoScale")?.value) || 150 } };
     const { error } = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
     if (error) throw error;
     settingsData = {...(settingsData || {}),site_content:next};
@@ -806,7 +838,7 @@ $("saveBrandButton")?.addEventListener("click", async () => {
   } catch (error) { status("brandStatus",error.message || "Could not save brand colors.",true); }
   finally { button.disabled = false; }
 });
-$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners,brand:{...(settingsData?.site_content?.brand||{}),colors:readBrandColors(),logoScale:Number($("logoScale")?.value)||150}};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
+$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners,brand:{...(settingsData?.site_content?.brand||{}),...readThemeSettings(),colors:readBrandColors(),logoScale:Number($("logoScale")?.value)||150}};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
 $("backgroundReset")?.addEventListener("click",async()=>{ $("backgroundType").value="none";$("backgroundUrl").value="";$("backgroundFile").value="";backgroundDraftUrl="";previewBackground({});$("backgroundForm").requestSubmit();});
 function readPartnersFromForm(){return partners;}
 function renderPartners(items=[]){partners=Array.isArray(items)?items:[];const host=$("partnerList");if(!host)return;host.innerHTML=partners.length?partners.map((p,i)=>'<div class="partner-card">'+(p.logo?'<img src="'+safe(p.logo)+'" alt="">':'<div class="partner-card img">◇</div>')+'<div class="partner-copy"><strong>'+safe(p.name)+'</strong><small>'+(p.visible?"Visible":"Hidden")+' · Order '+Number(p.order||0)+'</small></div><div class="admin-actions"><button class="admin-button secondary" type="button" data-partner-edit="'+i+'">Edit</button><button class="admin-button danger" type="button" data-partner-delete="'+i+'">Delete</button></div></div>').join(""):'<p class="hint">No companies added yet.</p>';host.querySelectorAll("[data-partner-edit]").forEach(b=>b.onclick=()=>{const p=partners[Number(b.dataset.partnerEdit)];$("partnerId").value=b.dataset.partnerEdit;$("partnerName").value=p.name;$("partnerOrder").value=p.order||0;$("partnerLogoUrl").value=p.logo||"";$("partnerVisible").checked=p.visible!==false;});host.querySelectorAll("[data-partner-delete]").forEach(b=>b.onclick=()=>{partners.splice(Number(b.dataset.partnerDelete),1);savePartners();});}
