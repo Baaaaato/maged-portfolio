@@ -301,6 +301,14 @@ function applyBrandIdentity() {
   root.style.setProperty("--text", safeColor(colors.text, "#f2f0eb"));
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
+  const theme = ["glass","luxury","retro","neon"].includes(brand.theme) ? brand.theme : "luxury";
+  root.dataset.theme = theme;
+  const typography = brand.typography || {};
+  const clampPercent = (value, fallback) => Math.min(150,Math.max(80,Number(value)||fallback))/100;
+  root.style.setProperty("--type-heading-scale",String(clampPercent(typography.heading,110)));
+  root.style.setProperty("--type-body-scale",String(clampPercent(typography.body,110)));
+  root.style.setProperty("--type-small-scale",String(clampPercent(typography.small,105)));
+  root.dataset.typeWeight = ["normal","bold","light"].includes(typography.weight) ? typography.weight : "normal";
   const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
   root.style.setProperty("--brand-logo-scale", String(scale));
 }
