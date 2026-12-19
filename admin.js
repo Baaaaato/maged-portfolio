@@ -4,6 +4,40 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
+const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb" };
+function validHexColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback; }
+function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
+  Object.entries(DEFAULT_BRAND_COLORS).forEach(([key, fallback]) => {
+    const input = $("brand" + key[0].toUpperCase() + key.slice(1));
+    if (!input) return;
+    input.value = validHexColor(colors[key], fallback);
+    const hex = $("brand" + key[0].toUpperCase() + key.slice(1) + "Hex");
+    if (hex) hex.textContent = input.value;
+  });
+  previewBrandColors();
+}
+function readBrandColors() {
+  return {
+    accent: validHexColor($("brandAccent")?.value, DEFAULT_BRAND_COLORS.accent),
+    accentLight: validHexColor($("brandAccentLight")?.value, DEFAULT_BRAND_COLORS.accentLight),
+    background: validHexColor($("brandBackground")?.value, DEFAULT_BRAND_COLORS.background),
+    text: validHexColor($("brandText")?.value, DEFAULT_BRAND_COLORS.text)
+  };
+}
+function previewBrandColors() {
+  const colors = readBrandColors();
+  Object.entries(colors).forEach(([key,value]) => {
+    const hex = $("brand" + key[0].toUpperCase() + key.slice(1) + "Hex");
+    if (hex) hex.textContent = value;
+  });
+  const preview = $("brandLivePreview");
+  if (preview) {
+    preview.style.setProperty("--preview-accent", colors.accent);
+    preview.style.setProperty("--preview-accent-light", colors.accentLight);
+    preview.style.setProperty("--preview-bg", colors.background);
+    preview.style.setProperty("--preview-text", colors.text);
+  }
+}
 const DEFAULT_COPY = {
  heroTitleEn:"Visual stories.<br><em>Lasting impact.</em>", heroTitleAr:"حكايات بصرية.<br><em>تأثير يدوم.</em>",
  heroDescriptionEn:"I turn ideas into visual experiences through video, motion, design and photography.",
@@ -414,6 +448,10 @@ async function loadWebsiteSettings() {
 
   $("logoUrl").value = data.logo_url || "";
   showLogoPreview(data.logo_url || "");
+  const brand = content.brand || {};
+  $("logoScale").value = Number(brand.logoScale) || 150;
+  $("logoScaleValue").textContent = $("logoScale").value + "%";
+  setBrandFormValues(brand.colors || DEFAULT_BRAND_COLORS);
 
   status("settingsStatus", "Website settings loaded.");
 }
@@ -449,7 +487,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm() },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), brand: { ...(settingsData?.site_content?.brand || {}), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
@@ -488,6 +526,7 @@ $("settingsForm").addEventListener("submit", async event => {
 
     $("logoFile").value = "";
     showLogoPreview(logoUrl);
+    $("logoScaleValue").textContent = $("logoScale").value + "%";
 
     settingsData = { ...(settingsData || {}), ...payload };
     status("settingsStatus", "Website settings saved successfully.");
@@ -742,7 +781,21 @@ function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)ret
 $("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
-$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
+["brandAccent","brandAccentLight","brandBackground","brandText"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+$("logoScale")?.addEventListener("input", () => { $("logoScaleValue").textContent = $("logoScale").value + "%"; });
+$("resetBrandButton")?.addEventListener("click", () => setBrandFormValues(DEFAULT_BRAND_COLORS));
+$("saveBrandButton")?.addEventListener("click", async () => {
+  const button = $("saveBrandButton"); button.disabled = true;
+  try {
+    const next = { ...(settingsData?.site_content || {}), brand: { ...(settingsData?.site_content?.brand || {}), colors: readBrandColors(), logoScale: Number($("logoScale")?.value) || 150 } };
+    const { error } = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
+    if (error) throw error;
+    settingsData = {...(settingsData || {}),site_content:next};
+    status("brandStatus","Brand colors saved successfully.");
+  } catch (error) { status("brandStatus",error.message || "Could not save brand colors.",true); }
+  finally { button.disabled = false; }
+});
+$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners,brand:{...(settingsData?.site_content?.brand||{}),colors:readBrandColors(),logoScale:Number($("logoScale")?.value)||150}};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
 $("backgroundReset")?.addEventListener("click",async()=>{ $("backgroundType").value="none";$("backgroundUrl").value="";$("backgroundFile").value="";backgroundDraftUrl="";previewBackground({});$("backgroundForm").requestSubmit();});
 function readPartnersFromForm(){return partners;}
 function renderPartners(items=[]){partners=Array.isArray(items)?items:[];const host=$("partnerList");if(!host)return;host.innerHTML=partners.length?partners.map((p,i)=>'<div class="partner-card">'+(p.logo?'<img src="'+safe(p.logo)+'" alt="">':'<div class="partner-card img">◇</div>')+'<div class="partner-copy"><strong>'+safe(p.name)+'</strong><small>'+(p.visible?"Visible":"Hidden")+' · Order '+Number(p.order||0)+'</small></div><div class="admin-actions"><button class="admin-button secondary" type="button" data-partner-edit="'+i+'">Edit</button><button class="admin-button danger" type="button" data-partner-delete="'+i+'">Delete</button></div></div>').join(""):'<p class="hint">No companies added yet.</p>';host.querySelectorAll("[data-partner-edit]").forEach(b=>b.onclick=()=>{const p=partners[Number(b.dataset.partnerEdit)];$("partnerId").value=b.dataset.partnerEdit;$("partnerName").value=p.name;$("partnerOrder").value=p.order||0;$("partnerLogoUrl").value=p.logo||"";$("partnerVisible").checked=p.visible!==false;});host.querySelectorAll("[data-partner-delete]").forEach(b=>b.onclick=()=>{partners.splice(Number(b.dataset.partnerDelete),1);savePartners();});}

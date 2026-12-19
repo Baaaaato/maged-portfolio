@@ -215,6 +215,7 @@ function applyWebsiteSettings() {
     }
   });
 
+  applyBrandIdentity();
   applyLogo(websiteSettings.logo_url);
   applySiteBackground();
   renderPartners();
@@ -243,34 +244,24 @@ function applySiteName(name) {
 }
 
 function applyLogo(logoUrl) {
-  const logoIds = [
-    ["headerLogo", "headerWordmark"],
-    ["footerLogo", "footerWordmark"]
-  ];
-
-  logoIds.forEach(([imageId, textId]) => {
-    const image = document.getElementById(imageId);
-    const wordmark = document.getElementById(textId);
-
-    if (!image) return;
-
-    if (logoUrl && String(logoUrl).trim()) {
-      image.src = logoUrl;
-      image.alt = "MAGED Logo";
-      image.style.display = "block";
-
-      if (wordmark) wordmark.style.display = "none";
-
-      image.onerror = () => {
-        image.style.display = "none";
-        if (wordmark) wordmark.style.display = "";
-      };
-    } else {
-      image.removeAttribute("src");
-      image.style.display = "none";
-      if (wordmark) wordmark.style.display = "";
+  const brand = websiteSettings?.site_content?.brand || {};
+  const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
+  const logoIds = [["headerLogo","headerWordmark"],["footerLogo","footerWordmark"],["heroBrandLogo",null]];
+  logoIds.forEach(([imageId,textId]) => {
+    const image=document.getElementById(imageId), wordmark=textId?document.getElementById(textId):null;
+    if(!image)return;
+    if(logoUrl && String(logoUrl).trim()){
+      image.src=logoUrl;image.alt="MAGED Logo";image.hidden=false;image.style.display="block";
+      if(wordmark)wordmark.style.display="none";
+      image.onerror=()=>{image.style.display="none";image.hidden=true;if(wordmark)wordmark.style.display="";};
+    }else{
+      image.removeAttribute("src");image.style.display="none";image.hidden=true;
+      if(wordmark)wordmark.style.display="";
     }
   });
+  const header=document.getElementById("headerLogo"),footer=document.getElementById("footerLogo");
+  if(header){header.style.maxWidth=Math.min(220,176*scale)+"px";header.style.maxHeight=Math.min(68,56*scale)+"px";}
+  if(footer){footer.style.maxWidth=Math.min(150,116*scale)+"px";footer.style.maxHeight=Math.min(48,36*scale)+"px";}
 }
 
 async function loadWebsiteSettings() {
@@ -293,6 +284,19 @@ async function loadWebsiteSettings() {
   }
 }
 
+
+function applyBrandIdentity() {
+  const brand = websiteSettings?.site_content?.brand || {};
+  const colors = brand.colors || {};
+  const root = document.documentElement;
+  const safeColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback;
+  root.style.setProperty("--gold", safeColor(colors.accent, "#c6a46a"));
+  root.style.setProperty("--gold-light", safeColor(colors.accentLight, "#dfc18a"));
+  root.style.setProperty("--bg", safeColor(colors.background, "#0b0c0d"));
+  root.style.setProperty("--text", safeColor(colors.text, "#f2f0eb"));
+  const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
+  root.style.setProperty("--brand-logo-scale", String(scale));
+}
 
 function applySiteBackground() {
   const hero = document.querySelector(".hero");
