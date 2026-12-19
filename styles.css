@@ -1098,25 +1098,44 @@ html[data-theme="retro"] .project-card{border-radius:4px}
 html[data-theme="retro"] .project-thumb{filter:saturate(1.12) contrast(1.05)}
 html[data-theme="retro"] .hero h1 em{color:#c5d8eb;text-shadow:0 0 22px rgba(174,209,240,.38)}
 
-/* 04 — Neon Creative */
+/* 04 — Pure Dark / Graphite */
+html[data-theme="dark"]{
+  --font-display:"DM Sans","Cairo",sans-serif;
+  --font-ui:"DM Sans","Cairo",sans-serif;
+  --line:rgba(220,228,240,.13);--line-soft:rgba(220,228,240,.08);
+}
+html[data-theme="dark"] body{
+  background-color:#050607;
+  background-image:radial-gradient(ellipse at 50% -18%,rgba(117,132,153,.12),transparent 43%),linear-gradient(180deg,#050607,#0b0e12 55%,#050607);
+}
+html[data-theme="dark"] .site-header{background:rgba(5,7,9,.9);border-color:rgba(220,228,240,.12)}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .work-section,html[data-theme="dark"] .reviews-section{background:transparent}
+html[data-theme="dark"] .hero h1 em,html[data-theme="dark"] .section-heading h2 em,html[data-theme="dark"] .about-copy h2 em,html[data-theme="dark"] .contact-section h2 em{color:#c5cedb}
+html[data-theme="dark"] .gold-button{color:#f4f6fa;background:linear-gradient(120deg,#303844,#171c24);border:1px solid rgba(220,228,240,.2);box-shadow:0 8px 28px #0008}
+html[data-theme="dark"] .project-card,html[data-theme="dark"] .team-card,html[data-theme="dark"] .review-card{background:linear-gradient(145deg,#14181e,#0a0d11);border-color:rgba(220,228,240,.12)}
+html[data-theme="dark"] .filter-button.active,html[data-theme="dark"] .filter-button:hover{color:#eef2f8;border-color:#77869b;background:#202833}
+html[data-theme="dark"] .project-thumb{background:#0b0e13}
+html[data-theme="dark"] .hero-art-frame{background:linear-gradient(145deg,#1b2028,#090b0e);border-color:rgba(210,220,235,.28)}
+html[data-theme="dark"] .client-offer-panel{background:linear-gradient(145deg,#171c23,#090c10)}
+/* 05 — Neon Creative, restrained dark edition */
 html[data-theme="neon"]{
   --font-display:"Orbitron","Cairo",sans-serif;
   --font-ui:"Space Grotesk","Cairo",sans-serif;
 }
 html[data-theme="neon"] body{
-  background-color:#090617;
-  background-image:radial-gradient(ellipse at 12% 12%,rgba(119,35,183,.32),transparent 38%),radial-gradient(ellipse at 90% 38%,rgba(22,94,190,.2),transparent 36%),linear-gradient(135deg,#090617,#15102b 52%,#080615);
+  background-color:#050509;
+  background-image:radial-gradient(ellipse at 12% 12%,rgba(91,35,133,.17),transparent 38%),radial-gradient(ellipse at 90% 38%,rgba(20,64,124,.12),transparent 36%),linear-gradient(135deg,#050509,#0b0b16 52%,#040508);
 }
-html[data-theme="neon"] .hero:before{background:radial-gradient(circle,rgba(211,56,255,.24),rgba(48,125,255,.12) 42%,transparent 72%)}
+html[data-theme="neon"] .hero:before{background:radial-gradient(circle,rgba(172,48,220,.13),rgba(38,91,170,.07) 42%,transparent 72%)}
 html[data-theme="neon"] .gold-button,html[data-theme="neon"] .filter-button,html[data-theme="neon"] .project-card,html[data-theme="neon"] .team-card,html[data-theme="neon"] .review-card{
-  border:1px solid rgba(201,79,255,.34);
-  background:linear-gradient(145deg,rgba(42,25,76,.78),rgba(13,12,32,.82));
-  box-shadow:0 0 28px rgba(155,49,255,.09),inset 0 1px rgba(255,255,255,.07);
+  border:1px solid rgba(164,83,210,.22);
+  background:linear-gradient(145deg,rgba(24,17,39,.92),rgba(7,8,16,.96));
+  box-shadow:0 0 18px rgba(125,49,185,.06),inset 0 1px rgba(255,255,255,.045);
 }
-html[data-theme="neon"] .gold-button{color:#fff;background:linear-gradient(110deg,#8d37d6,#285fe2);box-shadow:0 0 26px rgba(147,55,255,.35);border-radius:999px}
-html[data-theme="neon"] .hero h1 em,html[data-theme="neon"] .section-heading h2 em,html[data-theme="neon"] .about-copy h2 em,html[data-theme="neon"] .contact-section h2 em{color:#e86aff;text-shadow:0 0 24px rgba(232,106,255,.48)}
+html[data-theme="neon"] .gold-button{color:#f8f4ff;background:linear-gradient(110deg,#512078,#203b75);box-shadow:0 0 16px rgba(112,55,175,.18);border-radius:999px}
+html[data-theme="neon"] .hero h1 em,html[data-theme="neon"] .section-heading h2 em,html[data-theme="neon"] .about-copy h2 em,html[data-theme="neon"] .contact-section h2 em{color:#cf83e8;text-shadow:0 0 14px rgba(198,105,235,.28)}
 html[data-theme="neon"] .project-thumb{background:#100c23}
-html[data-theme="neon"] .project-card:hover{box-shadow:0 0 36px rgba(86,102,255,.24),0 20px 60px rgba(0,0,0,.35)}
+html[data-theme="neon"] .project-card:hover{box-shadow:0 0 24px rgba(86,102,255,.12),0 20px 60px rgba(0,0,0,.48)}
 @media(prefers-reduced-motion:reduce){html[data-theme="glass"] *,html[data-theme="neon"] *{scroll-behavior:auto;transition-duration:.01ms!important}}
 
 /* User-adjustable typography colors remain active in every visual theme */
