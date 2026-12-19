@@ -22,7 +22,7 @@ function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
 function readThemeSettings() {
   const selected = document.querySelector('input[name="siteTheme"]:checked')?.value || "luxury";
   return {
-    theme: ["glass","luxury","retro","neon"].includes(selected) ? selected : "luxury",
+    theme: ["glass","luxury","retro","neon","dark"].includes(selected) ? selected : "luxury",
     typography: {
       heading: Math.min(150,Math.max(80,Number($("typeHeading")?.value)||110)),
       body: Math.min(150,Math.max(80,Number($("typeBody")?.value)||110)),
@@ -521,7 +521,7 @@ async function loadWebsiteSettings() {
   $("logoScaleValue").textContent = $("logoScale").value + "%";
   setBrandFormValues(brand.colors || DEFAULT_BRAND_COLORS);
   const typography = brand.typography || {};
-  const theme = ["glass","luxury","retro","neon"].includes(brand.theme) ? brand.theme : "luxury";
+  const theme = ["glass","luxury","retro","neon","dark"].includes(brand.theme) ? brand.theme : "luxury";
   document.querySelectorAll('input[name="siteTheme"]').forEach(input => { input.checked = input.value === theme; });
   $("typeHeading").value = typography.heading ?? 110;
   $("typeBody").value = typography.body ?? 110;
