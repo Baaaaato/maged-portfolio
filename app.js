@@ -701,12 +701,14 @@ function openProject(id) {
     };
     fullscreenButton?.addEventListener("click", async () => {
       try {
-        if (document.fullscreenElement === stage) {
+        if (stage?.classList.contains("image-zoom-fullscreen-fallback")) {
+          stage.classList.remove("image-zoom-fullscreen-fallback");
+        } else if (document.fullscreenElement === stage) {
           await document.exitFullscreen();
         } else if (stage?.requestFullscreen) {
           await stage.requestFullscreen();
         } else {
-          stage?.classList.toggle("image-zoom-fullscreen-fallback");
+          stage?.classList.add("image-zoom-fullscreen-fallback");
         }
       } catch (error) {
         console.warn("Fullscreen mode is unavailable:", error);
