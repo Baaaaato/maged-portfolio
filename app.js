@@ -18,7 +18,8 @@ const translations = {
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
-    exploreWork:"Explore my work",
+    exploreWork:"Explore my work", featuredCta:"EXPLORE FEATURED WORK ↗",
+    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.",
     heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",
     selectedWork:"SELECTED WORK",
@@ -51,7 +52,8 @@ const translations = {
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
-    exploreWork:"استكشف أعمالي",
+    exploreWork:"استكشف أعمالي", featuredCta:"اكتشف العمل المميز ↗",
+    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.",
     heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",
     selectedWork:"أعمال مختارة",
@@ -88,6 +90,8 @@ let language = localStorage.getItem("maged-language") || "en";
 if (!translations[language]) language = "en";
 
 let activeCategory = "all";
+let projectSearchQuery = "";
+let activeProjectId = null;
 let supabase = null;
 let websiteSettings = null;
 
@@ -421,6 +425,8 @@ function applyLanguage() {
     year.textContent = new Date().getFullYear();
   }
 
+  const searchInput = document.getElementById("projectSearch");
+  if (searchInput) searchInput.placeholder = t.searchProjects || "Search projects…";
   renderProjects();
 }
 
@@ -571,9 +577,16 @@ function renderProjects() {
   if (activeCategory !== "all") {
     list = list.filter(p => p.category === activeCategory);
   }
+  if (projectSearchQuery) {
+    const query = projectSearchQuery.toLocaleLowerCase();
+    list = list.filter(p => [p.title, p.title_ar, p.description, p.description_ar, p.category]
+      .some(value => String(value || "").toLocaleLowerCase().includes(query)));
+  }
 
+  const count = document.getElementById("projectResultCount");
+  if (count) count.textContent = `${list.length} ${t.resultsLabel || "projects"}`;
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">${t.noProjects}</div>`;
+    grid.innerHTML = `<div class="empty-state">${projectSearchQuery ? (t.searchEmpty || t.noProjects) : t.noProjects}</div>`;
     return;
   }
 
@@ -680,10 +693,31 @@ function openProject(id) {
       <h2>${escapeHtml(title || "")}</h2>
       <p>${escapeHtml(description || "")}</p>
       ${pdfMarkup}
+      <div class="project-dialog-navigation">
+        <button type="button" data-project-nav="prev"><span aria-hidden="true">←</span> <span data-nav-label="prev">${language === "ar" ? "المشروع السابق" : "Previous project"}</span></button>
+        <span class="project-dialog-index" data-project-index></span>
+        <button type="button" data-project-nav="next"><span data-nav-label="next">${language === "ar" ? "المشروع التالي" : "Next project"}</span> <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   `;
 
   dialog.showModal();
+  activeProjectId = p.id;
+  const orderedProjects = (window.magedProjects || []).filter(item =>
+    activeCategory === "all" || item.category === activeCategory
+  );
+  const currentIndex = orderedProjects.findIndex(item => String(item.id) === String(p.id));
+  const navIndex = dialogContent.querySelector("[data-project-index]");
+  if (navIndex) navIndex.textContent = `${String(currentIndex + 1).padStart(2,"0")} / ${String(orderedProjects.length).padStart(2,"0")}`;
+  dialogContent.querySelectorAll("[data-project-nav]").forEach(button => {
+    const direction = button.dataset.projectNav;
+    const disabled = orderedProjects.length < 2 || (direction === "prev" && currentIndex <= 0) || (direction === "next" && currentIndex >= orderedProjects.length - 1);
+    button.disabled = disabled;
+    button.addEventListener("click", () => {
+      const nextIndex = currentIndex + (direction === "next" ? 1 : -1);
+      if (orderedProjects[nextIndex]) openProject(orderedProjects[nextIndex].id);
+    });
+  });
 
   if (isImageProject) {
     const stage = dialogContent.querySelector(".image-zoom-stage");
@@ -769,14 +803,32 @@ dialog?.addEventListener("click", e => {
 document.querySelectorAll(".filter-button").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-button").forEach(b => {
-      b.classList.remove("active");
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
     });
-
-    btn.classList.add("active");
     activeCategory = btn.dataset.category;
-
     renderProjects();
   });
+});
+
+const projectSearch = document.getElementById("projectSearch");
+const clearProjectSearch = document.getElementById("clearProjectSearch");
+projectSearch?.addEventListener("input", () => {
+  projectSearchQuery = projectSearch.value.trim();
+  if (clearProjectSearch) clearProjectSearch.hidden = !projectSearch.value;
+  renderProjects();
+});
+clearProjectSearch?.addEventListener("click", () => {
+  if (projectSearch) {
+    projectSearch.value = "";
+    projectSearch.dispatchEvent(new Event("input"));
+    projectSearch.focus();
+  }
+});
+
+document.getElementById("heroFeatured")?.addEventListener("click", () => {
+  const featured = (window.magedProjects || []).find(p => p.cover_url || p.media_url);
+  if (featured) openProject(featured.id);
 });
 
 /* =========================
@@ -806,6 +858,7 @@ async function loadProjects() {
   }
 
   renderProjects();
+  updateFeaturedProject();
 }
 
 /* =========================
@@ -819,3 +872,67 @@ if (supabase) {
 }
 
 loadProjects();
+
+/* =========================
+   IMMERSIVE VISITOR EXPERIENCE
+========================= */
+function updateFeaturedProject() {
+  const host = document.getElementById("heroFeatured");
+  const image = document.getElementById("heroFeaturedImage");
+  const project = (window.magedProjects || []).find(p => safeHttpsUrl(p.cover_url || ""));
+  if (!host || !image || !project) return;
+  image.src = safeHttpsUrl(project.cover_url);
+  image.alt = language === "ar" ? (project.title_ar || project.title || "") : (project.title || "");
+  image.hidden = false;
+  host.dataset.projectId = project.id;
+  host.setAttribute("aria-label", language === "ar" ? "استكشف العمل المميز" : "Explore featured project");
+  host.classList.add("has-feature-image");
+}
+
+function initVisitorExperience() {
+  const progress = document.getElementById("scrollProgress");
+  const backTop = document.getElementById("backToTop");
+  const updateScrollUI = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? window.scrollY / max : 0;
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+    if (backTop) backTop.classList.toggle("is-visible", window.scrollY > 520);
+  };
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+  backTop?.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+  const revealTargets = document.querySelectorAll(
+    ".section-heading,.project-card,.about-copy,.about-mark,.team-card,.review-card,.partner-logo-card,.contact-section>*"
+  );
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12,rootMargin:"0px 0px -35px 0px"});
+    revealTargets.forEach(el => {
+      el.classList.add("reveal-on-scroll");
+      revealObserver.observe(el);
+    });
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navLinks = [...document.querySelectorAll(".main-nav a")];
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          link.classList.toggle("is-current", active);
+          if (active) link.setAttribute("aria-current","location");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, {rootMargin:"-35% 0px -55% 0px"});
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+}
+initVisitorExperience();

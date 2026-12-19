@@ -42,6 +42,8 @@
 
 <body>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- HEADER -->
   <header class="site-header">
 
@@ -85,19 +87,17 @@
         </a>
       </div>
 
-      <div class="hero-art" aria-label="Featured portfolio artwork">
+      <button class="hero-art" id="heroFeatured" type="button" aria-label="Explore featured project">
         <div class="hero-art-glow"></div>
-
+        <img class="hero-feature-image" id="heroFeaturedImage" alt="" hidden>
         <div class="hero-art-frame">
           <span class="frame-top">M / 01</span>
           <span class="frame-center">MAGED</span>
-          <span class="frame-bottom">IDEAS IN MOTION</span>
+          <span class="frame-bottom" data-i18n="heroFooter">IDEAS IN MOTION</span>
         </div>
-
-        <span class="hero-side-note" data-i18n="heroSide">
-          SELECTED CREATIVE WORK
-        </span>
-      </div>
+        <span class="hero-feature-cta" data-i18n="featuredCta">EXPLORE FEATURED WORK ↗</span>
+        <span class="hero-side-note" data-i18n="heroSide">SELECTED CREATIVE WORK</span>
+      </button>
 
       <div class="hero-footer">
         <span>01 — 04</span>
@@ -127,13 +127,21 @@
         </p>
       </div>
 
-      <div class="filters" id="filters">
-        <button class="filter-button active" data-category="all" data-i18n="all">All</button>
-        <button class="filter-button" data-category="video" data-i18n="video">Video</button>
-        <button class="filter-button" data-category="motion" data-i18n="motion">Motion</button>
-        <button class="filter-button" data-category="design" data-i18n="design">Graphic Design</button>
-        <button class="filter-button" data-category="photo" data-i18n="photo">Photography</button>
+      <div class="work-toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-button active" data-category="all" data-i18n="all">All</button>
+          <button class="filter-button" data-category="video" data-i18n="video">Video</button>
+          <button class="filter-button" data-category="motion" data-i18n="motion">Motion</button>
+          <button class="filter-button" data-category="design" data-i18n="design">Graphic Design</button>
+          <button class="filter-button" data-category="photo" data-i18n="photo">Photography</button>
+        </div>
+        <label class="project-search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="projectSearch" class="project-search" type="search" autocomplete="off" data-i18n-placeholder="searchProjects" placeholder="Search projects…">
+          <button id="clearProjectSearch" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+        </label>
       </div>
+      <div class="project-results-line"><span id="projectResultCount" aria-live="polite"></span><span data-i18n="browseHint">Select a project to explore it</span></div>
 
       <div class="project-grid" id="projectGrid">
         <div class="empty-state" data-i18n="loading">
@@ -228,6 +236,8 @@
     </section>
 
   </main>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
 
   <!-- FOOTER -->
   <footer class="site-footer">
