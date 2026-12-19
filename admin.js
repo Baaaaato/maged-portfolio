@@ -4,10 +4,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
-const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
+const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", heading:"#f8f5ee", muted:"#aaa69d", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
 function validHexColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback; }
 function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
-  ["accent","accentLight","background","text","gradientStart","gradientEnd"].forEach(key => {
+  ["accent","accentLight","background","text","heading","muted","gradientStart","gradientEnd"].forEach(key => {
     const input = $("brand" + key[0].toUpperCase() + key.slice(1));
     if (!input) return;
     input.value = validHexColor(colors[key], DEFAULT_BRAND_COLORS[key]);
@@ -47,6 +47,8 @@ function readBrandColors() {
     accentLight: validHexColor($("brandAccentLight")?.value, DEFAULT_BRAND_COLORS.accentLight),
     background: validHexColor($("brandBackground")?.value, DEFAULT_BRAND_COLORS.background),
     text: validHexColor($("brandText")?.value, DEFAULT_BRAND_COLORS.text),
+    heading: validHexColor($("brandHeading")?.value, DEFAULT_BRAND_COLORS.heading),
+    muted: validHexColor($("brandMuted")?.value, DEFAULT_BRAND_COLORS.muted),
     colorMode: $("brandColorMode")?.value === "gradient" ? "gradient" : "solid",
     gradientStart: validHexColor($("brandGradientStart")?.value, DEFAULT_BRAND_COLORS.gradientStart),
     gradientEnd: validHexColor($("brandGradientEnd")?.value, DEFAULT_BRAND_COLORS.gradientEnd),
@@ -820,7 +822,7 @@ function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)ret
 $("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
-["brandAccent","brandAccentLight","brandBackground","brandText","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+["brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
 document.querySelectorAll('input[name="siteTheme"]').forEach(input => input.addEventListener("change",updateThemePreview));
 ["typeHeading","typeBody","typeSmall","typeWeight"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
 $("brandColorMode")?.addEventListener("change",previewBrandColors);
