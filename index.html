@@ -87,18 +87,24 @@
         </a>
       </div>
 
-      <button class="hero-art" id="heroFeatured" type="button" aria-label="Explore featured project">
-        <div class="hero-art-glow"></div>
-        <img class="hero-feature-image" id="heroFeaturedImage" alt="" hidden>
-        <div class="hero-art-frame">
-          <span class="frame-top">M / 01</span>
-          <span class="frame-center">MAGED</span>
-          <img class="hero-brand-logo" id="heroBrandLogo" alt="MAGED brand logo" hidden>
-          <span class="frame-bottom" data-i18n="heroFooter">IDEAS IN MOTION</span>
+      <div class="hero-showcase">
+        <button class="hero-art" id="heroFeatured" type="button" aria-label="Explore featured project">
+          <div class="hero-art-glow"></div>
+          <img class="hero-feature-image" id="heroFeaturedImage" alt="" hidden>
+          <div class="hero-art-frame">
+            <img class="hero-brand-logo" id="heroBrandLogo" alt="MAGED brand logo" hidden>
+            <span class="frame-bottom" data-i18n="heroFooter">SELECTED CREATIVE WORK</span>
+          </div>
+          <span class="hero-feature-cta" data-i18n="featuredCta">EXPLORE FEATURED WORK ↗</span>
+          <span class="hero-side-note" data-i18n="heroSide">SELECTED CREATIVE WORK</span>
+        </button>
+        <div class="showcase-controls" aria-label="Featured projects navigation">
+          <button type="button" id="featuredPrev" aria-label="Previous project">←</button>
+          <span id="featuredCounter" aria-live="polite">01 / 01</span>
+          <button type="button" id="featuredNext" aria-label="Next project">→</button>
         </div>
-        <span class="hero-feature-cta" data-i18n="featuredCta">EXPLORE FEATURED WORK ↗</span>
-        <span class="hero-side-note" data-i18n="heroSide">SELECTED CREATIVE WORK</span>
-      </button>
+        <p class="showcase-project-title" id="featuredProjectTitle"></p>
+      </div>
 
       <div class="hero-footer">
         <span>01 — 04</span>
@@ -154,8 +160,6 @@
 
     <!-- ABOUT -->
     <section class="about-section section-shell" id="about">
-
-      <div class="about-mark">M<span>.</span></div>
 
       <div class="about-copy">
 
