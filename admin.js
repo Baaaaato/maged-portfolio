@@ -476,6 +476,19 @@ async function loadWebsiteSettings() {
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
+  const offer=content.client_offer||{};
+  $("clientOfferEnabled").checked=offer.enabled!==false;
+  $("clientOfferBadgeEn").value=offer.badge_en||"SPECIAL OFFER";
+  $("clientOfferBadgeAr").value=offer.badge_ar||"عرض خاص";
+  $("clientOfferTitleEn").value=offer.title_en||"Your first project is on us";
+  $("clientOfferTitleAr").value=offer.title_ar||"أول عمل مجاناً";
+  $("clientOfferDescriptionEn").value=offer.description_en||"Start your next creative project with a welcome offer for new clients.";
+  $("clientOfferDescriptionAr").value=offer.description_ar||"ابدأ مشروعك معنا واستفد من عرضنا الترحيبي للعملاء الجدد.";
+  $("clientOfferTermsEn").value=offer.terms_en||"Terms apply. Contact us for eligibility and details.";
+  $("clientOfferTermsAr").value=offer.terms_ar||"تطبق الشروط والأحكام — تواصل معنا لمعرفة التفاصيل.";
+  $("clientOfferButtonEn").value=offer.button_en||"Claim your offer";
+  $("clientOfferButtonAr").value=offer.button_ar||"اطلب عرضك الآن";
+  $("clientOfferUrl").value=offer.url||"https://wa.me/971567123941";
 
   $("heroTitleEn").value = data.hero_title_en || DEFAULT_COPY.heroTitleEn;
   $("heroTitleAr").value = data.hero_title_ar || DEFAULT_COPY.heroTitleAr;
@@ -550,7 +563,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),

@@ -270,30 +270,41 @@
   </footer>
 
 
-  <dialog class="client-portal-dialog" id="clientPortalDialog" aria-labelledby="clientPortalTitle">
+  <div class="client-drawer-backdrop" id="clientDrawerBackdrop" hidden></div>
+  <aside class="client-portal-drawer" id="clientPortalDialog" aria-labelledby="clientPortalTitle" aria-hidden="true">
     <button class="dialog-close" id="clientPortalClose" type="button" aria-label="Close">×</button>
-    <p class="eyebrow" data-i18n="clientPortalEyebrow">LET'S WORK TOGETHER</p>
-    <h2 id="clientPortalTitle" data-i18n="clientPortalTitle">كن عميلاً</h2>
-    <p class="client-portal-note" data-i18n="clientPortalNote">أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك.</p>
-    <div class="client-portal-tabs"><button type="button" class="active" data-client-tab="register" data-i18n="clientRegister">إنشاء حساب</button><button type="button" data-client-tab="login" data-i18n="clientLogin">تسجيل الدخول</button></div>
-    <form id="clientRegisterForm" class="client-auth-form">
-      <label><span data-i18n="clientName">الاسم</span><input id="clientName" name="name" autocomplete="name" required maxlength="100"></label>
-      <label><span data-i18n="clientEmail">البريد الإلكتروني</span><input id="clientEmail" name="email" type="email" autocomplete="email" required></label>
-      <label><span data-i18n="clientPhone">رقم الهاتف (اختياري)</span><input id="clientPhone" name="phone" type="tel" autocomplete="tel"></label>
-      <label><span data-i18n="clientPassword">كلمة المرور</span><input id="clientPassword" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
-      <button type="button" class="client-location-button" id="clientLocationButton" data-i18n="clientLocation">مشاركة موقعي (اختياري)</button><small id="clientLocationStatus" class="client-location-status"></small>
-      <label class="client-consent"><input id="clientMarketingConsent" type="checkbox"><span data-i18n="clientConsent">أوافق على استلام تحديثات وعروض عبر البريد أو الهاتف. يمكنني إلغاء الموافقة لاحقاً.</span></label>
-      <button class="gold-button" type="submit" data-i18n="clientCreateAccount">إنشاء حساب</button>
-    </form>
-    <form id="clientLoginForm" class="client-auth-form" hidden>
-      <label><span data-i18n="clientEmail">البريد الإلكتروني</span><input id="clientLoginEmail" type="email" autocomplete="email" required></label>
-      <label><span data-i18n="clientPassword">كلمة المرور</span><input id="clientLoginPassword" type="password" autocomplete="current-password" required></label>
-      <button class="gold-button" type="submit" data-i18n="clientLogin">تسجيل الدخول</button>
-    </form>
-    <div id="clientPortalAccount" class="client-portal-account" hidden><p id="clientPortalAccountText"></p><button type="button" id="clientLogoutButton" class="client-location-button" data-i18n="clientLogout">تسجيل الخروج</button></div>
-    <p class="client-portal-status" id="clientPortalStatus" role="status"></p>
-    <p class="client-privacy-note" data-i18n="clientPrivacy">لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.</p>
-  </dialog>
+    <div class="client-offer-panel" id="clientOfferPanel">
+      <span class="client-offer-badge" id="clientOfferBadge">SPECIAL OFFER</span>
+      <p class="eyebrow" data-i18n="clientPortalEyebrow">LET'S WORK TOGETHER</p>
+      <h2 id="clientPortalTitle" data-i18n="clientPortalTitle">كن عميلاً</h2>
+      <p class="client-offer-title" id="clientOfferTitle">أول عمل مجاناً</p>
+      <p class="client-portal-note" id="clientOfferDescription">ابدأ مشروعك معنا واستفد من عرضنا الترحيبي للعملاء الجدد.</p>
+      <small class="client-offer-terms" id="clientOfferTerms">تطبق الشروط والأحكام — تواصل معنا لمعرفة التفاصيل.</small>
+      <a class="client-offer-contact" id="clientOfferContact" href="https://wa.me/971567123941" target="_blank" rel="noopener">اطلب عرضك الآن ↗</a>
+    </div>
+    <div class="client-drawer-account">
+      <p class="client-drawer-caption" data-i18n="clientDrawerCaption">YOUR CREATIVE PARTNER STARTS HERE</p>
+      <div class="client-portal-tabs"><button type="button" class="active" data-client-tab="register" data-i18n="clientRegister">إنشاء حساب</button><button type="button" data-client-tab="login" data-i18n="clientLogin">تسجيل الدخول</button></div>
+      <form id="clientRegisterForm" class="client-auth-form">
+        <label><span data-i18n="clientName">الاسم</span><input id="clientName" name="name" autocomplete="name" required maxlength="100"></label>
+        <label><span data-i18n="clientEmail">البريد الإلكتروني</span><input id="clientEmail" name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="clientPhone">رقم الهاتف (اختياري)</span><input id="clientPhone" name="phone" type="tel" autocomplete="tel"></label>
+        <label><span data-i18n="clientPassword">كلمة المرور</span><input id="clientPassword" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button type="button" class="client-location-button" id="clientLocationButton" data-i18n="clientLocation">مشاركة موقعي (اختياري)</button><small id="clientLocationStatus" class="client-location-status"></small>
+        <label class="client-consent"><input id="clientMarketingConsent" type="checkbox"><span data-i18n="clientConsent">أوافق على استلام تحديثات وعروض، ويمكنني إلغاء الموافقة لاحقاً.</span></label>
+        <button class="gold-button" type="submit" data-i18n="clientCreateAccount">إنشاء حساب</button>
+      </form>
+      <form id="clientLoginForm" class="client-auth-form" hidden>
+        <label><span data-i18n="clientEmail">البريد الإلكتروني</span><input id="clientLoginEmail" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="clientPassword">كلمة المرور</span><input id="clientLoginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="gold-button" type="submit" data-i18n="clientLogin">تسجيل الدخول</button>
+      </form>
+      <div id="clientPortalAccount" class="client-portal-account" hidden><p id="clientPortalAccountText"></p><button type="button" id="clientLogoutButton" class="client-location-button" data-i18n="clientLogout">تسجيل الخروج</button></div>
+      <p class="client-portal-status" id="clientPortalStatus" role="status"></p>
+      <p class="client-privacy-note" data-i18n="clientPrivacy">لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.</p>
+    </div>
+  </aside>
+  <button class="client-floating-cta" id="clientFloatingCta" type="button"><span class="client-floating-icon">✦</span><span data-i18n="clientCta">كن عميلاً</span><span class="client-floating-arrow">↗</span></button>
 
   <!-- PROJECT DETAILS -->
   <dialog class="project-dialog" id="projectDialog">
