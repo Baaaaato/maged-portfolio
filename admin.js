@@ -846,7 +846,7 @@ document.querySelectorAll("[data-page-target]").forEach(button => button.addEven
   const target = button.dataset.pageTarget;
   document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item.dataset.pageTarget === target));
   document.querySelectorAll("[data-admin-page]").forEach(page => page.classList.toggle("active", page.dataset.adminPage === target));
-  if (target === "clients") loadClientDirectory();
+  if (target === "clients") { loadCrmLeads(); loadClientDirectory(); }
 }));
 $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
@@ -1049,6 +1049,32 @@ async function loadMediaLibrary(){
  }catch(error){host.textContent=error.message||"Could not load media.";}
 }
 $("refreshMediaLibrary")?.addEventListener("click",loadMediaLibrary);
+
+/* Private CRM pipeline. All records are protected by the crm_leads admin-only RLS policies. */
+let crmLeads=[];
+const CRM_STAGES={new:"New enquiry",contacted:"Contacted",qualified:"Qualified",proposal:"Proposal sent",won:"Won",lost:"Lost"};
+function resetCrmForm(){ $("crmLeadForm")?.reset(); $("crmLeadId").value=""; $("crmFormHeading").textContent="Add a new enquiry"; $("crmSaveButton").textContent="Save client enquiry"; }
+function renderCrmMetrics(){
+ const open=crmLeads.filter(x=>!["won","lost"].includes(x.stage)).length;
+ const won=crmLeads.filter(x=>x.stage==="won").reduce((n,x)=>n+Number(x.deal_value||0),0);
+ $("crmMetrics").innerHTML='<div class="admin-stat"><strong>'+crmLeads.length+'</strong><span>All leads</span></div><div class="admin-stat"><strong>'+open+'</strong><span>Open opportunities</span></div><div class="admin-stat"><strong>'+won.toLocaleString(undefined,{maximumFractionDigits:2})+'</strong><span>Won value (AED)</span></div>';
+}
+function renderCrmLeads(){
+ const host=$("crmLeadsList");if(!host)return;
+ const q=($("crmSearch")?.value||"").trim().toLowerCase();
+ const rows=crmLeads.filter(c=>[c.full_name,c.email,c.phone,c.company,c.service,c.source].some(v=>String(v||"").toLowerCase().includes(q)));
+ host.innerHTML=rows.length?rows.map(c=>'<article class="crm-lead"><div class="crm-lead-head"><div><strong>'+safe(c.full_name)+'</strong><div class="crm-lead-meta"><span>'+safe(c.company||"Individual")+'</span><span>'+safe(c.email||"No email")+'</span><span>'+safe(c.phone||"No phone")+'</span></div></div><span class="crm-stage">'+safe(CRM_STAGES[c.stage]||c.stage)+'</span></div><div class="crm-lead-meta"><span>Service: '+safe(c.service||"Not specified")+'</span><span>Source: '+safe(c.source||"Other")+'</span><span>Deal: AED '+Number(c.deal_value||0).toLocaleString()+'</span><span>Follow-up: '+safe(c.next_follow_up||"Not set")+'</span></div>'+(c.notes?'<div class="crm-lead-notes">'+safe(c.notes)+'</div>':'')+'<div class="crm-lead-meta"><span>'+(c.marketing_consent?'✓ Marketing consent recorded':'No marketing consent')+'</span><span>Added '+new Date(c.created_at).toLocaleDateString()+'</span></div><div class="crm-lead-actions"><button class="admin-button secondary" type="button" data-crm-edit="'+c.id+'">Edit</button><button class="admin-button danger" type="button" data-crm-delete="'+c.id+'">Delete</button>'+(c.phone?'<a class="admin-button secondary" href="https://wa.me/'+encodeURIComponent(c.phone.replace(/[^0-9]/g,""))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div></article>').join(""):'<p class="hint">No matching enquiries yet. Add the first lead using the form above.</p>';
+ host.querySelectorAll("[data-crm-edit]").forEach(b=>b.addEventListener("click",()=>{const c=crmLeads.find(x=>x.id===b.dataset.crmEdit);if(!c)return;$("crmLeadId").value=c.id;$("crmName").value=c.full_name||"";$("crmEmail").value=c.email||"";$("crmPhone").value=c.phone||"";$("crmCompany").value=c.company||"";$("crmService").value=c.service||"";$("crmSource").value=c.source||"Other";$("crmStage").value=c.stage||"new";$("crmValue").value=c.deal_value??"";$("crmFollowUp").value=c.next_follow_up||"";$("crmNotes").value=c.notes||"";$("crmConsent").checked=c.marketing_consent===true;$("crmFormHeading").textContent="Edit client enquiry";$("crmSaveButton").textContent="Update enquiry";$("crmLeadForm").scrollIntoView({behavior:"smooth",block:"start"});}));
+ host.querySelectorAll("[data-crm-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this CRM record permanently?"))return;const {error}=await supabase.from("crm_leads").delete().eq("id",b.dataset.crmDelete);if(error){status("crmStatus",error.message,true);return;}await loadCrmLeads();status("crmStatus","CRM record deleted.");}));
+}
+async function loadCrmLeads(){
+ const host=$("crmLeadsList");if(!host||!supabase)return;host.textContent="Loading CRM…";
+ try{const {data,error}=await supabase.from("crm_leads").select("*").order("created_at",{ascending:false});if(error)throw error;crmLeads=data||[];renderCrmMetrics();renderCrmLeads();status("crmStatus",crmLeads.length+" enquiries in your private pipeline.");}
+ catch(error){host.textContent=error.message||"Could not load CRM. Run crm-migration.sql in Supabase first.";status("crmStatus",error.message||"CRM unavailable.",true);}
+}
+$("crmLeadForm")?.addEventListener("submit",async e=>{e.preventDefault();const button=$("crmSaveButton");button.disabled=true;const payload={full_name:$("crmName").value.trim(),email:$("crmEmail").value.trim()||null,phone:$("crmPhone").value.trim()||null,company:$("crmCompany").value.trim()||null,service:$("crmService").value||null,source:$("crmSource").value,stage:$("crmStage").value,deal_value:Number($("crmValue").value)||0,next_follow_up:$("crmFollowUp").value||null,notes:$("crmNotes").value.trim()||null,marketing_consent:$("crmConsent").checked};try{const id=$("crmLeadId").value;const result=id?await supabase.from("crm_leads").update(payload).eq("id",id):await supabase.from("crm_leads").insert(payload);if(result.error)throw result.error;resetCrmForm();await loadCrmLeads();status("crmStatus",id?"Enquiry updated successfully.":"New enquiry saved successfully.");}catch(error){status("crmStatus",error.message||"Could not save enquiry.",true);}finally{button.disabled=false;}});
+$("crmResetButton")?.addEventListener("click",resetCrmForm);
+$("crmSearch")?.addEventListener("input",renderCrmLeads);
 
 /* Private client directory. RLS restricts this data to the account owner/admin. */
 async function loadClientDirectory(){
