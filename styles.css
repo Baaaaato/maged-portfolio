@@ -1036,7 +1036,6 @@ html[data-type-weight="light"] .hero h1,html[data-type-weight="light"] .section-
 /* 01 — Apple-inspired Liquid Glass */
 html[data-theme="glass"]{
   --font-display:"Inter","Cairo",sans-serif;--font-ui:"Inter","Cairo",sans-serif;
-  --gold:#b9c9e8;--gold-light:#e3edff;
   --line:rgba(255,255,255,.17);--line-soft:rgba(255,255,255,.12);
 }
 html[data-theme="glass"] body{
@@ -1083,7 +1082,6 @@ html[data-theme="luxury"] .hero h1 em,html[data-theme="luxury"] .section-heading
 html[data-theme="retro"]{
   --font-display:"Space Grotesk","Cairo",sans-serif;
   --font-ui:"IBM Plex Mono","Cairo",monospace;
-  --gold:#d5e7f5;--gold-light:#fff;
 }
 html[data-theme="retro"] body{
   background-color:#10131a;
@@ -1104,7 +1102,6 @@ html[data-theme="retro"] .hero h1 em{color:#c5d8eb;text-shadow:0 0 22px rgba(174
 html[data-theme="neon"]{
   --font-display:"Orbitron","Cairo",sans-serif;
   --font-ui:"Space Grotesk","Cairo",sans-serif;
-  --gold:#e45cff;--gold-light:#5deaff;
 }
 html[data-theme="neon"] body{
   background-color:#090617;
@@ -1121,3 +1118,6 @@ html[data-theme="neon"] .hero h1 em,html[data-theme="neon"] .section-heading h2 
 html[data-theme="neon"] .project-thumb{background:#100c23}
 html[data-theme="neon"] .project-card:hover{box-shadow:0 0 36px rgba(86,102,255,.24),0 20px 60px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){html[data-theme="glass"] *,html[data-theme="neon"] *{scroll-behavior:auto;transition-duration:.01ms!important}}
+
+/* User-adjustable typography colors remain active in every visual theme */
+.hero h1,.section-heading h2,.about-copy h2,.contact-section h2,.dialog-copy h2{color:var(--heading-text,#f8f5ee)}
