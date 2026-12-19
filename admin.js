@@ -1060,3 +1060,146 @@ $("exportClients")?.addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
  const a=document.createElement("a");a.href=url;a.download="maged-consented-contacts.csv";a.click();URL.revokeObjectURL(url);
 });
+
+
+// Dashboard language and privacy-first marketing guidance.
+let adminLanguage = localStorage.getItem("maged-admin-language") === "ar" ? "ar" : "en";
+const adminI18n = {
+  en: {
+    marketingEyebrow:"GROWTH & STRATEGY",marketingTitle:"Marketing insights",marketingIntro:"Practical ideas based on the content and client information currently available in MAGED.",refresh:"Refresh",
+    privacyNote:"Important: visitor-level analytics and ad retargeting are not active yet. These recommendations do not represent measured visitor behaviour. Add analytics only with the required consent.",
+    publishedProjects:"Published projects",clientAccounts:"Client accounts",marketingOptIns:"Marketing opt-ins",recommendedActions:"Recommended marketing actions",campaignIdeas:"Campaign ideas",
+    campaignVideoTitle:"Showreel campaign",campaignVideoText:"Create a short vertical reel from your strongest video and motion projects, then link directly to the relevant work.",
+    campaignSocialTitle:"Behind the scenes",campaignSocialText:"Publish a before/after edit, lighting setup or motion breakdown to demonstrate your process.",
+    campaignLeadTitle:"Lead magnet",campaignLeadText:"Offer a short creative consultation or project brief template in exchange for a voluntary contact request.",
+    campaignFollowTitle:"Follow-up",campaignFollowText:"Contact only people who explicitly requested a reply or agreed to marketing. Keep an easy unsubscribe option.",
+    recPortfolioTitle:"Strengthen the portfolio",recPortfolioText:"Publish more real examples and concise case studies. Show the brief, your role and the result; never use placeholder work.",
+    recCategoryTitle:"Build category-specific showcases",recCategoryText:"Create one focused showcase for each service you want to sell, then use a matching call-to-action on each showcase.",
+    recConsentTitle:"Grow an opted-in audience",recConsentText:"Add a useful optional newsletter or project-updates signup. Keep marketing consent separate, clear and unchecked by default.",
+    recCampaignTitle:"Nurture interested contacts",recCampaignText:"Send a helpful portfolio update or offer only to contacts who have explicitly opted in, and include an unsubscribe route.",
+    recSocialTitle:"Turn social posts into portfolio visits",recSocialText:"Publish short reels and carousel breakdowns, each linking to one relevant project rather than only the homepage.",
+    recSearchTitle:"Improve search visibility",recSearchText:"Give each project a descriptive title and summary, add useful image alt text, and share project pages with relevant keywords.",
+    noProjects:"There are no published projects yet. Publish your strongest real work before spending on promotion.",
+    noClientAccounts:"No client accounts have been created yet. Add a clear enquiry route and invite interested visitors to become clients.",
+    recommendationsDisclaimer:"These are practical recommendations, not measured visitor insights. Visitor analytics will appear only after a consent-aware analytics feature is installed.",
+    clientsTitle:"Clients",clientsIntro:"Only registered clients are shown here. Marketing consent is recorded separately and is never assumed.",exportContacts:"Export consented contacts CSV",navContent:"Website content",navProjects:"Projects",navPartners:"Collaborations",navTeam:"Team members",navReviews:"Client reviews",navDesign:"Background & design",navClients:"Clients",navMarketing:"Marketing insights",navMedia:"Media library",navLogout:"Sign out",
+    loginTitle:"Admin sign in",loginNote:"This area is for the site owner only.",loginButton:"Sign in",viewSite:"← View website"
+  },
+  ar: {
+    marketingEyebrow:"النمو والاستراتيجية",marketingTitle:"ذكاء التسويق",marketingIntro:"اقتراحات عملية مبنية على محتوى الموقع وبيانات العملاء المتاحة حالياً في MAGED.",refresh:"تحديث",
+    privacyNote:"مهم: تحليلات سلوك الزوار وإعادة الاستهداف الإعلاني غير مفعّلة حالياً. الاقتراحات هنا ليست أرقاماً مقاسة لسلوك الزوار. سنضيف التحليلات بموافقة الزائر المطلوبة.",
+    publishedProjects:"الأعمال المنشورة",clientAccounts:"حسابات العملاء",marketingOptIns:"الموافقون على التسويق",recommendedActions:"اقتراحات تسويقية ننصح بها",campaignIdeas:"أفكار للحملات",
+    campaignVideoTitle:"حملة معرض الأعمال",campaignVideoText:"أنشئ مقطعاً رأسياً قصيراً من أقوى أعمال الفيديو والموشن، واربطه مباشرة بالمشروع المناسب في الموقع.",
+    campaignSocialTitle:"ما وراء الكواليس",campaignSocialText:"انشر مقارنة قبل وبعد المونتاج، أو إعداد الإضاءة، أو شرحاً مختصراً لطريقة تنفيذ العمل.",
+    campaignLeadTitle:"محتوى يجذب العملاء",campaignLeadText:"قدّم استشارة إبداعية قصيرة أو نموذجاً لكتابة موجز المشروع مقابل طلب تواصل اختياري من الزائر.",
+    campaignFollowTitle:"المتابعة",campaignFollowText:"تواصل فقط مع من طلب الرد صراحةً أو وافق على التسويق، مع توفير طريقة سهلة لإلغاء الاشتراك.",
+    recPortfolioTitle:"قوّي معرض الأعمال",recPortfolioText:"انشر أمثلة حقيقية ودراسات حالة مختصرة. وضّح المطلوب ودورك والنتيجة، وتجنب الأعمال الوهمية.",
+    recCategoryTitle:"أنشئ معارض متخصصة لكل خدمة",recCategoryText:"جهّز معرضاً واضحاً لكل خدمة تريد بيعها، وضع دعوة مناسبة للتواصل داخل كل معرض.",
+    recConsentTitle:"ابنِ جمهوراً وافق على التواصل",recConsentText:"أضف اشتراكاً اختيارياً مفيداً للأخبار أو تحديثات الأعمال، واجعل موافقة التسويق منفصلة وواضحة وغير محددة مسبقاً.",
+    recCampaignTitle:"تابع المهتمين بطريقة صحيحة",recCampaignText:"أرسل تحديثات أو عروضاً مفيدة فقط لمن وافقوا صراحةً على التسويق، مع رابط لإلغاء الاشتراك.",
+    recSocialTitle:"حوّل منشورات التواصل إلى زيارات للموقع",recSocialText:"انشر مقاطع قصيرة ومنشورات تشرح الأعمال، واربط كل منشور بمشروع محدد بدلاً من الصفحة الرئيسية فقط.",
+    recSearchTitle:"حسّن ظهور الموقع في البحث",recSearchText:"اكتب عنواناً ووصفاً واضحين لكل مشروع، وأضف وصفاً مناسباً للصور، واستخدم كلمات يبحث عنها العملاء.",
+    noProjects:"لا توجد أعمال منشورة حالياً. انشر أقوى أعمالك الحقيقية قبل إنفاق أي ميزانية على الترويج.",
+    noClientAccounts:"لا توجد حسابات عملاء حتى الآن. وضّح طريقة طلب الخدمة وادعُ المهتمين لاستخدام «كن عميلاً».",
+    recommendationsDisclaimer:"هذه اقتراحات عملية وليست تحليلات مقاسة لسلوك الزوار. لن تظهر إحصائيات الزوار إلا بعد تفعيل تحليلات تراعي الموافقة.",
+    clientsTitle:"العملاء",clientsIntro:"تظهر هنا الحسابات المسجلة فقط. تتم إدارة موافقة التسويق بشكل منفصل ولا نفترض الموافقة أبداً.",exportContacts:"تصدير جهات الاتصال الموافقين على التسويق CSV",navContent:"محتوى الموقع",navProjects:"المشاريع",navPartners:"التعاونات",navTeam:"أعضاء الفريق",navReviews:"آراء العملاء",navDesign:"الخلفية والتصميم",navClients:"العملاء",navMarketing:"ذكاء التسويق",navMedia:"مكتبة الوسائط",navLogout:"تسجيل الخروج",
+    loginTitle:"دخول المسؤول",loginNote:"هذه المنطقة مخصصة لمالك الموقع فقط.",loginButton:"تسجيل الدخول",viewSite:"← عرض الموقع"
+  }
+};
+function setAdminLanguage(lang) {
+  adminLanguage = lang === "ar" ? "ar" : "en";
+  localStorage.setItem("maged-admin-language", adminLanguage);
+  document.documentElement.lang = adminLanguage;
+  document.documentElement.dir = adminLanguage === "ar" ? "rtl" : "ltr";
+  const wrap = document.querySelector(".admin-wrap");
+  if (wrap) wrap.dir = adminLanguage === "ar" ? "rtl" : "ltr";
+  const t = adminI18n[adminLanguage];
+  const adminTextAr = {
+    "WORKSPACE":"مساحة العمل","ACCOUNT":"الحساب","Website content":"محتوى الموقع","Projects":"المشاريع","Collaborations":"التعاونات","Team members":"أعضاء الفريق","Client reviews":"آراء العملاء","Background & design":"الخلفية والتصميم","Clients":"العملاء","Marketing insights":"ذكاء التسويق","Media library":"مكتبة الوسائط","Sign out":"تسجيل الخروج",
+    "WEBSITE CUSTOMIZATION":"تخصيص الموقع","Website Settings":"إعدادات الموقع","Edit your website text in Arabic and English, and update your logo.":"عدّل نصوص الموقع بالعربية والإنجليزية وحدّث الشعار.","Website Identity":"هوية الموقع","Website name":"اسم الموقع","Website Logo":"شعار الموقع","Upload logo":"رفع الشعار","Logo prominence — header and main display":"حجم الشعار في الترويسة والعرض الرئيسي","Other Website Texts — Editable in Both Languages":"نصوص الموقع الأخرى — قابلة للتعديل باللغتين","Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.":"عدّل القوائم والأزرار والتسميات والتصنيفات. اترك الحقل فارغاً لاستخدام النص الافتراضي.",
+    "Social media — منصات التواصل":"منصات التواصل الاجتماعي","Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.":"أضف حسابات التواصل أو عدّلها أو رتّبها أو أخفها. استخدم روابط كاملة واختر أيقونة كل منصة.","+ Add social link":"+ إضافة حساب تواصل","Hero Section — Main Header":"القسم الرئيسي","Main title (English)":"العنوان الرئيسي (إنجليزي)","العنوان الرئيسي (عربي)":"العنوان الرئيسي (عربي)","Main description (English)":"الوصف الرئيسي (إنجليزي)","الوصف الرئيسي (عربي)":"الوصف الرئيسي (عربي)","About Section — من أنا":"قسم من أنا","About title (English)":"عنوان من أنا (إنجليزي)","عنوان من أنا (عربي)":"عنوان من أنا (عربي)","About text (English)":"نبذة (إنجليزي)","نبذة عني (عربي)":"نبذة عني (عربي)","Work Section — أعمالي":"قسم الأعمال","Work title (English)":"عنوان الأعمال (إنجليزي)","عنوان أعمالي (عربي)":"عنوان الأعمال (عربي)","Work description (English)":"وصف الأعمال (إنجليزي)","وصف الأعمال (عربي)":"وصف الأعمال (عربي)","Contact Section — التواصل":"قسم التواصل","Contact title (English)":"عنوان التواصل (إنجليزي)","عنوان التواصل (عربي)":"عنوان التواصل (عربي)","Contact description (English)":"وصف التواصل (إنجليزي)","وصف التواصل (عربي)":"وصف التواصل (عربي)","Save Website Settings":"حفظ إعدادات الموقع",
+    "Project title (English)":"عنوان المشروع (إنجليزي)","Category":"التصنيف","Video":"فيديو","Motion Graphics":"موشن جرافيك","Graphic Design":"تصميم جرافيك","Photography":"تصوير فوتوغرافي","Media type":"نوع الوسائط","YouTube video":"فيديو يوتيوب","Google Drive video":"فيديو من Google Drive","Direct video URL":"رابط فيديو مباشر","Image":"صورة","Other embed URL":"رابط تضمين آخر","Upload project media from your computer":"ارفع ملفات المشروع من جهازك","Maximum file size: 50 MB. You can also use an external link below.":"الحد الأقصى 50 ميجابايت. يمكنك أيضاً استخدام رابط خارجي أدناه.","Media URL":"رابط الوسائط","Upload cover image from your computer (optional)":"رفع صورة الغلاف من جهازك (اختياري)","Cover image URL (optional)":"رابط صورة الغلاف (اختياري)","Attach PDF files (optional, multiple files allowed)":"إرفاق ملفات PDF (اختياري، يمكن اختيار عدة ملفات)","PDF documents will appear with this project. Maximum 50 MB per file.":"ستظهر ملفات PDF مع المشروع. الحد الأقصى 50 ميجابايت لكل ملف.","Description (English)":"الوصف (إنجليزي)","Sort order":"ترتيب العرض","Published on public website":"منشور على الموقع العام","Clear form":"مسح الحقول","Existing projects":"المشاريع الحالية","YOUR NETWORK":"شبكتك المهنية","Company name":"اسم الشركة","Display order":"ترتيب العرض","Logo URL":"رابط الشعار","Upload company logo":"رفع شعار الشركة","Show on public website":"إظهار على الموقع العام","Save company":"حفظ الشركة","Companies":"الشركات","PEOPLE & EXPERTISE":"الأشخاص والخبرات","Name (English)":"الاسم (إنجليزي)","Job title (English)":"المسمى الوظيفي (إنجليزي)","Creative Director":"المدير الإبداعي","Short bio (English)":"نبذة قصيرة (إنجليزي)","Member photo":"صورة العضو","Or photo URL":"أو رابط الصورة","Save team member":"حفظ عضو الفريق","Team list":"قائمة الفريق","CLIENT EXPERIENCE":"تجربة العملاء","Client name":"اسم العميل","Company / project (optional)":"الشركة / المشروع (اختياري)","Rating":"التقييم","5 — Excellent":"5 — ممتاز","4 — Very good":"4 — جيد جداً","3 — Good":"3 — جيد","2 — Fair":"2 — مقبول","1 — Poor":"1 — ضعيف","Client review (English)":"رأي العميل (إنجليزي)","Save review":"حفظ التقييم","Published and saved reviews":"التقييمات المنشورة والمحفوظه","VISUAL IDENTITY":"الهوية البصرية","Brand colors":"ألوان الهوية","Complete visual themes":"الثيمات البصرية الكاملة","Choose a complete visual identity. Typography, effects, surfaces and motion change together.":"اختر هوية بصرية كاملة؛ تتغير الخطوط والتأثيرات والأسطح والحركة معاً.","Apple Liquid Glass":"زجاج أبل السائل","Black Luxury":"الفخامة السوداء","90s Retro":"تسعينيات ريترو","Neon Creative":"نيون إبداعي","Heading size":"حجم العناوين","Body text size":"حجم النصوص","Small text size":"حجم النصوص الصغيرة","Text weight":"سماكة الخط","Balanced":"متوسط","Bold":"عريض","Light":"خفيف","Primary accent":"اللون الأساسي","Light accent":"اللون الثانوي الفاتح","Website background":"خلفية الموقع","Main text":"النص الأساسي","Heading color":"لون العناوين","Muted text color":"لون النص الثانوي","Color style":"نمط اللون","Solid color":"لون ثابت","Gradient":"تدرج لوني","Gradient start":"بداية التدرج","Gradient end":"نهاية التدرج","Gradient direction":"اتجاه التدرج","LIVE BRAND PREVIEW":"معاينة الهوية مباشرة","Background preview":"معاينة الخلفية","Use compressed MP4/WebM video for a smoother experience. The default design remains available.":"استخدم فيديو MP4/WebM مضغوطاً للحصول على أداء أفضل. يظل التصميم الافتراضي متاحاً.",
+    "CONTENT MANAGEMENT":"إدارة المحتوى","Add project":"إضافة مشروع","Save project":"حفظ المشروع","Save brand colors":"حفظ ألوان الهوية","Restore default colors":"استعادة الألوان الافتراضية","Background type":"نوع الخلفية","Default design":"التصميم الافتراضي","Image background":"خلفية صورة","Animated video background":"خلفية فيديو متحركة","Overlay darkness":"درجة تعتيم الخلفية","Background URL":"رابط الخلفية","Upload image or video (MP4 / WebM)":"رفع صورة أو فيديو (MP4 / WebM)","Save background":"حفظ الخلفية","Use default background":"استخدام الخلفية الافتراضية","Refresh":"تحديث","Export consented contacts CSV":"تصدير جهات الاتصال الموافقين على التسويق CSV","No projects yet":"لا توجد مشاريع بعد","No client accounts yet.":"لا توجد حسابات عملاء بعد."
+  };
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let textNode;
+  while((textNode=walker.nextNode())){
+    const parent=textNode.parentElement;
+    if(!parent||["SCRIPT","STYLE"].includes(parent.tagName))continue;
+    if(textNode.__magedAdminOriginal===undefined)textNode.__magedAdminOriginal=textNode.nodeValue;
+    const original=textNode.__magedAdminOriginal;
+    const trimmed=original.trim();
+    const translated=adminLanguage==="ar"?(adminTextAr[trimmed]||trimmed):trimmed;
+    if(translated!==trimmed){const lead=original.match(/^\\s*/)?.[0]||"",tail=original.match(/\\s*$/)?.[0]||"";textNode.nodeValue=lead+translated+tail;}
+    else if(adminLanguage==="en")textNode.nodeValue=original;
+  }
+  const placeholderAr={"Your admin email":"بريد المسؤول","Password":"كلمة المرور","Logo image URL":"رابط صورة الشعار","Logo URL":"رابط الشعار","Background preview":"معاينة الخلفية"};
+  document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{if(!el.dataset.adminOriginalPlaceholder)el.dataset.adminOriginalPlaceholder=el.placeholder;el.placeholder=adminLanguage==="ar"?(placeholderAr[el.dataset.adminOriginalPlaceholder]||el.dataset.adminOriginalPlaceholder):el.dataset.adminOriginalPlaceholder;});
+
+  document.querySelectorAll("[data-admin-i18n]").forEach(el => {
+    const value = t[el.dataset.adminI18n];
+    if (value) el.textContent = value;
+  });
+  const navKeys = {content:"navContent",projects:"navProjects",partners:"navPartners",team:"navTeam",reviews:"navReviews",design:"navDesign",clients:"navClients",marketing:"navMarketing",media:"navMedia"};
+  document.querySelectorAll(".admin-nav[data-page-target]").forEach(button => {
+    const key = navKeys[button.dataset.pageTarget];
+    if (!key) return;
+    const icon = button.querySelector(".nav-icon");
+    button.replaceChildren();
+    if (icon) button.append(icon);
+    button.append(document.createTextNode(t[key]));
+  });
+  const logout = document.querySelector("#sidebarLogout");
+  if (logout) { const icon=logout.querySelector(".nav-icon"); logout.replaceChildren(); if(icon)logout.append(icon); logout.append(document.createTextNode(t.navLogout)); }
+  const loginTitle = document.querySelector("#loginPanel h1");
+  if (loginTitle) loginTitle.textContent=t.loginTitle;
+  const loginNote = document.querySelector("#loginPanel .hint");
+  if (loginNote) loginNote.textContent=t.loginNote;
+  const loginButton = document.querySelector("#loginButton");
+  if (loginButton) loginButton.textContent=t.loginButton;
+  const view = document.querySelector(".admin-top-actions a");
+  if (view) view.textContent=t.viewSite;
+  const toggle=$("adminLanguageToggle");
+  if(toggle) toggle.textContent=adminLanguage==="ar"?"English":"العربية";
+  if (document.querySelector('[data-admin-page="marketing"].active')) loadMarketingInsights();
+}
+function renderMarketingRecommendations(metrics) {
+  const host=$("marketingRecommendations");
+  if(!host)return;
+  const t=adminI18n[adminLanguage];
+  const recs=[];
+  if(metrics.projects===0) recs.push(["✦",t.noProjects]);
+  else {
+    recs.push(["✧",t.recPortfolioTitle,t.recPortfolioText]);
+    recs.push(["▦",t.recCategoryTitle,t.recCategoryText]);
+  }
+  if(metrics.clients===0) recs.push(["♙",t.noClientAccounts]);
+  if(metrics.optIns===0) recs.push(["◎",t.recConsentTitle,t.recConsentText]);
+  else recs.push(["✉",t.recCampaignTitle,t.recCampaignText]);
+  recs.push(["↗",t.recSocialTitle,t.recSocialText],["⌕",t.recSearchTitle,t.recSearchText]);
+  host.innerHTML=recs.map(([icon,title,description])=>'<article class="marketing-recommendation"><span class="rec-icon">'+icon+'</span><div><strong>'+title+'</strong>'+(description?'<p>'+description+'</p>':'')+'</div></article>').join("")+'<p class="hint">'+t.recommendationsDisclaimer+'</p>';
+}
+async function loadMarketingInsights() {
+  const metricsHost=$("marketingMetrics");
+  if(!metricsHost||!supabase)return;
+  const t=adminI18n[adminLanguage];
+  try{
+    const [projectsResult,clientsResult]=await Promise.all([
+      supabase.from("projects").select("id,category").eq("published",true),
+      supabase.from("client_profiles").select("marketing_consent")
+    ]);
+    if(projectsResult.error)throw projectsResult.error;
+    if(clientsResult.error)throw clientsResult.error;
+    const projects=projectsResult.data||[], clients=clientsResult.data||[];
+    const metrics={projects:projects.length,clients:clients.length,optIns:clients.filter(c=>c.marketing_consent===true).length};
+    metricsHost.innerHTML='<div class="admin-stat"><strong>'+metrics.projects+'</strong><span>'+t.publishedProjects+'</span></div><div class="admin-stat"><strong>'+metrics.clients+'</strong><span>'+t.clientAccounts+'</span></div><div class="admin-stat"><strong>'+metrics.optIns+'</strong><span>'+t.marketingOptIns+'</span></div>';
+    renderMarketingRecommendations(metrics);
+  }catch(error){
+    metricsHost.innerHTML='<p class="hint">'+(adminLanguage==="ar"?"تعذر تحميل المؤشرات: ":"Could not load marketing indicators: ")+safe(error.message||"")+'</p>';
+    renderMarketingRecommendations({projects:0,clients:0,optIns:0});
+  }
+}
+$("adminLanguageToggle")?.addEventListener("click",()=>setAdminLanguage(adminLanguage==="en"?"ar":"en"));
+$("refreshMarketing")?.addEventListener("click",loadMarketingInsights);
+setAdminLanguage(adminLanguage);
+\ndocument.querySelectorAll(".admin-nav[data-page-target]").forEach(button => button.addEventListener("click", () => { if (button.dataset.pageTarget === "marketing") loadMarketingInsights(); }));\n
