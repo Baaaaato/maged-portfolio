@@ -420,6 +420,27 @@ async function uploadFile(file, progressId, statusId) {
   return publicUrl;
 }
 
+
+/* Editable public social profiles stored in site_content.socials */
+let socialLinks=[];
+const SOCIAL_ICON_OPTIONS=["instagram","facebook","linkedin","youtube","tiktok","x","whatsapp","behance","website"];
+function renderSocialEditor(items=socialLinks){
+ socialLinks=Array.isArray(items)?items:[];
+ const host=$("socialLinksEditor");if(!host)return;
+ host.innerHTML=socialLinks.map((item,i)=>'<div class="social-admin-row" data-social-row="'+i+'"><label>Platform / label<input data-social-field="platform" value="'+safe(item.platform||"")+'" placeholder="Instagram"></label><label>Profile URL<input data-social-field="url" type="url" value="'+safe(item.url||"")+'" placeholder="https://..."></label><label>Icon<select data-social-field="icon">'+SOCIAL_ICON_OPTIONS.map(k=>'<option value="'+k+'" '+(item.icon===k?"selected":"")+'>'+k+'</option>').join("")+'</select></label><label class="social-visible"><input type="checkbox" data-social-field="visible" '+(item.visible===false?"":"checked")+'> Visible</label><button class="admin-button danger" type="button" data-social-remove="'+i+'">Remove</button></div>').join("");
+ host.querySelectorAll("[data-social-remove]").forEach(btn=>btn.addEventListener("click",()=>{socialLinks.splice(Number(btn.dataset.socialRemove),1);renderSocialEditor();}));
+}
+function readSocialEditor(){
+ return [...$("socialLinksEditor").querySelectorAll(".social-admin-row")].map(row=>({
+  platform:row.querySelector('[data-social-field="platform"]').value.trim(),
+  label:row.querySelector('[data-social-field="platform"]').value.trim(),
+  url:row.querySelector('[data-social-field="url"]').value.trim(),
+  icon:row.querySelector('[data-social-field="icon"]').value,
+  visible:row.querySelector('[data-social-field="visible"]').checked
+ })).filter(x=>x.platform&&x.url&&/^https:\/\//i.test(x.url));
+}
+$("addSocialLink")?.addEventListener("click",()=>{socialLinks.push({platform:"",url:"",icon:"instagram",visible:true});renderSocialEditor();});
+
 // ========================================
 // WEBSITE SETTINGS
 // ========================================
@@ -451,6 +472,7 @@ async function loadWebsiteSettings() {
   $("backgroundOverlay").value = content.background?.overlay ?? 55;
   previewBackground(content.background || {});
   renderPartners(content.partners || []);
+  renderSocialEditor(content.socials || []);
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
@@ -528,7 +550,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
