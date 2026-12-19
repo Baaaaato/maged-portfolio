@@ -821,3 +821,34 @@ button:focus-visible,a:focus-visible,article:focus-visible{outline:2px solid var
 @media(prefers-reduced-motion:reduce){
   .project-card,.showcase-controls button,.partner-logo-card{transition:none}
 }
+
+
+/* Seamless full-width contact ending — no visible frame or boxed panel */
+.contact-section{
+  width:100%;
+  max-width:none;
+  margin:0;
+  border:0!important;
+  outline:0;
+  border-radius:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(157,119,61,.12),transparent 52%),
+    linear-gradient(180deg,rgba(17,19,19,0),rgba(17,19,19,.28) 55%,rgba(10,12,12,.12));
+  box-shadow:none!important;
+}
+.contact-section:before,
+.contact-section:after{
+  content:none!important;
+  display:none!important;
+}
+.contact-section .contact-actions,
+.contact-section .contact-note,
+.contact-section h2,
+.contact-section .eyebrow{
+  position:relative;
+  z-index:1;
+}
+.site-footer{border-top:0!important}
+@media(max-width:620px){
+  .contact-section{padding:82px 6vw 88px}
+}
