@@ -1082,7 +1082,7 @@ const adminI18n = {
     noProjects:"There are no published projects yet. Publish your strongest real work before spending on promotion.",
     noClientAccounts:"No client accounts have been created yet. Add a clear enquiry route and invite interested visitors to become clients.",
     recommendationsDisclaimer:"These are practical recommendations, not measured visitor insights. Visitor analytics will appear only after a consent-aware analytics feature is installed.",
-    navContent:"Website content",navProjects:"Projects",navPartners:"Collaborations",navTeam:"Team members",navReviews:"Client reviews",navDesign:"Background & design",navClients:"Clients",navMarketing:"Marketing insights",navMedia:"Media library",navLogout:"Sign out",
+    clientsTitle:"Clients",clientsIntro:"Only registered clients are shown here. Marketing consent is recorded separately and is never assumed.",exportContacts:"Export consented contacts CSV",navContent:"Website content",navProjects:"Projects",navPartners:"Collaborations",navTeam:"Team members",navReviews:"Client reviews",navDesign:"Background & design",navClients:"Clients",navMarketing:"Marketing insights",navMedia:"Media library",navLogout:"Sign out",
     loginTitle:"Admin sign in",loginNote:"This area is for the site owner only.",loginButton:"Sign in",viewSite:"← View website"
   },
   ar: {
@@ -1102,7 +1102,7 @@ const adminI18n = {
     noProjects:"لا توجد أعمال منشورة حالياً. انشر أقوى أعمالك الحقيقية قبل إنفاق أي ميزانية على الترويج.",
     noClientAccounts:"لا توجد حسابات عملاء حتى الآن. وضّح طريقة طلب الخدمة وادعُ المهتمين لاستخدام «كن عميلاً».",
     recommendationsDisclaimer:"هذه اقتراحات عملية وليست تحليلات مقاسة لسلوك الزوار. لن تظهر إحصائيات الزوار إلا بعد تفعيل تحليلات تراعي الموافقة.",
-    navContent:"محتوى الموقع",navProjects:"المشاريع",navPartners:"التعاونات",navTeam:"أعضاء الفريق",navReviews:"آراء العملاء",navDesign:"الخلفية والتصميم",navClients:"العملاء",navMarketing:"ذكاء التسويق",navMedia:"مكتبة الوسائط",navLogout:"تسجيل الخروج",
+    clientsTitle:"العملاء",clientsIntro:"تظهر هنا الحسابات المسجلة فقط. تتم إدارة موافقة التسويق بشكل منفصل ولا نفترض الموافقة أبداً.",exportContacts:"تصدير جهات الاتصال الموافقين على التسويق CSV",navContent:"محتوى الموقع",navProjects:"المشاريع",navPartners:"التعاونات",navTeam:"أعضاء الفريق",navReviews:"آراء العملاء",navDesign:"الخلفية والتصميم",navClients:"العملاء",navMarketing:"ذكاء التسويق",navMedia:"مكتبة الوسائط",navLogout:"تسجيل الخروج",
     loginTitle:"دخول المسؤول",loginNote:"هذه المنطقة مخصصة لمالك الموقع فقط.",loginButton:"تسجيل الدخول",viewSite:"← عرض الموقع"
   }
 };
@@ -1180,3 +1180,4 @@ async function loadMarketingInsights() {
 $("adminLanguageToggle")?.addEventListener("click",()=>setAdminLanguage(adminLanguage==="en"?"ar":"en"));
 $("refreshMarketing")?.addEventListener("click",loadMarketingInsights);
 setAdminLanguage(adminLanguage);
+\ndocument.querySelectorAll(".admin-nav[data-page-target]").forEach(button => button.addEventListener("click", () => { if (button.dataset.pageTarget === "marketing") loadMarketingInsights(); }));\n
