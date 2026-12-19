@@ -656,8 +656,8 @@ function openProject(id) {
 
   const isImageProject = p.media_type === "image";
   const zoomLabels = language === "ar"
-    ? { in: "تكبير", out: "تصغير", reset: "إعادة ضبط", hint: "استخدم عجلة الفأرة للتكبير" }
-    : { in: "Zoom in", out: "Zoom out", reset: "Reset", hint: "Use mouse wheel to zoom" };
+    ? { in: "تكبير", out: "تصغير", reset: "إعادة ضبط", fullscreen: "ملء الشاشة", hint: "استخدم عجلة الفأرة للتكبير" }
+    : { in: "Zoom in", out: "Zoom out", reset: "Reset", fullscreen: "Full screen", hint: "Use mouse wheel to zoom" };
   const projectMedia = isImageProject
     ? `<div class="image-zoom-stage">
         ${mediaMarkup(p)}
@@ -665,6 +665,7 @@ function openProject(id) {
           <button type="button" data-zoom="in" aria-label="${zoomLabels.in}" title="${zoomLabels.in}">+</button>
           <button type="button" data-zoom="out" aria-label="${zoomLabels.out}" title="${zoomLabels.out}">−</button>
           <button type="button" data-zoom="reset" aria-label="${zoomLabels.reset}" title="${zoomLabels.reset}">↺</button>
+          <button type="button" data-fullscreen aria-label="${zoomLabels.fullscreen}" title="${zoomLabels.fullscreen}">⛶</button>
         </div>
         <span class="image-zoom-hint">${zoomLabels.hint}</span>
       </div>`
@@ -687,7 +688,38 @@ function openProject(id) {
   if (isImageProject) {
     const stage = dialogContent.querySelector(".image-zoom-stage");
     const image = stage?.querySelector("img");
+    const fullscreenButton = stage?.querySelector("[data-fullscreen]");
     let zoom = 1;
+    const updateFullscreenButton = () => {
+      if (!fullscreenButton) return;
+      const active = document.fullscreenElement === stage;
+      fullscreenButton.textContent = active ? "⛶" : "⛶";
+      fullscreenButton.setAttribute("aria-label", active
+        ? (language === "ar" ? "الخروج من ملء الشاشة" : "Exit full screen")
+        : zoomLabels.fullscreen);
+      fullscreenButton.title = fullscreenButton.getAttribute("aria-label");
+    };
+    fullscreenButton?.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === stage) {
+          await document.exitFullscreen();
+        } else if (stage?.requestFullscreen) {
+          await stage.requestFullscreen();
+        } else {
+          stage?.classList.toggle("image-zoom-fullscreen-fallback");
+        }
+      } catch (error) {
+        console.warn("Fullscreen mode is unavailable:", error);
+        stage?.classList.toggle("image-zoom-fullscreen-fallback");
+      }
+      updateFullscreenButton();
+    });
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    dialog?.addEventListener("close", () => {
+      if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
+      document.removeEventListener("fullscreenchange", updateFullscreenButton);
+    }, { once: true });
+    updateFullscreenButton();
     const applyZoom = () => {
       if (!image) return;
       image.style.transform = `scale(${zoom})`;
