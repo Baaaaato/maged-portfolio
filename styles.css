@@ -670,3 +670,154 @@ button:focus-visible,a:focus-visible,article:focus-visible{outline:2px solid var
 @media(max-width:900px){.hero-showcase{justify-self:center}.hero-showcase .hero-art{max-width:470px}}
 @media(max-width:620px){.hero-showcase{max-width:430px}.hero-showcase .hero-art{height:clamp(280px,82vw,390px)}.showcase-controls{gap:18px}.showcase-project-title{font-size:.82rem}.project-grid{gap:20px}.project-info{padding:16px 17px 19px}}
 @media(prefers-reduced-motion:reduce){.hero,.hero:before,.hero-showcase:before,.hero-showcase:after{animation:none!important}}
+
+
+/* Luxury glassmorphism layer — MAGED */
+:root{
+  --glass-fill:rgba(255,255,255,.055);
+  --glass-fill-strong:rgba(255,255,255,.085);
+  --glass-edge:rgba(235,215,178,.22);
+  --glass-highlight:rgba(255,255,255,.18);
+  --glass-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.site-header{
+  background:linear-gradient(110deg,rgba(19,21,21,.66),rgba(27,27,25,.42));
+  border:1px solid rgba(255,255,255,.085);
+  border-top:0;
+  border-radius:0 0 18px 18px;
+  box-shadow:0 14px 42px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.09);
+  backdrop-filter:blur(26px) saturate(155%);
+  -webkit-backdrop-filter:blur(26px) saturate(155%);
+}
+.main-nav{
+  padding:7px 18px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;
+  background:rgba(255,255,255,.035);
+  box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.language-switch,.filter-button{
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  border:1px solid var(--glass-edge);
+  border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 24px rgba(0,0,0,.12);
+  backdrop-filter:blur(16px) saturate(145%);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+}
+.language-switch:hover,.filter-button:hover,.filter-button.active{
+  background:linear-gradient(135deg,rgba(214,183,126,.2),rgba(255,255,255,.055));
+  border-color:rgba(223,193,138,.58);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.18),0 0 22px rgba(198,164,106,.08);
+}
+.hero-showcase .hero-art{
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.018));
+  box-shadow:0 35px 100px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.2);
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+}
+.hero-showcase .hero-art:before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.19),transparent 24%,transparent 68%,rgba(223,193,138,.1));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 1px 0 rgba(255,255,255,.08);
+}
+.hero-art-frame{
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 65px rgba(0,0,0,.28);
+  backdrop-filter:blur(12px) saturate(145%);
+  -webkit-backdrop-filter:blur(12px) saturate(145%);
+}
+.hero-art-frame:before,.hero-art-frame:after{opacity:.42}
+.showcase-controls button{
+  border-color:rgba(255,255,255,.22);
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.18);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.showcase-project-title{
+  padding:8px 20px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;
+  background:rgba(255,255,255,.045);
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.16);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.project-card{
+  position:relative;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 58%,rgba(198,164,106,.035));
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+.project-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),rgba(223,193,138,.28),transparent);
+}
+.project-card:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 58%,rgba(198,164,106,.065));
+  border-color:rgba(223,193,138,.48);
+  box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.2),0 0 30px rgba(198,164,106,.075);
+}
+.project-thumb{border-radius:12px 12px 0 0}
+.project-info{position:relative}
+.project-category{
+  display:inline-flex;align-items:center;padding:4px 10px;
+  border:1px solid rgba(223,193,138,.2);border-radius:999px;
+  background:rgba(198,164,106,.075);
+}
+.partner-logo-card,.skills-list span{
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 12px 34px rgba(0,0,0,.14);
+  backdrop-filter:blur(16px) saturate(135%);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+}
+.partner-logo-card:hover{background:rgba(255,255,255,.1);border-color:rgba(223,193,138,.45)}
+.contact-section{
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.contact-section:before{
+  content:"";position:absolute;z-index:-1;inset:12% 12%;
+  border:1px solid rgba(255,255,255,.11);border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.012));
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 28px 80px rgba(0,0,0,.2);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+}
+.project-dialog{
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(31,34,33,.88),rgba(13,16,16,.82));
+  box-shadow:0 35px 110px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.17),0 0 35px rgba(198,164,106,.07);
+  backdrop-filter:blur(30px) saturate(150%);
+  -webkit-backdrop-filter:blur(30px) saturate(150%);
+}
+.project-dialog::backdrop{background:rgba(3,5,5,.68);backdrop-filter:blur(13px) saturate(120%)}
+.gold-button{
+  border-radius:999px;
+  box-shadow:inset 0 1px rgba(255,255,255,.34),0 12px 30px rgba(0,0,0,.25),0 0 22px rgba(198,164,106,.08);
+}
+@media(max-width:620px){
+  .site-header{border-radius:0 0 14px 14px}
+  .main-nav{gap:11px;padding:5px 11px;border-radius:999px}
+  .hero-showcase .hero-art{border-radius:17px}
+  .project-card{border-radius:13px}
+  .contact-section:before{inset:8% 4%;border-radius:20px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-header,.main-nav,.language-switch,.filter-button,.hero-showcase .hero-art,.hero-art-frame,.project-card,.partner-logo-card,.skills-list span,.project-dialog{
+    background-color:rgba(22,25,25,.96);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card,.showcase-controls button,.partner-logo-card{transition:none}
+}
