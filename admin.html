@@ -365,7 +365,13 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
     <label>Website background <span class="brand-color-field"><input id="brandBackground" type="color" value="#0b0c0d"><code id="brandBackgroundHex">#0b0c0d</code></span></label>
     <label>Main text <span class="brand-color-field"><input id="brandText" type="color" value="#f2f0eb"><code id="brandTextHex">#f2f0eb</code></span></label>
   </div>
-  <div class="brand-live-preview" id="brandLivePreview">
+  <h3 class="settings-heading">Accent treatment — لون الهوية</h3>
+  <div class="brand-color-grid">
+    <label>Color style<select id="brandColorMode"><option value="solid">Solid color</option><option value="gradient">Gradient</option></select></label>
+    <label>Gradient start <span class="brand-color-field"><input id="brandGradientStart" type="color" value="#c6a46a"><code id="brandGradientStartHex">#c6a46a</code></span></label>
+    <label>Gradient end <span class="brand-color-field"><input id="brandGradientEnd" type="color" value="#f0d7a6"><code id="brandGradientEndHex">#f0d7a6</code></span></label>
+    <label>Gradient direction <span class="brand-angle-field"><input id="brandGradientAngle" type="range" min="0" max="360" step="5" value="120"><output id="brandGradientAngleValue">120°</output></span></label>
+  </div> <div class="brand-live-preview" id="brandLivePreview">
     <span class="brand-preview-label">LIVE BRAND PREVIEW</span>
     <strong>MAG<span>.</span>ED</strong><p>Creative ideas. Distinctive visuals.</p>
     <button type="button" tabindex="-1">Explore work ↗</button>
