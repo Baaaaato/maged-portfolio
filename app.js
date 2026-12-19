@@ -299,6 +299,8 @@ function applyBrandIdentity() {
   root.style.setProperty("--gold-light", safeColor(colors.accentLight, "#dfc18a"));
   root.style.setProperty("--bg", safeColor(colors.background, "#0b0c0d"));
   root.style.setProperty("--text", safeColor(colors.text, "#f2f0eb"));
+  root.style.setProperty("--heading-text", safeColor(colors.heading, "#f8f5ee"));
+  root.style.setProperty("--muted", safeColor(colors.muted, "#aaa69d"));
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
   const theme = ["glass","luxury","retro","neon"].includes(brand.theme) ? brand.theme : "luxury";
