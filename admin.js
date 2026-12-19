@@ -1241,4 +1241,4 @@ async function loadMarketingInsights() {
 $("adminLanguageToggle")?.addEventListener("click",()=>setAdminLanguage(adminLanguage==="en"?"ar":"en"));
 $("refreshMarketing")?.addEventListener("click",loadMarketingInsights);
 setAdminLanguage(adminLanguage);
-\ndocument.querySelectorAll(".admin-nav[data-page-target]").forEach(button => button.addEventListener("click", () => { if (button.dataset.pageTarget === "marketing") loadMarketingInsights(); }));\n
+document.querySelectorAll(".admin-nav[data-page-target]").forEach(button => button.addEventListener("click", () => { if (button.dataset.pageTarget === "marketing") loadMarketingInsights(); }));
