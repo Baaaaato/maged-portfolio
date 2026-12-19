@@ -420,6 +420,27 @@ async function uploadFile(file, progressId, statusId) {
   return publicUrl;
 }
 
+
+/* Editable public social profiles stored in site_content.socials */
+let socialLinks=[];
+const SOCIAL_ICON_OPTIONS=["instagram","facebook","linkedin","youtube","tiktok","x","whatsapp","behance","website"];
+function renderSocialEditor(items=socialLinks){
+ socialLinks=Array.isArray(items)?items:[];
+ const host=$("socialLinksEditor");if(!host)return;
+ host.innerHTML=socialLinks.map((item,i)=>'<div class="social-admin-row" data-social-row="'+i+'"><label>Platform / label<input data-social-field="platform" value="'+safe(item.platform||"")+'" placeholder="Instagram"></label><label>Profile URL<input data-social-field="url" type="url" value="'+safe(item.url||"")+'" placeholder="https://..."></label><label>Icon<select data-social-field="icon">'+SOCIAL_ICON_OPTIONS.map(k=>'<option value="'+k+'" '+(item.icon===k?"selected":"")+'>'+k+'</option>').join("")+'</select></label><label class="social-visible"><input type="checkbox" data-social-field="visible" '+(item.visible===false?"":"checked")+'> Visible</label><button class="admin-button danger" type="button" data-social-remove="'+i+'">Remove</button></div>').join("");
+ host.querySelectorAll("[data-social-remove]").forEach(btn=>btn.addEventListener("click",()=>{socialLinks.splice(Number(btn.dataset.socialRemove),1);renderSocialEditor();}));
+}
+function readSocialEditor(){
+ return [...$("socialLinksEditor").querySelectorAll(".social-admin-row")].map(row=>({
+  platform:row.querySelector('[data-social-field="platform"]').value.trim(),
+  label:row.querySelector('[data-social-field="platform"]').value.trim(),
+  url:row.querySelector('[data-social-field="url"]').value.trim(),
+  icon:row.querySelector('[data-social-field="icon"]').value,
+  visible:row.querySelector('[data-social-field="visible"]').checked
+ })).filter(x=>x.platform&&x.url&&/^https:\/\//i.test(x.url));
+}
+$("addSocialLink")?.addEventListener("click",()=>{socialLinks.push({platform:"",url:"",icon:"instagram",visible:true});renderSocialEditor();});
+
 // ========================================
 // WEBSITE SETTINGS
 // ========================================
@@ -451,6 +472,7 @@ async function loadWebsiteSettings() {
   $("backgroundOverlay").value = content.background?.overlay ?? 55;
   previewBackground(content.background || {});
   renderPartners(content.partners || []);
+  renderSocialEditor(content.socials || []);
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
@@ -528,7 +550,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
@@ -811,6 +833,7 @@ document.querySelectorAll("[data-page-target]").forEach(button => button.addEven
   const target = button.dataset.pageTarget;
   document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item.dataset.pageTarget === target));
   document.querySelectorAll("[data-admin-page]").forEach(page => page.classList.toggle("active", page.dataset.adminPage === target));
+  if (target === "clients") loadClientDirectory();
 }));
 $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
@@ -1013,3 +1036,27 @@ async function loadMediaLibrary(){
  }catch(error){host.textContent=error.message||"Could not load media.";}
 }
 $("refreshMediaLibrary")?.addEventListener("click",loadMediaLibrary);
+
+/* Private client directory. RLS restricts this data to the account owner/admin. */
+async function loadClientDirectory(){
+ const host=$("clientsList");if(!host||!supabase)return;
+ host.textContent="Loading client accounts…";status("clientsStatus","");
+ try{
+  const {data:{session}}=await supabase.auth.getSession();if(!session){host.textContent="Please sign in.";return;}
+  const {data,error}=await supabase.from("client_profiles").select("full_name,email,phone,location_lat,location_lng,marketing_consent,created_at").order("created_at",{ascending:false});
+  if(error)throw error;
+  window.magedClientDirectory=data||[];
+  host.innerHTML=window.magedClientDirectory.length?window.magedClientDirectory.map(c=>'<article class="admin-row"><div><strong>'+safe(c.full_name||"Client")+'</strong><small>'+safe(c.email)+' · '+safe(c.phone||"No phone")+'</small><small>'+(c.marketing_consent?'✓ Marketing consent granted':'No marketing consent')+' · '+new Date(c.created_at).toLocaleDateString()+'</small></div>'+(c.location_lat!=null&&c.location_lng!=null?'<a class="admin-button secondary" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(c.location_lat+","+c.location_lng)+'">View shared location</a>':'')+'</article>').join(""):'<p class="hint">No client accounts yet.</p>';
+  const allowed=window.magedClientDirectory.filter(c=>c.marketing_consent);
+  status("clientsStatus",window.magedClientDirectory.length+" accounts · "+allowed.length+" opted in to marketing.");
+ }catch(error){host.textContent=error.message||"Could not load clients.";status("clientsStatus",error.message||"Could not load clients.",true);}
+}
+$("refreshClients")?.addEventListener("click",loadClientDirectory);
+$("exportClients")?.addEventListener("click",()=>{
+ const rows=(window.magedClientDirectory||[]).filter(c=>c.marketing_consent);
+ if(!rows.length){status("clientsStatus","No contacts have opted in to marketing.",true);return;}
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=["Name,Email,Phone,Marketing consent,Created at",...rows.map(c=>[c.full_name,c.email,c.phone,"yes",c.created_at].map(quote).join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="maged-consented-contacts.csv";a.click();URL.revokeObjectURL(url);
+});

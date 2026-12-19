@@ -133,7 +133,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
       <p class="status" id="loginStatus"></p>
     </section>
 
-    <section id="dashboard" class="hidden"><div class="admin-workspace"><aside class="admin-sidebar" aria-label="Dashboard navigation"><div class="side-label">WORKSPACE</div><button class="admin-nav active" data-page-target="content"><span class="nav-icon">✦</span> Website content</button><button class="admin-nav" data-page-target="projects"><span class="nav-icon">▦</span> Projects</button><button class="admin-nav" data-page-target="partners"><span class="nav-icon">◇</span> Collaborations</button><button class="admin-nav" data-page-target="team"><span class="nav-icon">♙</span> Team members</button><button class="admin-nav" data-page-target="reviews"><span class="nav-icon">☆</span> Client reviews</button><button class="admin-nav" data-page-target="design"><span class="nav-icon">◈</span> Background & design</button><button class="admin-nav" data-page-target="media"><span class="nav-icon">▧</span> Media library</button><div class="side-label">ACCOUNT</div><button class="admin-nav" id="sidebarLogout"><span class="nav-icon">↪</span> Sign out</button></aside><div class="admin-content">
+    <section id="dashboard" class="hidden"><div class="admin-workspace"><aside class="admin-sidebar" aria-label="Dashboard navigation"><div class="side-label">WORKSPACE</div><button class="admin-nav active" data-page-target="content"><span class="nav-icon">✦</span> Website content</button><button class="admin-nav" data-page-target="projects"><span class="nav-icon">▦</span> Projects</button><button class="admin-nav" data-page-target="partners"><span class="nav-icon">◇</span> Collaborations</button><button class="admin-nav" data-page-target="team"><span class="nav-icon">♙</span> Team members</button><button class="admin-nav" data-page-target="reviews"><span class="nav-icon">☆</span> Client reviews</button><button class="admin-nav" data-page-target="design"><span class="nav-icon">◈</span> Background & design</button><button class="admin-nav" data-page-target="clients"><span class="nav-icon">♙</span> Clients & campaigns</button><button class="admin-nav" data-page-target="media"><span class="nav-icon">▧</span> Media library</button><div class="side-label">ACCOUNT</div><button class="admin-nav" id="sidebarLogout"><span class="nav-icon">↪</span> Sign out</button></aside><div class="admin-content">
 
 <div class="admin-page active" data-admin-page="content">
       <div class="admin-panel">
@@ -182,6 +182,9 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <p class="hint wide">Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.</p>
           <div id="customTextFields" class="wide admin-form"></div>
 
+          <h3 class="settings-heading">Social media — منصات التواصل</h3>
+          <p class="hint wide">Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.</p>
+          <div class="wide social-admin-wrap"><div id="socialLinksEditor" class="social-admin-list"></div><button class="admin-button secondary" type="button" id="addSocialLink">+ Add social link</button></div>
           <h3 class="settings-heading">Hero Section — Main Header</h3>
 
           <label>Main title (English)
@@ -429,6 +432,11 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
   <p class="status" id="brandStatus"></p>
 </div>
 <form id="backgroundForm" class="admin-form"><label>Background type<select id="backgroundType"><option value="none">Default design</option><option value="image">Image background</option><option value="video">Animated video background</option></select></label><label>Overlay darkness<input id="backgroundOverlay" type="range" min="0" max="90" value="55"></label><label class="wide">Background URL<input id="backgroundUrl" placeholder="https://..."></label><div class="wide upload-box"><label>Upload image or video (MP4 / WebM)<input id="backgroundFile" type="file" accept="image/*,video/mp4,video/webm"></label><div class="background-preview" id="backgroundPreview"><span>Background preview</span></div><progress id="backgroundProgress" class="upload-progress hidden" max="100" value="0"></progress><p id="backgroundStatus" class="status"></p></div><div class="wide admin-actions"><button class="admin-button" type="submit">Save background</button><button class="admin-button secondary" type="button" id="backgroundReset">Use default background</button></div></form><p class="hint">Use compressed MP4/WebM video for a smoother experience. The default design remains available.</p></div></div>
+<div class="admin-page" data-admin-page="clients"><div class="admin-panel">
+<div class="admin-page-head"><div><p class="eyebrow">CLIENT RELATIONSHIPS</p><h1>Clients & campaigns</h1><p class="hint">Only registered clients are shown here. Marketing consent is recorded separately and is never assumed.</p></div><button class="admin-button secondary" type="button" id="refreshClients">Refresh</button></div>
+<div class="admin-actions"><button class="admin-button" type="button" id="exportClients">Export consented contacts CSV</button></div>
+<p class="status" id="clientsStatus"></p><div class="admin-list" id="clientsList"></div>
+</div></div>
 <div class="admin-page" data-admin-page="media"><div class="admin-panel"><div class="admin-page-head"><div><p class="eyebrow">ASSET MANAGEMENT</p><h1>Media library</h1><p class="hint">Browse uploaded images, videos and PDF documents stored in your existing media bucket.</p></div><button class="admin-button secondary" type="button" id="refreshMediaLibrary">Refresh</button></div><div class="admin-list" id="mediaLibraryList">Loading media…</div><p class="status" id="mediaLibraryStatus"></p></div></div>
       </div></div>
     </section>
