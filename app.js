@@ -14,7 +14,7 @@ import {
 
 const translations = {
   en: {
-    navWork:"Work", navAbout:"About", navContact:"Contact",
+    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
@@ -48,7 +48,7 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل",
+    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
@@ -388,6 +388,78 @@ function renderPartners() {
   ).join("");
 }
 
+
+/* =========================
+   SOCIAL LINKS, LOCAL CLOCK & CLIENT PORTAL
+========================= */
+const socialSvg = {
+ instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>',
+ facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v4h4v-4h4l1-4h-5V9a1 1 0 0 1 1-1Z"/></svg>',
+ linkedin:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7h.01M12 17v-4a3 3 0 0 1 6 0v4M12 10v7"/></svg>',
+ youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>',
+ tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c.5 3 2.5 5 6 5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.5 2 4 4.5 5l1.2-1.2 2 1c-.3 1.5-1.4 2.2-2.7 2-3.8-.7-6.5-3.4-7.2-7.2-.2-1.3.5-2.4 2-2.7l1 2Z"/></svg>',
+ behance:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7a3 3 0 0 1 0 6H3zm0 6h8a3 3 0 0 1 0 6H3zM15 7h6M14 14h8a4 4 0 0 0-8 0Zm0 0a4 4 0 0 0 8 2"/></svg>',
+ website:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
+};
+function renderSocialLinks(){
+ const host=document.getElementById("footerSocials"); if(!host)return;
+ const links=(websiteSettings?.site_content?.socials||[]).filter(x=>x&&x.url&&x.visible!==false&&/^https:\/\//i.test(x.url));
+ host.innerHTML=links.map(x=>{const key=Object.hasOwn(socialSvg,x.icon)?x.icon:"website";return '<a class="social-icon-link" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttr(x.label||x.platform||key)+'" title="'+escapeAttr(x.label||x.platform||key)+'">'+socialSvg[key]+'</a>';}).join("");
+}
+function updateFooterClock(){
+ const now=new Date(), dateEl=document.getElementById("footerDate"), clockEl=document.getElementById("footerClock");
+ if(!dateEl||!clockEl)return;
+ const zone="Asia/Dubai";
+ const dateOptions={timeZone:zone,day:"numeric",month:"long",year:"numeric"};
+ dateEl.textContent=language==="ar"
+  ?new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",dateOptions).format(now)
+  :new Intl.DateTimeFormat("en-GB",{...dateOptions,calendar:"gregory"}).format(now);
+ clockEl.textContent=new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hour12:true}).format(now);
+}
+let clientCoordinates=null;
+const portal=document.getElementById("clientPortalDialog");
+function portalStatus(message,isError=false){const el=document.getElementById("clientPortalStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9c91":"var(--gold-light)";}}
+function setClientTab(tab){
+ document.querySelectorAll("[data-client-tab]").forEach(b=>b.classList.toggle("active",b.dataset.clientTab===tab));
+ const reg=document.getElementById("clientRegisterForm"),login=document.getElementById("clientLoginForm");
+ if(reg)reg.hidden=tab!=="register";if(login)login.hidden=tab!=="login";portalStatus("");
+}
+document.getElementById("clientPortalOpen")?.addEventListener("click",async()=>{
+ portal?.showModal();portalStatus("");
+ if(!supabase){portalStatus(language==="ar"?"خدمة الحسابات غير مهيأة حالياً. تواصل معنا مباشرة.":"Account service is not configured yet. Please contact us.",true);return;}
+ const {data:{session}}=await supabase.auth.getSession();
+ const account=document.getElementById("clientPortalAccount");
+ if(session){document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientLoginForm").hidden=true;account.hidden=false;document.getElementById("clientPortalAccountText").textContent=session.user.email||"";}
+ else{account.hidden=true;setClientTab("register");}
+});
+document.getElementById("clientPortalClose")?.addEventListener("click",()=>portal?.close());
+portal?.querySelectorAll("[data-client-tab]").forEach(b=>b.addEventListener("click",()=>setClientTab(b.dataset.clientTab)));
+document.getElementById("clientLocationButton")?.addEventListener("click",()=>{
+ const statusEl=document.getElementById("clientLocationStatus");
+ if(!navigator.geolocation){if(statusEl)statusEl.textContent=language==="ar"?"المتصفح لا يدعم تحديد الموقع.":"Geolocation is unavailable.";return;}
+ if(statusEl)statusEl.textContent=language==="ar"?"بانتظار إذن المتصفح…":"Waiting for browser permission…";
+ navigator.geolocation.getCurrentPosition(pos=>{clientCoordinates={latitude:pos.coords.latitude,longitude:pos.coords.longitude};if(statusEl)statusEl.textContent=language==="ar"?"تم تحديد الموقع بموافقتك.":"Location shared with your permission.";},()=>{if(statusEl)statusEl.textContent=language==="ar"?"لم تتم مشاركة الموقع.":"Location was not shared.";},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+});
+document.getElementById("clientRegisterForm")?.addEventListener("submit",async event=>{
+ event.preventDefault();if(!supabase){portalStatus("Account service unavailable.",true);return;}
+ const button=event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
+ const name=document.getElementById("clientName").value.trim(),email=document.getElementById("clientEmail").value.trim(),phone=document.getElementById("clientPhone").value.trim(),password=document.getElementById("clientPassword").value,consent=document.getElementById("clientMarketingConsent").checked;
+ try{
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name,phone,marketing_consent:consent,location:clientCoordinates}}});
+  if(error)throw error;
+  portalStatus(data.session?(language==="ar"?"تم إنشاء حسابك بنجاح.":"Your account is ready."): (language==="ar"?"أرسلنا رابط تأكيد إلى بريدك الإلكتروني لإكمال التسجيل.":"Check your email to confirm your account."));
+  if(data.session){document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientPortalAccount").hidden=false;document.getElementById("clientPortalAccountText").textContent=email;}
+ }catch(error){portalStatus(error.message||"Could not create account.",true);}finally{button.disabled=false;}
+});
+document.getElementById("clientLoginForm")?.addEventListener("submit",async event=>{
+ event.preventDefault();if(!supabase)return;const button=event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
+ try{const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById("clientLoginEmail").value.trim(),password:document.getElementById("clientLoginPassword").value});if(error)throw error;document.getElementById("clientLoginForm").hidden=true;document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientPortalAccount").hidden=false;document.getElementById("clientPortalAccountText").textContent=data.user.email;portalStatus(language==="ar"?"تم تسجيل الدخول.":"You are signed in.");}
+ catch(error){portalStatus(error.message||"Sign in failed.",true);}finally{button.disabled=false;}
+});
+document.getElementById("clientLogoutButton")?.addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){portalStatus(error.message,true);return;}document.getElementById("clientPortalAccount").hidden=true;setClientTab("register");portalStatus(language==="ar"?"تم تسجيل الخروج.":"Signed out.");});
+
 /* =========================
    LANGUAGE
 ========================= */
@@ -448,6 +520,8 @@ function applyLanguage() {
 
   const searchInput = document.getElementById("projectSearch");
   if (searchInput) searchInput.placeholder = t.searchProjects || "Search projects…";
+  renderSocialLinks();
+  updateFooterClock();
   renderProjects();
 }
 
@@ -992,3 +1066,5 @@ function initVisitorExperience() {
   }
 }
 initVisitorExperience();
+updateFooterClock();
+window.setInterval(updateFooterClock,30000);
