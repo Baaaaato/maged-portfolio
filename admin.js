@@ -833,6 +833,7 @@ document.querySelectorAll("[data-page-target]").forEach(button => button.addEven
   const target = button.dataset.pageTarget;
   document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item.dataset.pageTarget === target));
   document.querySelectorAll("[data-admin-page]").forEach(page => page.classList.toggle("active", page.dataset.adminPage === target));
+  if (target === "clients") loadClientDirectory();
 }));
 $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
