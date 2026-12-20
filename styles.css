@@ -2873,3 +2873,22 @@ html body .skills-list .app-mark.photo{background:linear-gradient(145deg,#174b51
  html body .skills-list span{min-width:78px;min-height:82px;padding:9px!important;font-size:.65rem!important}
  html body .skills-list .app-mark{width:36px;height:36px}
 }
+
+
+/* Keep the client CTA floating clear of footer/admin navigation */
+.client-floating-cta{
+  inset-inline-end:clamp(18px,2.4vw,38px)!important;
+  bottom:clamp(112px,16vh,180px)!important;
+  z-index:850!important;
+  max-width:min(260px,calc(100vw - 36px));
+}
+.client-floating-cta:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px}
+@media(max-width:620px){
+  .client-floating-cta{
+    inset-inline-end:14px!important;
+    bottom:calc(82px + env(safe-area-inset-bottom))!important;
+    padding:11px 15px!important;
+    gap:9px!important;
+    font-size:.82rem!important;
+  }
+}
