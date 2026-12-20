@@ -2813,3 +2813,63 @@ html body .work-toolbar{align-items:center}
 .project-comment-footer button{border:0;border-radius:999px;padding:11px 18px;background:var(--accent,#d1ad70);color:#111;font:inherit;font-weight:700;cursor:pointer}
 .project-comment-footer button:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.project-comments{padding:18px 0}.project-comment-footer{align-items:stretch}.project-comment-footer button{width:100%}}
+
+
+/* MAGED visual refinement — full-width composition, clearer hierarchy, real app marks */
+html body .section-shell:not(.hero){
+  width:min(94vw,1680px)!important;max-width:none!important;
+}
+html body .site-header{padding-inline:clamp(22px,4vw,76px)!important}
+html body .about-section{
+  display:block!important;width:min(94vw,1680px)!important;
+  max-width:none!important;padding-block:clamp(90px,10vw,160px)!important;
+}
+html body .about-copy{width:min(100%,1180px)!important;max-width:1180px!important;margin-inline:auto!important}
+html body .about-copy h2{
+  font-size:clamp(3.2rem,6.4vw,7rem)!important;line-height:1.02!important;
+  max-width:1100px;letter-spacing:-.055em!important;
+}
+html body .about-copy>p:not(.eyebrow){
+  max-width:900px!important;font-size:clamp(1.05rem,1.45vw,1.3rem)!important;
+  line-height:1.95!important;
+}
+html body .section-heading h2{font-size:clamp(3rem,5.3vw,6rem)!important;line-height:1.04!important}
+html body .section-note{max-width:390px!important;font-size:clamp(.95rem,1.1vw,1.1rem)!important}
+html body .work-section{padding-block:clamp(90px,9vw,150px)!important}
+html body .project-grid{gap:clamp(28px,3vw,54px)!important}
+html body .project-card:nth-child(4n+2){margin-top:clamp(28px,5vw,76px)!important}
+html body .project-card:nth-child(4n+3){margin-top:clamp(-12px,-1vw,-4px)!important}
+html body .project-thumb{aspect-ratio:1.42!important}
+html body .project-card:nth-child(4n+2) .project-thumb{aspect-ratio:1.08!important}
+html body .project-card:nth-child(4n+3) .project-thumb{aspect-ratio:1.58!important}
+html body .project-info h3{font-size:clamp(1.35rem,2.1vw,2rem)!important}
+html body .project-category,html body .project-view-link{font-size:.72rem!important;letter-spacing:.14em!important}
+html body .eyebrow{font-size:.72rem!important;letter-spacing:.22em!important}
+html body .skills-list{display:flex;align-items:center;gap:14px 18px!important;margin-top:38px!important}
+html body .skills-list span{
+  min-width:88px;min-height:92px;padding:12px 14px!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018))!important;
+  color:#e8e5df!important;font-size:.72rem!important;font-weight:600;letter-spacing:.01em!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .25s,border-color .25s,background .25s;
+}
+html body .skills-list span:hover{transform:translateY(-5px);border-color:rgba(77,224,239,.5)!important;background:rgba(47,205,222,.08)!important}
+html body .skills-list .app-mark{
+  width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+  font:800 1rem/1 "Inter",sans-serif;letter-spacing:-.06em;color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 5px 18px #0005;
+}
+html body .skills-list .app-mark.pr{background:linear-gradient(145deg,#302052,#160e2d);color:#d8a8ff;border:1px solid #9b62d5}
+html body .skills-list .app-mark.ae{background:linear-gradient(145deg,#251e57,#100c32);color:#b7a8ff;border:1px solid #7662df}
+html body .skills-list .app-mark.ps{background:linear-gradient(145deg,#103c5b,#071b30);color:#70c9ff;border:1px solid #288bc4}
+html body .skills-list .app-mark.ai{background:linear-gradient(145deg,#633316,#2a160c);color:#ffb46c;border:1px solid #db7a2c}
+html body .skills-list .app-mark.photo{background:linear-gradient(145deg,#174b51,#0b2429);color:#91e6e9;border:1px solid #3aaab0}
+@media(max-width:760px){
+ html body .section-shell:not(.hero),html body .about-section{width:90vw!important}
+ html body .about-copy h2{font-size:clamp(2.6rem,10vw,4.6rem)!important}
+ html body .section-heading h2{font-size:clamp(2.5rem,9vw,4.3rem)!important}
+ html body .skills-list{gap:10px!important}
+ html body .skills-list span{min-width:78px;min-height:82px;padding:9px!important;font-size:.65rem!important}
+ html body .skills-list .app-mark{width:36px;height:36px}
+}
