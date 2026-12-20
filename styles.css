@@ -1796,3 +1796,288 @@ html[data-experience="editorial"] .maged-preview-banner{background:#201d19;color
  html[data-experience="neon"] .hero h1,html[data-experience="tactile"] .hero h1,html[data-experience="editorial"] .hero h1,html[data-experience="noir"] .hero h1{font-size:clamp(3.2rem,15vw,5.5rem)}
  .maged-preview-banner{top:6px;width:max-content;max-width:calc(100vw - 20px);font-size:9px;gap:10px}
 }
+
+
+/* ==========================================================
+   MAGED EXPERIENCE REBUILD — distinct compositions, not skins
+   These layouts deliberately change the site's spatial grammar,
+   navigation, hero composition, gallery structure and icon language.
+   ========================================================== */
+
+/* Shared icon replacement: each experience has its own visual vocabulary. */
+html[data-experience="tactile"] .filter-icon svg,
+html[data-experience="neon"] .filter-icon svg,
+html[data-experience="editorial"] .filter-icon svg,
+html[data-experience="noir"] .filter-icon svg,
+html[data-experience="tactile"] .media-type-mark svg,
+html[data-experience="neon"] .media-type-mark svg,
+html[data-experience="editorial"] .media-type-mark svg,
+html[data-experience="noir"] .media-type-mark svg{display:none}
+html[data-experience="tactile"] .filter-icon,
+html[data-experience="neon"] .filter-icon,
+html[data-experience="editorial"] .filter-icon,
+html[data-experience="noir"] .filter-icon{display:inline-grid;place-items:center;width:1.45em;height:1.45em;vertical-align:middle}
+html[data-experience="tactile"] .filter-icon:before{content:"✳";font-family:Georgia,serif;font-size:1.2em}
+html[data-experience="neon"] .filter-icon:before{content:"⌘";font:700 1.1em/1 monospace;text-shadow:0 0 12px currentColor}
+html[data-experience="editorial"] .filter-icon:before{content:"✣";font:1.15em/1 Georgia,serif}
+html[data-experience="noir"] .filter-icon:before{content:"◼";font-size:.85em}
+html[data-experience="tactile"] .media-type-mark:after{content:"✳";font:1.2rem Georgia,serif}
+html[data-experience="neon"] .media-type-mark:after{content:"⌁";font:700 1.45rem monospace;text-shadow:0 0 12px currentColor}
+html[data-experience="editorial"] .media-type-mark:after{content:"✣";font:1.35rem Georgia,serif}
+html[data-experience="noir"] .media-type-mark:after{content:"◼";font:1rem Arial,sans-serif}
+html[data-experience="tactile"] .project-category:before{content:"✳  "}
+html[data-experience="neon"] .project-category:before{content:"[ ";color:#35f2e2}
+html[data-experience="neon"] .project-category:after{content:" ]";color:#35f2e2}
+html[data-experience="editorial"] .project-category:before{content:"—  "}
+html[data-experience="noir"] .project-category:before{content:"/ "}
+
+/* TACTILE ATELIER — vertical studio index, tactile catalogue, material cards */
+html[data-experience="tactile"] body{background:#171512}
+html[data-experience="tactile"] .site-header{
+  position:fixed;inset:0 auto 0 0;width:104px;height:100vh;padding:26px 12px;
+  flex-direction:column;justify-content:space-between;gap:20px;border-right:1px solid #d2b68b44;
+  border-bottom:0;background:#211b15;z-index:80;box-shadow:8px 0 35px #0005
+}
+html[data-experience="tactile"] .site-header .wordmark{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.22em}
+html[data-experience="tactile"] .site-header .main-nav{flex-direction:column;gap:28px;writing-mode:vertical-rl;font-family:monospace;font-size:.62rem}
+html[data-experience="tactile"] .site-header .language-switch{writing-mode:vertical-rl;padding:12px 8px;border-radius:2px}
+html[data-experience="tactile"] main{margin-left:104px}
+html[data-experience="tactile"] .site-footer{margin-left:104px}
+html[data-experience="tactile"] .hero{
+  width:auto;max-width:none;min-height:100svh;padding:9vh 7vw 12vh;
+  grid-template-columns:1fr 1fr;gap:4vw
+}
+html[data-experience="tactile"] .hero-copy{align-self:center;max-width:620px}
+html[data-experience="tactile"] .hero h1{font:600 clamp(4.6rem,8vw,8.5rem)/.82 Georgia,serif;letter-spacing:-.07em}
+html[data-experience="tactile"] .hero-showcase{align-self:stretch;display:flex;align-items:center}
+html[data-experience="tactile"] .hero-art{height:min(72vh,680px);max-width:650px}
+html[data-experience="tactile"] .hero-art-frame{width:91%;height:94%;border:8px solid #30271d;outline:1px solid #c6a477;outline-offset:7px;box-shadow:12px 12px 0 #090806,0 35px 80px #0009}
+html[data-experience="tactile"] .hero-feature-image{inset:0;width:100%;height:100%;object-fit:cover}
+html[data-experience="tactile"] .work-section{width:auto;max-width:none;padding:110px 7vw 130px}
+html[data-experience="tactile"] .work-toolbar{align-items:flex-end}
+html[data-experience="tactile"] .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px}
+html[data-experience="tactile"] .project-card{grid-column:span 4;padding:10px;border:1px solid #b99b704d;background:#2a241d;box-shadow:7px 9px 0 #080706,0 22px 40px #0006;transform:rotate(-.5deg)}
+html[data-experience="tactile"] .project-card:nth-child(3n+2){grid-column:span 5;margin-top:52px;transform:rotate(.65deg)}
+html[data-experience="tactile"] .project-card:nth-child(3n){grid-column:span 3;margin-top:16px}
+html[data-experience="tactile"] .project-thumb{aspect-ratio:1.08;border:1px solid #e3c99b33;filter:sepia(.12) saturate(.85)}
+html[data-experience="tactile"] .project-info h3{font:600 1.7rem/1.05 Georgia,serif}
+html[data-experience="tactile"] .project-info{padding:20px 10px 12px}
+html[data-experience="tactile"] .filter-button{font-family:monospace;border-radius:0;padding:12px 16px;box-shadow:3px 4px 0 #090807}
+html[data-experience="tactile"] .about-section,html[data-experience="tactile"] .team-section,html[data-experience="tactile"] .reviews-section{width:auto;max-width:none;padding-inline:7vw}
+html[data-experience="tactile"] .about-section{grid-template-columns:1fr 1.3fr}
+html[data-experience="tactile"] .about-mark{font-size:clamp(12rem,25vw,25rem)}
+html[data-experience="tactile"] .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+html[data-experience="tactile"] .contact-section{text-align:left;padding:110px 12vw}
+html[data-experience="tactile"] .contact-section h2{margin-inline:0}
+html[data-experience="tactile"] .contact-actions{justify-content:flex-start}
+html[data-experience="tactile"] .site-footer{padding-inline:7vw}
+html[dir="rtl"][data-experience="tactile"] .site-header{left:auto;right:0;border-right:0;border-left:1px solid #d2b68b44}
+html[dir="rtl"][data-experience="tactile"] main,html[dir="rtl"][data-experience="tactile"] .site-footer{margin-left:0;margin-right:104px}
+
+/* NEON AFTERDARK — command interface, centered hero, floating project panels */
+html[data-experience="neon"] .site-header{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(1120px,92vw);height:64px;
+  padding:0 26px;border:1px solid #35f2e266;border-radius:8px;background:#050914df;
+  box-shadow:0 0 30px #35f2e21c,0 15px 50px #000b;backdrop-filter:blur(20px)
+}
+html[data-experience="neon"] .wordmark{font:800 .9rem/1 "Arial",sans-serif;letter-spacing:.25em}
+html[data-experience="neon"] .main-nav{gap:clamp(16px,3vw,42px)}
+html[data-experience="neon"] .main-nav a:before{content:"//";margin-inline-end:7px;color:#35f2e2;opacity:.7;font: .7em monospace}
+html[data-experience="neon"] .hero{
+  width:100%;max-width:none;min-height:100svh;padding:150px 8vw 110px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:30px
+}
+html[data-experience="neon"] .hero-copy{max-width:1050px;z-index:2}
+html[data-experience="neon"] .hero h1{font:700 clamp(4.5rem,10vw,10rem)/.86 "Arial",sans-serif;letter-spacing:-.09em;text-transform:uppercase}
+html[data-experience="neon"] .hero-description{margin:26px auto 34px;max-width:620px}
+html[data-experience="neon"] .hero-showcase{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.35}
+html[data-experience="neon"] .hero-art{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+html[data-experience="neon"] .hero-art-frame{width:100%;height:100%;border:0;background:transparent;box-shadow:none}
+html[data-experience="neon"] .hero-feature-image{position:absolute;inset:8% 16%;width:68%;height:84%;object-fit:cover;opacity:.45;filter:saturate(1.5) hue-rotate(130deg);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+html[data-experience="neon"] .hero-art-frame:before,html[data-experience="neon"] .hero-art-frame:after{display:none}
+html[data-experience="neon"] .work-section{width:100%;max-width:none;padding:120px 7vw 140px}
+html[data-experience="neon"] .section-heading{align-items:center}
+html[data-experience="neon"] .section-heading h2{font:700 clamp(3.5rem,7vw,7rem)/.9 Arial,sans-serif;text-transform:uppercase}
+html[data-experience="neon"] .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 18px}
+html[data-experience="neon"] .project-card{grid-column:span 4;position:relative;border:1px solid #35f2e255;border-radius:8px;background:#07101b;box-shadow:0 12px 32px #000b;overflow:hidden}
+html[data-experience="neon"] .project-card:nth-child(5n+1){grid-column:span 7}
+html[data-experience="neon"] .project-card:nth-child(5n+2){grid-column:span 5;margin-top:65px}
+html[data-experience="neon"] .project-thumb{aspect-ratio:1.35}
+html[data-experience="neon"] .project-info{position:absolute;inset:auto 0 0;padding:45px 20px 20px;background:linear-gradient(transparent,#03060df2);transform:translateY(8px);transition:transform .3s}
+html[data-experience="neon"] .project-info h3{font:700 1.3rem/1.1 Arial,sans-serif;text-transform:uppercase}
+html[data-experience="neon"] .project-card:hover .project-info{transform:translateY(0)}
+html[data-experience="neon"] .project-card:hover{transform:translateY(-10px) scale(1.01);box-shadow:0 0 35px #35f2e244,0 25px 60px #000}
+html[data-experience="neon"] .filter-button{border-radius:5px;padding:12px 18px;font:700 .7rem monospace;letter-spacing:.1em;text-transform:uppercase}
+html[data-experience="neon"] .filter-icon{color:#35f2e2}
+html[data-experience="neon"] .about-section,html[data-experience="neon"] .team-section,html[data-experience="neon"] .reviews-section{width:100%;max-width:none;padding-inline:8vw}
+html[data-experience="neon"] .about-section{grid-template-columns:1.1fr .9fr;gap:4vw}
+html[data-experience="neon"] .about-mark{font:900 clamp(12rem,24vw,24rem)/.8 Arial,sans-serif;color:#0c1d2b}
+html[data-experience="neon"] .team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-experience="neon"] .team-card,html[data-experience="neon"] .review-card{border-radius:8px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+html[data-experience="neon"] .contact-section{text-align:left;padding:120px 12vw}
+html[data-experience="neon"] .contact-section h2{margin-inline:0}
+html[data-experience="neon"] .contact-actions{justify-content:flex-start}
+html[data-experience="neon"] .site-footer{padding-inline:7vw}
+html[dir="rtl"][data-experience="neon"] .site-header{left:50%;right:auto}
+
+/* EDITORIAL CULTURE — newspaper masthead, monumental title, image-led spreads */
+html[data-experience="editorial"] .site-header{
+  position:relative;top:auto;height:116px;padding:0 6vw;border:0;border-bottom:3px double #201d1944;
+  background:#e9e3d8;backdrop-filter:none
+}
+html[data-experience="editorial"] .site-header .wordmark{font:700 2.25rem/.9 Georgia,serif;letter-spacing:-.04em}
+html[data-experience="editorial"] .main-nav{gap:34px;font:600 .68rem monospace;letter-spacing:.14em}
+html[data-experience="editorial"] .hero{
+  width:100%;max-width:none;min-height:auto;padding:9vh 8vw 8vh;
+  display:grid;grid-template-columns:1fr;gap:35px;text-align:center
+}
+html[data-experience="editorial"] .hero-copy{max-width:1100px;margin:auto}
+html[data-experience="editorial"] .hero .eyebrow{font:700 .7rem monospace;letter-spacing:.28em}
+html[data-experience="editorial"] .hero h1{font:600 clamp(5rem,13vw,13rem)/.72 Georgia,serif;letter-spacing:-.085em}
+html[data-experience="editorial"] .hero-description{margin:30px auto;max-width:550px}
+html[data-experience="editorial"] .hero-showcase{width:min(100%,1120px);margin:auto}
+html[data-experience="editorial"] .hero-art{width:100%;height:clamp(280px,48vw,650px);max-width:none}
+html[data-experience="editorial"] .hero-art-frame{width:100%;height:100%;box-shadow:14px 14px 0 #a34e3530}
+html[data-experience="editorial"] .hero-feature-image{inset:0;width:100%;height:100%;object-fit:cover}
+html[data-experience="editorial"] .hero-footer{position:static;grid-column:1/-1;margin-top:20px;border-top:1px solid #201d1944;padding-top:16px;color:#625b51}
+html[data-experience="editorial"] .work-section{width:100%;max-width:none;padding:100px 8vw 130px}
+html[data-experience="editorial"] .section-heading{display:grid;grid-template-columns:1fr .35fr;align-items:end;border-bottom:1px solid #201d1944;padding-bottom:25px}
+html[data-experience="editorial"] .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:80px 6vw}
+html[data-experience="editorial"] .project-card,html[data-experience="editorial"] .project-card:nth-child(n){grid-column:auto;margin:0}
+html[data-experience="editorial"] .project-card:nth-child(even){margin-top:150px}
+html[data-experience="editorial"] .project-card:nth-child(odd){margin-top:0}
+html[data-experience="editorial"] .project-thumb{aspect-ratio:1.2;box-shadow:none}
+html[data-experience="editorial"] .project-card:nth-child(even) .project-thumb{aspect-ratio:.9}
+html[data-experience="editorial"] .project-info{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;border-bottom:1px solid #201d1944}
+html[data-experience="editorial"] .project-category{grid-column:1/-1}
+html[data-experience="editorial"] .project-info h3{font:600 clamp(1.6rem,2.8vw,2.7rem)/.95 Georgia,serif}
+html[data-experience="editorial"] .project-view-link{font:600 .62rem monospace;text-transform:uppercase;letter-spacing:.12em}
+html[data-experience="editorial"] .filter-button{font:600 .7rem monospace;text-transform:uppercase;letter-spacing:.1em}
+html[data-experience="editorial"] .filter-icon{font-size:1.25em}
+html[data-experience="editorial"] .about-section{width:100%;max-width:none;padding:140px 12vw;grid-template-columns:.45fr 1fr;background:#ded6c8}
+html[data-experience="editorial"] .about-mark{font-size:clamp(13rem,25vw,25rem)}
+html[data-experience="editorial"] .team-section,html[data-experience="editorial"] .reviews-section{width:100%;max-width:none;padding-inline:8vw}
+html[data-experience="editorial"] .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+html[data-experience="editorial"] .team-card,html[data-experience="editorial"] .review-card{box-shadow:none}
+html[data-experience="editorial"] .contact-section{text-align:left;padding:130px 12vw}
+html[data-experience="editorial"] .contact-section h2{margin-inline:0;max-width:1000px}
+html[data-experience="editorial"] .contact-actions{justify-content:flex-start}
+html[data-experience="editorial"] .site-footer{padding-inline:8vw}
+
+/* NOIR CINEMA — full-bleed title sequence and frameless image wall */
+html[data-experience="noir"] .site-header{
+  position:absolute;top:0;left:0;right:0;height:88px;padding:0 6vw;
+  background:linear-gradient(#000d,transparent);border:0;backdrop-filter:none
+}
+html[data-experience="noir"] .hero{
+  width:100%;max-width:none;height:100svh;min-height:720px;padding:0 7vw;
+  display:flex;align-items:flex-end;justify-content:flex-start;position:relative;overflow:hidden
+}
+html[data-experience="noir"] .hero-showcase{position:absolute;inset:0;z-index:-1}
+html[data-experience="noir"] .hero-art{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+html[data-experience="noir"] .hero-art-frame{position:absolute;inset:0;width:100%;height:100%;background:transparent}
+html[data-experience="noir"] .hero-feature-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5) contrast(1.2)}
+html[data-experience="noir"] .hero-feature-backdrop{display:none}
+html[data-experience="noir"] .hero-art-frame:before,html[data-experience="noir"] .hero-art-frame:after{display:none}
+html[data-experience="noir"] .hero-copy{position:relative;z-index:2;max-width:1000px;padding:0 0 13vh}
+html[data-experience="noir"] .hero h1{font:900 clamp(4.5rem,11vw,12rem)/.78 Arial,sans-serif;letter-spacing:-.095em;text-transform:uppercase}
+html[data-experience="noir"] .hero-description{max-width:520px;color:#bbb}
+html[data-experience="noir"] .hero-footer{bottom:35px;left:auto;right:7vw;width:30%;justify-content:flex-end}
+html[data-experience="noir"] .work-section{width:100%;max-width:none;padding:120px 4vw 140px}
+html[data-experience="noir"] .section-heading{padding-inline:3vw;margin-bottom:50px}
+html[data-experience="noir"] .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}
+html[data-experience="noir"] .project-card,html[data-experience="noir"] .project-card:nth-child(n){grid-column:span 4;margin:0;border:0;background:transparent;position:relative}
+html[data-experience="noir"] .project-card:nth-child(7n+1){grid-column:span 8}
+html[data-experience="noir"] .project-card:nth-child(7n+2){grid-column:span 4}
+html[data-experience="noir"] .project-thumb,html[data-experience="noir"] .project-card:nth-child(7n+1) .project-thumb{aspect-ratio:1.4;filter:grayscale(1);transition:filter .6s}
+html[data-experience="noir"] .project-card:nth-child(7n+1) .project-thumb{aspect-ratio:1.9}
+html[data-experience="noir"] .project-info{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,#000e);color:#fff}
+html[data-experience="noir"] .project-info h3{font:800 clamp(1rem,1.7vw,1.8rem)/1 Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+html[data-experience="noir"] .project-category{color:#ddd}
+html[data-experience="noir"] .project-view-link{display:none}
+html[data-experience="noir"] .project-card:hover .project-thumb{filter:grayscale(.2)}
+html[data-experience="noir"] .about-section,html[data-experience="noir"] .team-section,html[data-experience="noir"] .reviews-section{width:100%;max-width:none;padding-inline:8vw}
+html[data-experience="noir"] .about-section{grid-template-columns:1fr 1.4fr}
+html[data-experience="noir"] .about-mark{font:900 clamp(12rem,24vw,25rem)/.8 Arial,sans-serif}
+html[data-experience="noir"] .team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html[data-experience="noir"] .team-card,html[data-experience="noir"] .review-card{border:0;background:#111}
+html[data-experience="noir"] .contact-section{text-align:left;padding:140px 12vw}
+html[data-experience="noir"] .contact-section h2{margin-inline:0}
+html[data-experience="noir"] .contact-actions{justify-content:flex-start}
+html[data-experience="noir"] .site-footer{padding-inline:8vw}
+
+/* Responsive layouts preserve each art direction without collapsing into one template. */
+@media(max-width:900px){
+ html[data-experience="tactile"] .site-header{position:sticky;inset:auto;width:100%;height:76px;flex-direction:row;padding:0 5vw}
+ html[data-experience="tactile"] .site-header .wordmark{writing-mode:initial;transform:none}
+ html[data-experience="tactile"] .site-header .main-nav{writing-mode:initial;flex-direction:row}
+ html[data-experience="tactile"] main,html[data-experience="tactile"] .site-footer{margin:0}
+ html[data-experience="tactile"] .hero{min-height:auto}
+ html[data-experience="tactile"] .project-card,html[data-experience="tactile"] .project-card:nth-child(n){grid-column:span 6;margin:0}
+ html[data-experience="neon"] .site-header{top:8px;height:58px}
+ html[data-experience="neon"] .hero{min-height:100svh}
+ html[data-experience="editorial"] .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-experience="noir"] .hero{min-height:680px;height:88svh}
+}
+@media(max-width:620px){
+ html[data-experience="tactile"] .site-header{height:68px}
+ html[data-experience="tactile"] .site-header .main-nav{gap:12px;font-size:.6rem}
+ html[data-experience="tactile"] .hero{padding:70px 6vw 95px;grid-template-columns:1fr}
+ html[data-experience="tactile"] .project-grid,html[data-experience="neon"] .project-grid,html[data-experience="editorial"] .project-grid,html[data-experience="noir"] .project-grid{grid-template-columns:1fr;gap:30px}
+ html[data-experience="tactile"] .project-card,html[data-experience="tactile"] .project-card:nth-child(n),
+ html[data-experience="neon"] .project-card,html[data-experience="neon"] .project-card:nth-child(n),
+ html[data-experience="editorial"] .project-card,html[data-experience="editorial"] .project-card:nth-child(n),
+ html[data-experience="noir"] .project-card,html[data-experience="noir"] .project-card:nth-child(n){grid-column:1;margin:0}
+ html[data-experience="neon"] .site-header{width:96vw;padding:0 12px}
+ html[data-experience="neon"] .main-nav{gap:10px;font-size:.58rem}
+ html[data-experience="neon"] .hero{padding:130px 6vw 80px}
+ html[data-experience="editorial"] .site-header{height:84px;padding:0 5vw}
+ html[data-experience="editorial"] .hero{padding:75px 6vw}
+ html[data-experience="editorial"] .section-heading{grid-template-columns:1fr}
+ html[data-experience="editorial"] .project-card:nth-child(even){margin-top:0}
+ html[data-experience="noir"] .hero{height:82svh;min-height:600px;padding:0 6vw}
+ html[data-experience="noir"] .hero-copy{padding-bottom:12vh}
+ html[data-experience="noir"] .hero h1{font-size:clamp(3.8rem,16vw,6.5rem)}
+}
+
+
+/* Category-specific glyphs: preserve meaning while changing each theme's icon family. */
+html[data-experience="tactile"] .filter-button[data-category="all"] .filter-icon:before{content:"✣"}
+html[data-experience="tactile"] .filter-button[data-category="video"] .filter-icon:before{content:"▷"}
+html[data-experience="tactile"] .filter-button[data-category="motion"] .filter-icon:before{content:"✳"}
+html[data-experience="tactile"] .filter-button[data-category="design"] .filter-icon:before{content:"✎"}
+html[data-experience="tactile"] .filter-button[data-category="photo"] .filter-icon:before{content:"◉"}
+html[data-experience="tactile"] .project-card[data-category="video"] .media-type-mark:after{content:"▷"}
+html[data-experience="tactile"] .project-card[data-category="motion"] .media-type-mark:after{content:"✳"}
+html[data-experience="tactile"] .project-card[data-category="design"] .media-type-mark:after{content:"✎"}
+html[data-experience="tactile"] .project-card[data-category="photo"] .media-type-mark:after{content:"◉"}
+
+html[data-experience="neon"] .filter-button[data-category="all"] .filter-icon:before{content:"⊞"}
+html[data-experience="neon"] .filter-button[data-category="video"] .filter-icon:before{content:"▶"}
+html[data-experience="neon"] .filter-button[data-category="motion"] .filter-icon:before{content:"⌁"}
+html[data-experience="neon"] .filter-button[data-category="design"] .filter-icon:before{content:"⌘"}
+html[data-experience="neon"] .filter-button[data-category="photo"] .filter-icon:before{content:"◉"}
+html[data-experience="neon"] .project-card[data-category="video"] .media-type-mark:after{content:"▶"}
+html[data-experience="neon"] .project-card[data-category="motion"] .media-type-mark:after{content:"⌁"}
+html[data-experience="neon"] .project-card[data-category="design"] .media-type-mark:after{content:"⌘"}
+html[data-experience="neon"] .project-card[data-category="photo"] .media-type-mark:after{content:"◉"}
+
+html[data-experience="editorial"] .filter-button[data-category="all"] .filter-icon:before{content:"⊞"}
+html[data-experience="editorial"] .filter-button[data-category="video"] .filter-icon:before{content:"▷"}
+html[data-experience="editorial"] .filter-button[data-category="motion"] .filter-icon:before{content:"✣"}
+html[data-experience="editorial"] .filter-button[data-category="design"] .filter-icon:before{content:"✎"}
+html[data-experience="editorial"] .filter-button[data-category="photo"] .filter-icon:before{content:"◎"}
+html[data-experience="editorial"] .project-card[data-category="video"] .media-type-mark:after{content:"▷"}
+html[data-experience="editorial"] .project-card[data-category="motion"] .media-type-mark:after{content:"✣"}
+html[data-experience="editorial"] .project-card[data-category="design"] .media-type-mark:after{content:"✎"}
+html[data-experience="editorial"] .project-card[data-category="photo"] .media-type-mark:after{content:"◎"}
+
+html[data-experience="noir"] .filter-button[data-category="all"] .filter-icon:before{content:"◼"}
+html[data-experience="noir"] .filter-button[data-category="video"] .filter-icon:before{content:"▶"}
+html[data-experience="noir"] .filter-button[data-category="motion"] .filter-icon:before{content:"≋"}
+html[data-experience="noir"] .filter-button[data-category="design"] .filter-icon:before{content:"◇"}
+html[data-experience="noir"] .filter-button[data-category="photo"] .filter-icon:before{content:"◎"}
+html[data-experience="noir"] .project-card[data-category="video"] .media-type-mark:after{content:"▶"}
+html[data-experience="noir"] .project-card[data-category="motion"] .media-type-mark:after{content:"≋"}
+html[data-experience="noir"] .project-card[data-category="design"] .media-type-mark:after{content:"◇"}
+html[data-experience="noir"] .project-card[data-category="photo"] .media-type-mark:after{content:"◎"}
