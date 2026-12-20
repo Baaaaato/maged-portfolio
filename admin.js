@@ -1298,7 +1298,7 @@ function loadSiteLayoutEditor(){
 }
 function applyLayoutPreview(state){
   const layout=normalizeSiteLayout(state);
-  layout.sections.forEach(item=>{const section=document.getElementById(item.id);if(section)section.hidden=item.visible===false;});
+  layout.sections.forEach(item=>{const section=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(section)section.hidden=item.visible===false;});
   const root=document.documentElement;
   root.style.setProperty("--site-card-radius",layout.radius+"px");
   root.style.setProperty("--site-section-space",layout.spacing+"px");
