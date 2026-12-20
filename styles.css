@@ -1341,7 +1341,7 @@ html[data-theme="luxury"] .client-offer-panel{background:radial-gradient(ellipse
 .client-social-auth{display:grid;gap:10px;margin-top:16px}
 .client-social-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.76rem}
 .client-social-divider:before,.client-social-divider:after{content:"";height:1px;flex:1;background:var(--line)}
-.client-social-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.055);color:var(--text);font:600 .88rem inherit;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.client-social-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.055);color:var(--text);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
 .client-social-button:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(255,255,255,.09)}
 .client-social-button:disabled{opacity:.55;cursor:wait;transform:none}
 .client-social-button>span:first-child{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#202124;font-weight:800;font-family:Arial,sans-serif;font-size:1rem}
