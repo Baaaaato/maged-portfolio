@@ -2963,3 +2963,5 @@ html[data-theme="neon-glass"] .growth-dot.engage{background:#b18cff}html[data-th
 .company-identity-display article p{margin:0;color:var(--text,#eee);font-size:.94rem;line-height:1.8;white-space:pre-wrap}
 .social-icon-link img{width:22px;height:22px;object-fit:contain;display:block}
 @media(max-width:760px){.company-identity-display{grid-template-columns:1fr;gap:10px}.company-identity-display article{padding:16px}}
+
+.company-identity-display[hidden],.company-identity-display article[hidden]{display:none!important}
