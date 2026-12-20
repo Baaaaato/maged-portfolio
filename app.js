@@ -220,6 +220,7 @@ function applyWebsiteSettings() {
   });
 
   applyBrandIdentity();
+  applySiteLayout();
   applyLogo(websiteSettings.logo_url);
   applySiteBackground();
   renderClientOffer();
@@ -227,6 +228,31 @@ function applyWebsiteSettings() {
   renderTeam();
   renderReviews();
   applySiteName(websiteSettings.site_name || "MAGED");
+}
+
+
+function applySiteExperience() {
+  const experience=websiteSettings?.site_content?.layout?.experience||"classic";
+  const allowed=["classic","sight","salo","cosmos"];
+  document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
+}
+
+function applySiteLayout() {
+  applySiteExperience();
+  const layout=websiteSettings?.site_content?.layout;
+  if(!layout||!Array.isArray(layout.sections))return;
+  const defaults=["hero","work","about","partners","team","reviews","contact"];
+  const sections=layout.sections.filter(item=>item&&defaults.includes(item.id));
+  const main=document.querySelector("main");
+  if(main){
+    sections.forEach(item=>{const node=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(node&&node.parentElement===main)main.appendChild(node);});
+  }
+  sections.forEach(item=>{const node=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(node)node.hidden=item.visible===false;});
+  const root=document.documentElement;
+  root.style.setProperty("--site-card-radius",Math.min(36,Math.max(0,Number(layout.radius)||18))+"px");
+  root.style.setProperty("--site-section-space",Math.min(160,Math.max(40,Number(layout.spacing)||88))+"px");
+  root.style.setProperty("--site-gallery-columns",String(Math.min(4,Math.max(1,Number(layout.columns)||3))));
+  root.dataset.motion=["full","subtle","off"].includes(layout.motion)?layout.motion:"full";
 }
 
 function applySiteName(name) {

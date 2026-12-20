@@ -1242,3 +1242,112 @@ $("adminLanguageToggle")?.addEventListener("click",()=>setAdminLanguage(adminLan
 $("refreshMarketing")?.addEventListener("click",loadMarketingInsights);
 setAdminLanguage(adminLanguage);
 document.querySelectorAll(".admin-nav[data-page-target]").forEach(button => button.addEventListener("click", () => { if (button.dataset.pageTarget === "marketing") loadMarketingInsights(); }));
+
+
+/* MAGED site editor: layout controls and browser-local drafts. */
+const SITE_LAYOUT_DEFAULT = {
+  sections: [
+    {id:"hero",label:"Hero",visible:true},{id:"work",label:"Work / Projects",visible:true},
+    {id:"about",label:"About",visible:true},{id:"partners",label:"Collaborations",visible:true},
+    {id:"team",label:"Team",visible:true},{id:"reviews",label:"Client reviews",visible:true},
+    {id:"contact",label:"Contact",visible:true}
+  ],
+  columns:3, radius:18, spacing:88, motion:"full"
+};
+const SITE_LAYOUT_DRAFT_KEY = "maged-site-layout-draft-v1";
+let siteLayoutState = structuredClone(SITE_LAYOUT_DEFAULT);
+let siteExperienceState = "classic";
+function normalizeSiteLayout(value={}) {
+  const defaults=SITE_LAYOUT_DEFAULT.sections;
+  const incoming=Array.isArray(value.sections)?value.sections:[];
+  const sections=defaults.map(item=>({...item,...(incoming.find(x=>x?.id===item.id)||{})}));
+  const extras=incoming.filter(x=>x?.id&&!defaults.some(d=>d.id===x.id));
+  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||18)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full",experience:["classic","sight","salo","cosmos"].includes(value.experience)?value.experience:"classic"};
+}
+function renderSiteSectionControls(){
+  const host=$("siteSectionControls");if(!host)return;
+  host.innerHTML=siteLayoutState.sections.map((item,index)=>'<div class="site-section-row" data-section-index="'+index+'"><strong>'+safe(item.label)+'</strong><button type="button" data-move="-1" aria-label="Move up" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move="1" aria-label="Move down" '+(index===siteLayoutState.sections.length-1?'disabled':'')+'>↓</button><label><input type="checkbox" data-section-visible '+(item.visible!==false?'checked':'')+'> Visible</label></div>').join("");
+  host.querySelectorAll(".site-section-row").forEach(row=>{
+    const index=Number(row.dataset.sectionIndex);
+    row.querySelectorAll("[data-move]").forEach(button=>button.addEventListener("click",()=>{const next=index+Number(button.dataset.move);if(next<0||next>=siteLayoutState.sections.length)return;[siteLayoutState.sections[index],siteLayoutState.sections[next]]=[siteLayoutState.sections[next],siteLayoutState.sections[index]];renderSiteSectionControls();}));
+    row.querySelector("[data-section-visible]")?.addEventListener("change",event=>{siteLayoutState.sections[index].visible=event.target.checked;});
+  });
+}
+
+const SITE_EXPERIENCES = {
+  classic:{label:"Original MAGED",description:"Keeps the existing MAGED presentation and visual rhythm."},
+  sight:{label:"Cinematic studio",description:"Full-bleed art direction, dramatic typography, atmospheric image treatment and high-impact featured work."},
+  salo:{label:"Editorial motion",description:"Magazine-like layouts, asymmetric project rhythm, refined typography and subtle scroll-led movement."},
+  cosmos:{label:"Immersive gallery",description:"Spatial gallery feel, layered project cards, depth, luminous hover states and exploratory interactions."}
+};
+function updateSiteExperiencePreview(){
+  const select=$("siteExperience");if(!select)return;
+  siteExperienceState=select.value in SITE_EXPERIENCES?select.value:"classic";
+  const meta=SITE_EXPERIENCES[siteExperienceState];
+  $("siteExperienceDescription").textContent=meta.description;
+  $("siteExperienceSamples").dataset.experience=siteExperienceState;
+}
+
+function readSiteLayoutControls(){
+  siteLayoutState.columns=Number($("layoutColumns")?.value||3);
+  siteLayoutState.radius=Number($("layoutRadius")?.value||18);
+  siteLayoutState.spacing=Number($("layoutSpacing")?.value||88);
+  siteLayoutState.motion=$("layoutMotion")?.value||"full";
+  return {...normalizeSiteLayout(siteLayoutState),experience:siteExperienceState};
+}
+function updateSiteLayoutPreview(){
+  const state=readSiteLayoutControls(),preview=$("siteLayoutPreview");if(!preview)return;
+  $("layoutColumnsValue").textContent=state.columns;
+  $("layoutRadiusValue").textContent=state.radius+"px";
+  $("layoutSpacingValue").textContent=state.spacing+"px";
+  preview.style.setProperty("--preview-radius",state.radius+"px");
+  preview.style.setProperty("--preview-gap",Math.max(6,20-state.columns*2)+"px");
+  preview.style.opacity=state.motion==="off"?"1":state.motion==="subtle"?".94":"1";
+  preview.querySelector(".preview-cards").style.gridTemplateColumns="repeat("+state.columns+",minmax(0,1fr))";
+}
+function loadSiteLayoutEditor(){
+  const stored=localStorage.getItem(SITE_LAYOUT_DRAFT_KEY);
+  if(stored){try{siteLayoutState=normalizeSiteLayout(JSON.parse(stored));}catch{siteLayoutState=normalizeSiteLayout();}}
+  else siteLayoutState=normalizeSiteLayout();
+  $("layoutColumns").value=siteLayoutState.columns;$("layoutRadius").value=siteLayoutState.radius;$("layoutSpacing").value=siteLayoutState.spacing;$("layoutMotion").value=siteLayoutState.motion;
+  renderSiteSectionControls();updateSiteLayoutPreview();
+  siteExperienceState=siteLayoutState.experience||"classic";
+  if($("siteExperience"))$("siteExperience").value=siteExperienceState;
+  updateSiteExperiencePreview();
+}
+function applyLayoutPreview(state){
+  const layout=normalizeSiteLayout(state);
+  document.documentElement.dataset.experience=layout.experience;
+  layout.sections.forEach(item=>{const section=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(section)section.hidden=item.visible===false;});
+  const root=document.documentElement;
+  root.style.setProperty("--site-card-radius",layout.radius+"px");
+  root.style.setProperty("--site-section-space",layout.spacing+"px");
+  root.style.setProperty("--site-gallery-columns",String(layout.columns));
+  root.dataset.motion=layout.motion;
+  const work=document.querySelector("#work .projects-grid, #work .project-grid, #projectsGrid");
+  if(work)work.style.setProperty("--site-gallery-columns",String(layout.columns));
+}
+$("layoutColumns")?.addEventListener("input",updateSiteLayoutPreview);
+$("layoutRadius")?.addEventListener("input",updateSiteLayoutPreview);
+$("layoutSpacing")?.addEventListener("input",updateSiteLayoutPreview);
+$("layoutMotion")?.addEventListener("change",updateSiteLayoutPreview);
+$("siteExperience")?.addEventListener("change",updateSiteExperiencePreview);
+$("layoutPreviewButton")?.addEventListener("click",()=>{const state=readSiteLayoutControls();applyLayoutPreview(state);$("layoutEditorStatus").textContent="Preview applied to this browser only. The public website has not changed.";});
+$("layoutDraftButton")?.addEventListener("click",()=>{const state=readSiteLayoutControls();localStorage.setItem(SITE_LAYOUT_DRAFT_KEY,JSON.stringify(state));$("layoutEditorStatus").textContent="Draft saved in this browser. It is not published and is not synced to other devices.";});
+$("layoutResetButton")?.addEventListener("click",()=>{localStorage.removeItem(SITE_LAYOUT_DRAFT_KEY);loadSiteLayoutEditor();$("layoutEditorStatus").textContent="Editor reset to the default layout. Nothing was published.";});
+$("layoutPublishButton")?.addEventListener("click",async()=>{
+  const button=$("layoutPublishButton"),status=$("layoutEditorStatus"),state=readSiteLayoutControls();
+  if(!window.confirm("Publish this layout to the public MAGED website?"))return;
+  button.disabled=true;status.textContent="Publishing…";
+  try{
+    const {data,error}=await supabase.from("site_settings").select("site_content").eq("id",1).maybeSingle();
+    if(error)throw error;
+    const siteContent={...(data?.site_content||{}),layout:state};
+    const {error:saveError}=await supabase.from("site_settings").upsert({id:1,site_content:siteContent},{onConflict:"id"});
+    if(saveError)throw saveError;
+    localStorage.removeItem(SITE_LAYOUT_DRAFT_KEY);
+    status.textContent="Layout published. Refresh the public website to see the changes.";
+  }catch(error){status.textContent="Could not publish: "+(error.message||"Unknown error");}
+  finally{button.disabled=false;}
+});
+loadSiteLayoutEditor();
