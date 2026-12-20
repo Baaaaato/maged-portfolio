@@ -2081,3 +2081,199 @@ html[data-experience="noir"] .project-card[data-category="video"] .media-type-ma
 html[data-experience="noir"] .project-card[data-category="motion"] .media-type-mark:after{content:"≋"}
 html[data-experience="noir"] .project-card[data-category="design"] .media-type-mark:after{content:"◇"}
 html[data-experience="noir"] .project-card[data-category="photo"] .media-type-mark:after{content:"◎"}
+
+
+/* ==========================================================
+   MAGED — NEXT LEVEL EXPERIENCES
+   Three new art directions: ORBIT / KINETIC / OPEN GALLERY.
+   Built on the existing semantic sections and project renderer.
+   ========================================================== */
+
+/* Shared motion language: restrained reveals, crisp focus and image depth. */
+html[data-experience="orbit"]{
+  color-scheme:dark;--bg:#080b13;--panel:#111827;--gold:#ff805c;--gold-light:#ffc1a8;
+  --gold-dim:#a84c3c;--text:#f6f4f1;--muted:#a6afc0;--line:rgba(255,164,130,.2);
+  --line-soft:rgba(255,255,255,.1);--serif:"Space Grotesk",sans-serif;--sans:"Inter","Cairo",sans-serif;
+  --shell:min(1500px,90vw);
+}
+html[data-experience="orbit"] body{background:radial-gradient(ellipse at 50% 0,#192844 0,transparent 48rem),#080b13}
+html[data-experience="orbit"] body:before{opacity:.08}
+html[data-experience="orbit"] .site-header{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1320px,94vw);height:68px;padding:0 26px;border:1px solid #ffffff24;border-radius:999px;background:#090e1bd9;box-shadow:0 20px 70px #0008;backdrop-filter:blur(24px)}
+html[data-experience="orbit"] .wordmark{font:800 .95rem/1 "Space Grotesk",sans-serif;letter-spacing:.28em}
+html[data-experience="orbit"] .wordmark span{color:#ff805c}
+html[data-experience="orbit"] .main-nav{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#d6d9e4}
+html[data-experience="orbit"] .language-switch{border-radius:999px;border-color:#ffffff35;color:#ffc1a8;background:#ffffff08}
+html[data-experience="orbit"] .hero{width:100%;max-width:none;min-height:100svh;padding:145px 6vw 95px;grid-template-columns:.9fr 1.1fr;gap:3vw}
+html[data-experience="orbit"] .hero-copy{z-index:3;max-width:760px}
+html[data-experience="orbit"] .hero .eyebrow{color:#ff9a7b;font-family:"IBM Plex Mono",monospace;letter-spacing:.2em}
+html[data-experience="orbit"] .hero h1{font:700 clamp(4.5rem,8.8vw,9.5rem)/.84 "Space Grotesk",sans-serif;letter-spacing:-.095em}
+html[data-experience="orbit"] .hero h1 em{color:#ff9a7b;font-style:normal}
+html[data-experience="orbit"] .hero-description{max-width:480px;color:#c0c7d6}
+html[data-experience="orbit"] .gold-button{border-radius:999px;background:linear-gradient(110deg,#ff9a7b,#ffcc9e);color:#17111a;padding:17px 25px;box-shadow:0 12px 45px #ff805c33}
+html[data-experience="orbit"] .hero-showcase{align-self:center}
+html[data-experience="orbit"] .hero-art{height:min(72vh,720px);max-width:850px}
+html[data-experience="orbit"] .hero-art-glow{width:100%;height:100%;background:radial-gradient(ellipse,#ff805c3d,transparent 66%);filter:blur(45px)}
+html[data-experience="orbit"] .hero-art-frame{width:100%;height:100%;border:1px solid #ffffff38;border-radius:34px;background:linear-gradient(145deg,#ffffff12,#ffffff03);box-shadow:0 50px 140px #000a;overflow:hidden;transform:rotate(2deg)}
+html[data-experience="orbit"] .hero-feature-image{inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.06)}
+html[data-experience="orbit"] .hero-art-frame:before,html[data-experience="orbit"] .hero-art-frame:after{display:none}
+html[data-experience="orbit"] .frame-bottom{color:#fff;text-shadow:0 2px 12px #000;z-index:2}
+html[data-experience="orbit"] .hero-side-note{right:2%;color:#ffb69c}
+html[data-experience="orbit"] .hero-footer{padding-inline:6vw;color:#9aa7bd}
+html[data-experience="orbit"] .work-section{width:100%;max-width:none;padding:120px 6vw 145px;background:#0b101c}
+html[data-experience="orbit"] .section-heading h2,html[data-experience="orbit"] .about-copy h2,html[data-experience="orbit"] .contact-section h2{font:700 clamp(3.4rem,6.5vw,7rem)/.9 "Space Grotesk",sans-serif;letter-spacing:-.08em}
+html[data-experience="orbit"] .section-heading h2 em,html[data-experience="orbit"] .about-copy h2 em,html[data-experience="orbit"] .contact-section h2 em{color:#ff987a}
+html[data-experience="orbit"] .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:54px 20px}
+html[data-experience="orbit"] .project-card{grid-column:span 5;border:0;border-radius:22px;background:#131c2c;overflow:hidden;box-shadow:0 24px 65px #0006}
+html[data-experience="orbit"] .project-card:nth-child(4n+1){grid-column:span 7}
+html[data-experience="orbit"] .project-card:nth-child(4n+2){grid-column:9 / span 4;margin-top:100px}
+html[data-experience="orbit"] .project-card:nth-child(4n+3){grid-column:2 / span 5;margin-top:-35px}
+html[data-experience="orbit"] .project-thumb{aspect-ratio:1.15;border-radius:0}
+html[data-experience="orbit"] .project-card:nth-child(4n+2) .project-thumb{aspect-ratio:.82}
+html[data-experience="orbit"] .project-info{padding:20px 22px 24px}
+html[data-experience="orbit"] .project-info h3{font:600 1.55rem/1.15 "Space Grotesk",sans-serif}
+html[data-experience="orbit"] .project-category{color:#ff9a7b;font-family:"IBM Plex Mono",monospace}
+html[data-experience="orbit"] .filter-button{border-radius:999px;padding:11px 18px}
+html[data-experience="orbit"] .filter-button.active{background:#ff987a;color:#10131b;border-color:#ff987a}
+html[data-experience="orbit"] .about-section,html[data-experience="orbit"] .team-section,html[data-experience="orbit"] .reviews-section{width:90%;max-width:1500px}
+html[data-experience="orbit"] .about-mark{color:#172238;text-shadow:1px 1px #ff987a66}
+html[data-experience="orbit"] .team-card,html[data-experience="orbit"] .review-card,html[data-experience="orbit"] .partner-logo-card{border:1px solid #ffffff18;border-radius:18px;background:#111a29}
+html[data-experience="orbit"] .contact-section{background:radial-gradient(ellipse at 50% 0,#26334c,#080b13 70%);text-align:left;padding:145px 10vw}
+html[data-experience="orbit"] .contact-section h2{margin-inline:0}
+html[data-experience="orbit"] .contact-actions{justify-content:flex-start}
+html[data-experience="orbit"] .site-footer{background:#060910}
+html[dir="rtl"][data-experience="orbit"] .contact-section{text-align:right}
+html[dir="rtl"][data-experience="orbit"] .contact-actions{justify-content:flex-start}
+html[data-experience="orbit"] .project-card:hover{transform:translateY(-12px) rotate(-.4deg);box-shadow:0 35px 90px #0009}
+
+/* KINETIC — high-energy art direction, acid colour, oversized type and motion. */
+html[data-experience="kinetic"]{
+  color-scheme:light;--bg:#e4ff32;--bg-soft:#d8f02b;--panel:#f0ff9b;--gold:#111;--gold-light:#111;
+  --gold-dim:#59651b;--text:#10110b;--muted:#454a2a;--line:rgba(0,0,0,.25);--line-soft:rgba(0,0,0,.16);
+  --serif:"Space Grotesk",sans-serif;--sans:"Space Grotesk","Cairo",sans-serif;--shell:min(1540px,92vw);
+}
+html[data-experience="kinetic"] body{background:#e4ff32;color:#10110b}
+html[data-experience="kinetic"] body:before{opacity:.06;mix-blend-mode:multiply}
+html[data-experience="kinetic"] .site-header{height:78px;padding:0 4vw;background:#e4ff32;border-bottom:2px solid #10110b;position:relative}
+html[data-experience="kinetic"] .wordmark{font:900 1.1rem/1 "Space Grotesk",sans-serif;letter-spacing:-.06em}
+html[data-experience="kinetic"] .wordmark span{color:#e54a25}
+html[data-experience="kinetic"] .main-nav{font:700 .72rem/1 "IBM Plex Mono",monospace;text-transform:uppercase;color:#111;gap:3vw}
+html[data-experience="kinetic"] .main-nav a:after{height:3px;background:#e54a25}
+html[data-experience="kinetic"] .language-switch{border:2px solid #111;border-radius:0;color:#111;background:transparent;font-weight:800}
+html[data-experience="kinetic"] .hero{width:100%;max-width:none;min-height:calc(100svh - 78px);padding:8vh 5vw 12vh;grid-template-columns:1.15fr .85fr;gap:2vw}
+html[data-experience="kinetic"] .hero-copy{z-index:3}
+html[data-experience="kinetic"] .hero .eyebrow{color:#e54a25;font:800 .72rem/1.4 "IBM Plex Mono",monospace}
+html[data-experience="kinetic"] .hero h1{font:900 clamp(5rem,11.8vw,12rem)/.76 "Space Grotesk",sans-serif;letter-spacing:-.12em;text-transform:uppercase}
+html[data-experience="kinetic"] .hero h1 em{color:#e54a25;font-style:normal}
+html[data-experience="kinetic"] .hero-description{color:#343923;font-weight:600;max-width:420px}
+html[data-experience="kinetic"] .gold-button{background:#111;color:#e4ff32;border:2px solid #111;border-radius:0;box-shadow:8px 8px 0 #e54a25;min-width:210px}
+html[data-experience="kinetic"] .hero-art{height:min(68vh,680px);max-width:760px}
+html[data-experience="kinetic"] .hero-art-frame{width:100%;height:100%;border:3px solid #111;border-radius:0;background:#e54a25;box-shadow:16px 16px 0 #111;overflow:hidden;transform:rotate(2deg)}
+html[data-experience="kinetic"] .hero-feature-image{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:contrast(1.1)}
+html[data-experience="kinetic"] .hero-art-frame:before,html[data-experience="kinetic"] .hero-art-frame:after{display:none}
+html[data-experience="kinetic"] .frame-bottom{color:#fff;background:#111;padding:8px 12px;z-index:2}
+html[data-experience="kinetic"] .hero-side-note{right:0;color:#111;font:800 .6rem monospace}
+html[data-experience="kinetic"] .work-section{width:100%;max-width:none;padding:105px 4vw 130px;background:#10110b;color:#f3f4e7}
+html[data-experience="kinetic"] .section-heading h2,html[data-experience="kinetic"] .about-copy h2,html[data-experience="kinetic"] .contact-section h2{font:900 clamp(3.5rem,8vw,8rem)/.82 "Space Grotesk",sans-serif;letter-spacing:-.1em;text-transform:uppercase}
+html[data-experience="kinetic"] .section-heading h2 em,html[data-experience="kinetic"] .about-copy h2 em,html[data-experience="kinetic"] .contact-section h2 em{color:#e4ff32;font-style:normal}
+html[data-experience="kinetic"] .eyebrow,html[data-experience="kinetic"] .project-category{color:#e4ff32;font-family:"IBM Plex Mono",monospace}
+html[data-experience="kinetic"] .section-note{color:#b9bda8}
+html[data-experience="kinetic"] .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+html[data-experience="kinetic"] .project-card{grid-column:span 4;border:2px solid #e4ff32;border-radius:0;background:#171910;overflow:hidden}
+html[data-experience="kinetic"] .project-card:nth-child(5n+1){grid-column:span 7}
+html[data-experience="kinetic"] .project-card:nth-child(5n+2){grid-column:span 5;margin-top:90px}
+html[data-experience="kinetic"] .project-thumb{aspect-ratio:1.3}
+html[data-experience="kinetic"] .project-info h3{font:800 1.45rem/1 "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.04em;color:#fff}
+html[data-experience="kinetic"] .project-card:hover{transform:translate(-5px,-5px);box-shadow:10px 10px 0 #e54a25}
+html[data-experience="kinetic"] .filter-button{border:1px solid #e4ff32;border-radius:0;color:#e4ff32;font:700 .68rem monospace;text-transform:uppercase}
+html[data-experience="kinetic"] .filter-button.active{background:#e4ff32;color:#10110b}
+html[data-experience="kinetic"] .about-section,html[data-experience="kinetic"] .team-section,html[data-experience="kinetic"] .reviews-section{width:100%;max-width:none;padding-inline:6vw}
+html[data-experience="kinetic"] .about-section{grid-template-columns:.5fr 1.5fr}
+html[data-experience="kinetic"] .about-mark{font:900 clamp(12rem,25vw,25rem)/.8 "Space Grotesk",sans-serif;color:#d5ef2a}
+html[data-experience="kinetic"] .contact-section{background:#e4ff32;text-align:left;padding:140px 8vw}
+html[data-experience="kinetic"] .contact-section h2{color:#111;margin-inline:0}
+html[data-experience="kinetic"] .contact-section .eyebrow{color:#e54a25}
+html[data-experience="kinetic"] .contact-note{color:#343923}
+html[data-experience="kinetic"] .contact-actions{justify-content:flex-start}
+html[data-experience="kinetic"] .contact-detail{color:#111;border-color:#111}
+html[data-experience="kinetic"] .site-footer{background:#10110b;color:#e4ff32}
+html[data-experience="kinetic"] .site-footer .wordmark{color:#e4ff32}
+html[dir="rtl"][data-experience="kinetic"] .contact-section{text-align:right}
+
+/* OPEN GALLERY — quiet luxury, image-led museum wall and generous whitespace. */
+html[data-experience="gallery"]{
+  color-scheme:light;--bg:#f3f0e9;--bg-soft:#e9e4da;--panel:#fffdf8;--gold:#9d6848;
+  --gold-light:#9d6848;--gold-dim:#745039;--text:#201e1a;--muted:#777168;
+  --line:rgba(32,30,26,.2);--line-soft:rgba(32,30,26,.12);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Inter","Cairo",sans-serif;--shell:min(1600px,92vw);
+}
+html[data-experience="gallery"] body{background:#f3f0e9;color:#201e1a}
+html[data-experience="gallery"] body:before{opacity:.04;mix-blend-mode:multiply}
+html[data-experience="gallery"] .site-header{height:88px;padding:0 4vw;background:#f3f0e9ed;border-bottom:1px solid #201e1a22}
+html[data-experience="gallery"] .wordmark{font:600 1.4rem/1 "Cormorant Garamond",serif;letter-spacing:.16em;color:#201e1a}
+html[data-experience="gallery"] .wordmark span{color:#9d6848}
+html[data-experience="gallery"] .main-nav{font:600 .66rem monospace;letter-spacing:.14em;text-transform:uppercase;color:#4e4941}
+html[data-experience="gallery"] .language-switch{border:1px solid #201e1a55;border-radius:0;color:#201e1a;background:transparent}
+html[data-experience="gallery"] .hero{width:100%;max-width:none;min-height:calc(100svh - 88px);padding:7vh 4vw 10vh;grid-template-columns:.72fr 1.28fr;gap:5vw}
+html[data-experience="gallery"] .hero-copy{align-self:end;padding-bottom:5vh}
+html[data-experience="gallery"] .hero .eyebrow{color:#9d6848;font:600 .66rem monospace;letter-spacing:.2em}
+html[data-experience="gallery"] .hero h1{font:600 clamp(4.6rem,8vw,9rem)/.83 "Cormorant Garamond",serif;letter-spacing:-.065em;color:#201e1a}
+html[data-experience="gallery"] .hero h1 em{color:#9d6848;font-style:italic}
+html[data-experience="gallery"] .hero-description{color:#6d675d;max-width:390px}
+html[data-experience="gallery"] .gold-button{background:#201e1a;color:#f3f0e9;border-radius:0;box-shadow:none;padding:16px 22px}
+html[data-experience="gallery"] .hero-art{height:min(76vh,760px);max-width:1000px}
+html[data-experience="gallery"] .hero-art-frame{width:100%;height:100%;border:0;border-radius:0;background:#d8d0c3;box-shadow:none;overflow:hidden}
+html[data-experience="gallery"] .hero-feature-image{inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82)}
+html[data-experience="gallery"] .hero-art-frame:before,html[data-experience="gallery"] .hero-art-frame:after{display:none}
+html[data-experience="gallery"] .frame-bottom{color:white;text-shadow:0 2px 12px #000;z-index:2}
+html[data-experience="gallery"] .work-section{width:100%;max-width:none;padding:115px 4vw 140px;background:#e9e4da}
+html[data-experience="gallery"] .section-heading h2,html[data-experience="gallery"] .about-copy h2,html[data-experience="gallery"] .contact-section h2{font:600 clamp(4rem,7vw,7.5rem)/.82 "Cormorant Garamond",serif;letter-spacing:-.06em}
+html[data-experience="gallery"] .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:70px 24px}
+html[data-experience="gallery"] .project-card{grid-column:span 4;border:0;border-radius:0;background:transparent;overflow:visible}
+html[data-experience="gallery"] .project-card:nth-child(6n+1){grid-column:span 7}
+html[data-experience="gallery"] .project-card:nth-child(6n+2){grid-column:9 / span 4;margin-top:130px}
+html[data-experience="gallery"] .project-card:nth-child(6n+3){grid-column:2 / span 4;margin-top:-20px}
+html[data-experience="gallery"] .project-thumb{aspect-ratio:1.15;background:#d5cec1;overflow:hidden}
+html[data-experience="gallery"] .project-card:nth-child(6n+2) .project-thumb{aspect-ratio:.78}
+html[data-experience="gallery"] .project-card:nth-child(6n+1) .project-thumb{aspect-ratio:1.55}
+html[data-experience="gallery"] .project-info{padding:16px 0}
+html[data-experience="gallery"] .project-info h3{font:600 1.8rem/1.05 "Cormorant Garamond",serif;color:#201e1a}
+html[data-experience="gallery"] .project-category,html[data-experience="gallery"] .eyebrow{color:#9d6848;font-family:"IBM Plex Mono",monospace}
+html[data-experience="gallery"] .filter-button{border-radius:0;border-color:#201e1a44;color:#201e1a}
+html[data-experience="gallery"] .filter-button.active{background:#201e1a;color:#f3f0e9}
+html[data-experience="gallery"] .about-section,html[data-experience="gallery"] .team-section,html[data-experience="gallery"] .reviews-section{width:92%;max-width:1600px}
+html[data-experience="gallery"] .about-section{grid-template-columns:.7fr 1.3fr}
+html[data-experience="gallery"] .about-mark{color:#e0d8ca;text-shadow:1px 1px #9d684866}
+html[data-experience="gallery"] .team-card,html[data-experience="gallery"] .review-card,html[data-experience="gallery"] .partner-logo-card{border:0;border-bottom:1px solid #201e1a33;background:transparent;border-radius:0;box-shadow:none}
+html[data-experience="gallery"] .contact-section{background:#201e1a;text-align:left;padding:145px 10vw}
+html[data-experience="gallery"] .contact-section h2{color:#f3f0e9;margin-inline:0}
+html[data-experience="gallery"] .contact-section h2 em{color:#d8ad8d}
+html[data-experience="gallery"] .contact-section .eyebrow,html[data-experience="gallery"] .contact-note{color:#c6bdb0}
+html[data-experience="gallery"] .contact-actions{justify-content:flex-start}
+html[data-experience="gallery"] .contact-detail{color:#f3f0e9;border-color:#c6bdb0}
+html[data-experience="gallery"] .site-footer{background:#151411;color:#d7d0c5}
+html[data-experience="gallery"] .site-footer .wordmark{color:#f3f0e9}
+html[dir="rtl"][data-experience="gallery"] .contact-section{text-align:right}
+@media(max-width:900px){
+ html[data-experience="orbit"] .hero,html[data-experience="kinetic"] .hero,html[data-experience="gallery"] .hero{grid-template-columns:1fr;min-height:auto;padding:120px 6vw 90px;gap:24px}
+ html[data-experience="orbit"] .hero-showcase,html[data-experience="kinetic"] .hero-showcase,html[data-experience="gallery"] .hero-showcase{position:relative;inset:auto;opacity:1}
+ html[data-experience="orbit"] .hero-art,html[data-experience="kinetic"] .hero-art,html[data-experience="gallery"] .hero-art{height:62vw;max-height:560px}
+ html[data-experience="orbit"] .project-card,html[data-experience="orbit"] .project-card:nth-child(n),
+ html[data-experience="kinetic"] .project-card,html[data-experience="kinetic"] .project-card:nth-child(n),
+ html[data-experience="gallery"] .project-card,html[data-experience="gallery"] .project-card:nth-child(n){grid-column:span 6;margin:0}
+}
+@media(max-width:620px){
+ html[data-experience="orbit"] .site-header,html[data-experience="kinetic"] .site-header,html[data-experience="gallery"] .site-header{height:70px;padding:0 5vw}
+ html[data-experience="orbit"] .main-nav,html[data-experience="kinetic"] .main-nav,html[data-experience="gallery"] .main-nav{gap:10px;font-size:.55rem}
+ html[data-experience="orbit"] .hero,html[data-experience="kinetic"] .hero,html[data-experience="gallery"] .hero{padding:82px 6vw 70px}
+ html[data-experience="orbit"] .hero h1,html[data-experience="kinetic"] .hero h1,html[data-experience="gallery"] .hero h1{font-size:clamp(3.5rem,16vw,5.8rem)}
+ html[data-experience="orbit"] .project-grid,html[data-experience="kinetic"] .project-grid,html[data-experience="gallery"] .project-grid{grid-template-columns:1fr;gap:32px}
+ html[data-experience="orbit"] .project-card,html[data-experience="orbit"] .project-card:nth-child(n),
+ html[data-experience="kinetic"] .project-card,html[data-experience="kinetic"] .project-card:nth-child(n),
+ html[data-experience="gallery"] .project-card,html[data-experience="gallery"] .project-card:nth-child(n){grid-column:1;margin:0}
+ html[data-experience="orbit"] .contact-section,html[data-experience="kinetic"] .contact-section,html[data-experience="gallery"] .contact-section{padding:90px 7vw}
+}
+html[data-experience="orbit"] .reveal-on-scroll,html[data-experience="kinetic"] .reveal-on-scroll,html[data-experience="gallery"] .reveal-on-scroll{transition:opacity .85s cubic-bezier(.2,.7,.1,1),transform .85s cubic-bezier(.2,.7,.1,1)}
+html[data-experience="orbit"] .reveal-on-scroll:not(.is-revealed),html[data-experience="kinetic"] .reveal-on-scroll:not(.is-revealed),html[data-experience="gallery"] .reveal-on-scroll:not(.is-revealed){opacity:0;transform:translateY(34px)}
+@media(prefers-reduced-motion:reduce){
+ html[data-experience="orbit"] *,html[data-experience="kinetic"] *,html[data-experience="gallery"] *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
