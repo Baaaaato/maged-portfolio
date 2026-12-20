@@ -620,12 +620,45 @@ document.querySelectorAll("[data-auth-provider]").forEach(button=>button.addEven
   if(error)throw error;
  }catch(error){portalStatus(error.message||"Social sign-in failed.",true);button.disabled=false;}
 }));
-supabase?.auth.onAuthStateChange((event,session)=>{
- if(event!=="SIGNED_IN"||!session)return;
+function syncClientAuthUI(session){
  const register=document.getElementById("clientRegisterForm"),login=document.getElementById("clientLoginForm"),account=document.getElementById("clientPortalAccount");
- if(register)register.hidden=true;if(login)login.hidden=true;if(account)account.hidden=false;
- const accountText=document.getElementById("clientPortalAccountText");if(accountText)accountText.textContent=session.user.email||session.user.user_metadata?.full_name||"Signed in";
- portalStatus(language==="ar"?"تم تسجيل الدخول بنجاح.":"You are signed in.");
+ const accountText=document.getElementById("clientPortalAccountText");
+ if(session){
+  if(register)register.hidden=true;if(login)login.hidden=true;if(account)account.hidden=false;
+  if(accountText)accountText.textContent=session.user.email||session.user.user_metadata?.full_name||session.user.user_metadata?.name||"Signed in";
+ }else{
+  if(account)account.hidden=true;
+  if(register&&login){register.hidden=false;login.hidden=true;}
+ }
+}
+supabase?.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN"&&session){
+  syncClientAuthUI(session);
+  portalStatus(language==="ar"?"تم تسجيل الدخول بنجاح.":"You are signed in.");
+ }else if(event==="SIGNED_OUT"){
+  syncClientAuthUI(null);
+  portalStatus(language==="ar"?"تم تسجيل الخروج.":"You are signed out.");
+ }else if(event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED"){
+  syncClientAuthUI(session);
+ }
+});
+// Supabase redirects back to this page after OAuth. Surface provider/configuration
+// errors instead of leaving the visitor with a silently failed sign-in.
+(()=>{
+ const params=new URLSearchParams(window.location.search);
+ const oauthError=params.get("error_description")||params.get("error");
+ if(oauthError){
+  const readable=oauthError.replace(/\+/g," ").slice(0,240);
+  portalStatus(language==="ar"?"تعذر تسجيل الدخول عبر الحساب الاجتماعي: "+readable:"Social sign-in could not be completed: "+readable,true);
+  if(portal){portal.classList.add("is-open");portal.setAttribute("aria-hidden","false");if(drawerBackdrop)drawerBackdrop.hidden=false;document.body.classList.add("client-drawer-open");}
+  params.delete("error");params.delete("error_description");
+  const cleanUrl=window.location.pathname+(params.toString()?"?"+params.toString():"")+window.location.hash;
+  window.history.replaceState({},document.title,cleanUrl);
+ }
+})();
+supabase?.auth.getSession().then(({data,error})=>{
+ if(error){portalStatus(error.message,true);return;}
+ syncClientAuthUI(data.session);
 });
 document.getElementById("clientLogoutButton")?.addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){portalStatus(error.message,true);return;}document.getElementById("clientPortalAccount").hidden=true;setClientTab("register");portalStatus(language==="ar"?"تم تسجيل الخروج.":"Signed out.");});
 
