@@ -375,8 +375,15 @@ function applyBrandIdentity() {
   root.style.setProperty("--muted", safeColor(colors.muted, "#aaa69d"));
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
-  const theme = ["glass","luxury","retro","neon","neon-glass","dark"].includes(brand.theme) ? brand.theme : "luxury";
+  const theme = ["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury";
   root.dataset.theme = theme;
+  if (theme === "neon-next" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap) {
+    const gsap = window.gsap;
+    gsap.killTweensOf(".hero-copy, .hero-showcase, .section-heading, .project-card");
+    gsap.fromTo(".hero-copy", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power3.out", clearProps: "transform,opacity" });
+    gsap.fromTo(".hero-showcase", { y: 34, opacity: 0, scale: .975 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, delay: .12, ease: "power3.out", clearProps: "transform,opacity" });
+    gsap.fromTo(".section-heading", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .12, ease: "power2.out", clearProps: "transform,opacity" });
+  }
   const typography = brand.typography || {};
   const clampPercent = (value, fallback) => Math.min(150,Math.max(80,Number(value)||fallback))/100;
   root.style.setProperty("--type-heading-scale",String(clampPercent(typography.heading,110)));
