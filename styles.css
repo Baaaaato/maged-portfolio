@@ -2277,3 +2277,155 @@ html[data-experience="orbit"] .reveal-on-scroll:not(.is-revealed),html[data-expe
 @media(prefers-reduced-motion:reduce){
  html[data-experience="orbit"] *,html[data-experience="kinetic"] *,html[data-experience="gallery"] *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* ==========================================================
+   ART DIRECTION REBUILD — remove the template-card language.
+   Reference principles: Sight, Studio Otto, Bürocratik, Cosmos.
+   Images become the composition; typography and SVG marks carry
+   the metadata. No boxed tiles, no repeated thumbnail frames.
+   ========================================================== */
+html[data-experience="orbit"] .project-grid,
+html[data-experience="kinetic"] .project-grid,
+html[data-experience="gallery"] .project-grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(54px,8vw,118px) clamp(16px,2.4vw,38px);align-items:start;
+}
+html[data-experience="orbit"] .project-card,
+html[data-experience="kinetic"] .project-card,
+html[data-experience="gallery"] .project-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  grid-column:span 5;margin:0;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;transform:none;animation:none;
+}
+html[data-experience="orbit"] .project-card:nth-child(6n+1),
+html[data-experience="kinetic"] .project-card:nth-child(6n+1),
+html[data-experience="gallery"] .project-card:nth-child(6n+1){grid-column:span 7}
+html[data-experience="orbit"] .project-card:nth-child(6n+2),
+html[data-experience="kinetic"] .project-card:nth-child(6n+2),
+html[data-experience="gallery"] .project-card:nth-child(6n+2){grid-column:9 / span 4;margin-top:clamp(90px,13vw,190px)}
+html[data-experience="orbit"] .project-card:nth-child(6n+3),
+html[data-experience="kinetic"] .project-card:nth-child(6n+3),
+html[data-experience="gallery"] .project-card:nth-child(6n+3){grid-column:2 / span 5;margin-top:-25px}
+html[data-experience="orbit"] .project-card:nth-child(6n+4),
+html[data-experience="kinetic"] .project-card:nth-child(6n+4),
+html[data-experience="gallery"] .project-card:nth-child(6n+4){grid-column:8 / span 5;margin-top:60px}
+html[data-experience="orbit"] .project-thumb,
+html[data-experience="kinetic"] .project-thumb,
+html[data-experience="gallery"] .project-thumb{
+  position:relative;width:100%;aspect-ratio:1.22;overflow:hidden;
+  border:0!important;border-radius:0!important;background:transparent;
+  isolation:isolate;
+}
+html[data-experience="orbit"] .project-card:nth-child(6n+2) .project-thumb,
+html[data-experience="kinetic"] .project-card:nth-child(6n+2) .project-thumb,
+html[data-experience="gallery"] .project-card:nth-child(6n+2) .project-thumb{aspect-ratio:.78}
+html[data-experience="orbit"] .project-card:nth-child(6n+1) .project-thumb,
+html[data-experience="kinetic"] .project-card:nth-child(6n+1) .project-thumb,
+html[data-experience="gallery"] .project-card:nth-child(6n+1) .project-thumb{aspect-ratio:1.58}
+html[data-experience="orbit"] .project-thumb:after,
+html[data-experience="kinetic"] .project-thumb:after,
+html[data-experience="gallery"] .project-thumb:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.2));
+  opacity:.45;transition:opacity .5s ease;
+}
+html[data-experience="orbit"] .project-thumb img,
+html[data-experience="kinetic"] .project-thumb img,
+html[data-experience="gallery"] .project-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(1.001);transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .7s ease;
+}
+html[data-experience="orbit"] .project-card:hover .project-thumb img,
+html[data-experience="kinetic"] .project-card:hover .project-thumb img,
+html[data-experience="gallery"] .project-card:hover .project-thumb img{transform:scale(1.055);filter:saturate(1.08)}
+html[data-experience="orbit"] .project-card:hover .project-thumb:after,
+html[data-experience="kinetic"] .project-card:hover .project-thumb:after,
+html[data-experience="gallery"] .project-card:hover .project-thumb:after{opacity:.85}
+html[data-experience="orbit"] .project-info,
+html[data-experience="kinetic"] .project-info,
+html[data-experience="gallery"] .project-info{
+  position:relative;display:grid;grid-template-columns:1fr auto;align-items:baseline;
+  gap:8px 20px;padding:17px 0 0!important;margin:0;
+  border:0!important;background:transparent!important;
+}
+html[data-experience="orbit"] .project-category,
+html[data-experience="kinetic"] .project-category,
+html[data-experience="gallery"] .project-category{
+  grid-column:1/-1;display:block;margin:0;font-size:.62rem;letter-spacing:.17em;
+}
+html[data-experience="orbit"] .project-info h3,
+html[data-experience="kinetic"] .project-info h3,
+html[data-experience="gallery"] .project-info h3{
+  margin:0!important;font-size:clamp(1.35rem,2.1vw,2.25rem)!important;
+  line-height:1.02!important;letter-spacing:-.045em!important;
+}
+html[data-experience="orbit"] .project-view-link,
+html[data-experience="kinetic"] .project-view-link,
+html[data-experience="gallery"] .project-view-link{
+  opacity:.58;font-size:.67rem;letter-spacing:.04em;white-space:nowrap;
+  transition:opacity .25s,transform .35s;
+}
+html[data-experience="orbit"] .project-card:hover .project-view-link,
+html[data-experience="kinetic"] .project-card:hover .project-view-link,
+html[data-experience="gallery"] .project-card:hover .project-view-link{opacity:1;transform:translateX(-4px)}
+html[dir="rtl"][data-experience="orbit"] .project-card:hover .project-view-link,
+html[dir="rtl"][data-experience="kinetic"] .project-card:hover .project-view-link,
+html[dir="rtl"][data-experience="gallery"] .project-card:hover .project-view-link{transform:translateX(4px)}
+html[data-experience="orbit"] .media-type-mark,
+html[data-experience="kinetic"] .media-type-mark,
+html[data-experience="gallery"] .media-type-mark{
+  position:absolute;z-index:3;top:18px;right:18px;left:auto;
+  width:48px;height:48px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.5);border-radius:50%;
+  color:#fff;background:rgba(8,10,14,.25);backdrop-filter:blur(12px);
+}
+html[dir="rtl"][data-experience="orbit"] .media-type-mark,
+html[dir="rtl"][data-experience="kinetic"] .media-type-mark,
+html[dir="rtl"][data-experience="gallery"] .media-type-mark{right:auto;left:18px}
+html[data-experience="orbit"] .media-type-mark svg,
+html[data-experience="kinetic"] .media-type-mark svg,
+html[data-experience="gallery"] .media-type-mark svg{width:23px;height:23px;stroke:currentColor;fill:none}
+html[data-experience="orbit"] .project-open-hint,
+html[data-experience="kinetic"] .project-open-hint,
+html[data-experience="gallery"] .project-open-hint{
+  position:absolute;z-index:3;right:18px;bottom:18px;width:42px;height:42px;
+  display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;
+  font-size:1.15rem;opacity:0;transform:translateY(8px);
+  transition:opacity .35s,transform .35s;
+}
+html[dir="rtl"][data-experience="orbit"] .project-open-hint,
+html[dir="rtl"][data-experience="kinetic"] .project-open-hint,
+html[dir="rtl"][data-experience="gallery"] .project-open-hint{right:auto;left:18px}
+html[data-experience="orbit"] .project-card:hover .project-open-hint,
+html[data-experience="kinetic"] .project-card:hover .project-open-hint,
+html[data-experience="gallery"] .project-card:hover .project-open-hint{opacity:1;transform:translateY(0)}
+html[data-experience="orbit"] .filter-icon svg,
+html[data-experience="kinetic"] .filter-icon svg,
+html[data-experience="gallery"] .filter-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.55}
+html[data-experience="orbit"] .filter-icon,
+html[data-experience="kinetic"] .filter-icon,
+html[data-experience="gallery"] .filter-icon{display:inline-flex;align-items:center;vertical-align:middle;margin-inline-end:9px}
+html[data-experience="orbit"] .work-toolbar,
+html[data-experience="kinetic"] .work-toolbar,
+html[data-experience="gallery"] .work-toolbar{align-items:center}
+html[data-experience="orbit"] .project-results-line,
+html[data-experience="kinetic"] .project-results-line,
+html[data-experience="gallery"] .project-results-line{border-top:1px solid currentColor;padding-top:13px;margin:8px 0 28px;opacity:.58}
+html[data-experience="orbit"] .empty-state,
+html[data-experience="kinetic"] .empty-state,
+html[data-experience="gallery"] .empty-state{border:0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;text-align:left;padding:45px 0}
+html[data-experience="orbit"] .project-search-wrap,
+html[data-experience="kinetic"] .project-search-wrap,
+html[data-experience="gallery"] .project-search-wrap{border-radius:0;border:0;border-bottom:1px solid currentColor;background:transparent}
+@media(max-width:900px){
+ html[data-experience="orbit"] .project-card,html[data-experience="kinetic"] .project-card,html[data-experience="gallery"] .project-card{grid-column:span 6!important;margin:0!important}
+ html[data-experience="orbit"] .project-thumb,html[data-experience="kinetic"] .project-thumb,html[data-experience="gallery"] .project-thumb{aspect-ratio:1.05!important}
+}
+@media(max-width:620px){
+ html[data-experience="orbit"] .project-grid,html[data-experience="kinetic"] .project-grid,html[data-experience="gallery"] .project-grid{grid-template-columns:1fr;gap:42px}
+ html[data-experience="orbit"] .project-card,html[data-experience="kinetic"] .project-card,html[data-experience="gallery"] .project-card{grid-column:1!important}
+ html[data-experience="orbit"] .project-info h3,html[data-experience="kinetic"] .project-info h3,html[data-experience="gallery"] .project-info h3{font-size:1.65rem!important}
+ html[data-experience="orbit"] .media-type-mark,html[data-experience="kinetic"] .media-type-mark,html[data-experience="gallery"] .media-type-mark{width:42px;height:42px}
+}

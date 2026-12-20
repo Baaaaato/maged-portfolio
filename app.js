@@ -628,10 +628,10 @@ document.querySelector("#languageToggle")?.addEventListener("click", () => {
 ========================= */
 
 const categoryIcons = {
-  video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>',
-  motion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>',
-  design: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 6.2 3 3"/></svg>',
-  photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.5-2h7L17 8h4v11H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>'
+  video: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="18" height="19" rx="3"/><path d="m21.5 13 7-4v14l-7-4"/><path d="M9 12h7M9 16h4"/></svg>',
+  motion: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2.8 19 12l9.2 4-9.2 3L16 28.2 13 19l-9.2-3 9.2-4L16 2.8Z"/><path d="m25.5 2 .9 3.1 3.1 1.1-3.1.9-.9 3.1-.9-3.1-3.1-.9 3.1-1.1.9-3.1Z"/></svg>',
+  design: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 23.5 2.2-7.1L21.7 2a3.5 3.5 0 0 1 5 5L12.2 21.5 5 23.5Z"/><path d="m18.8 5 5 5M5 23.5l-1.5 5 5-1.5M19 26h9M23.5 21.5v9"/></svg>',
+  photo: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h6l2.3-3.5h7.4L22 10h6v17H4V10Z"/><circle cx="16" cy="18" r="5.4"/><path d="M24 13h.01"/></svg>'
 };
 
 function categoryIcon(category) {
@@ -642,10 +642,10 @@ function mediaTypeIcon(type) {
   const icons = {
     video: categoryIcons.video,
     youtube: categoryIcons.video,
-    drive: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-6 11 4 7 6-11zM8 3h8l6 11h-8zM6 21h12l4-7H10z"/></svg>',
+    drive: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m11 4-9 16 5 8 9-16-5-8ZM11 4h10l9 16H20L11 4ZM7 28h18l5-8H12l-5 8Z"/></svg>',
     image: categoryIcons.photo,
     photo: categoryIcons.photo,
-    pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M8 14h8M8 18h6"/></svg>'
+    pdf: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h12l7 7V28H7V3.5Z"/><path d="M19 3.5v7h7M11 17h11M11 21h8M11 25h5"/></svg>'
   };
   return icons[String(type || "").toLowerCase()] || categoryIcons.design;
 }
