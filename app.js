@@ -235,6 +235,7 @@ function applySiteExperience(experienceOverride) {
   const experience=experienceOverride||websiteSettings?.site_content?.layout?.experience||"classic";
   const allowed=["classic","neon","framo","signature"];
   document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
+  if (typeof renderProjects === "function") renderProjects();
 }
 
 function applySiteLayout() {
@@ -674,12 +675,13 @@ function mediaTypeIcon(type) {
 
 function addFilterIcons() {
   document.querySelectorAll(".filter-button").forEach(button => {
-    if (button.querySelector(".filter-icon")) return;
     const category = button.dataset.category;
     const icon = category === "all"
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>'
       : categoryIcon(category);
-    button.insertAdjacentHTML("afterbegin", '<span class="filter-icon">' + icon + '</span>');
+    const existing = button.querySelector(".filter-icon");
+    if (existing) existing.innerHTML = icon;
+    else button.insertAdjacentHTML("afterbegin", '<span class="filter-icon">' + icon + '</span>');
   });
 }
 
