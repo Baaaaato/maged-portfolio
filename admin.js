@@ -1262,7 +1262,7 @@ function normalizeSiteLayout(value={}) {
   const incoming=Array.isArray(value.sections)?value.sections:[];
   const sections=defaults.map(item=>({...item,...(incoming.find(x=>x?.id===item.id)||{})}));
   const extras=incoming.filter(x=>x?.id&&!defaults.some(d=>d.id===x.id));
-  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||0)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full"};
+  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||18)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full",experience:["classic","sight","salo","cosmos"].includes(value.experience)?value.experience:"classic"};
 }
 function renderSiteSectionControls(){
   const host=$("siteSectionControls");if(!host)return;
@@ -1317,6 +1317,7 @@ function loadSiteLayoutEditor(){
 }
 function applyLayoutPreview(state){
   const layout=normalizeSiteLayout(state);
+  document.documentElement.dataset.experience=layout.experience;
   layout.sections.forEach(item=>{const section=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(section)section.hidden=item.visible===false;});
   const root=document.documentElement;
   root.style.setProperty("--site-card-radius",layout.radius+"px");
