@@ -175,6 +175,7 @@ let supabase = null;
 let settingsData = null;
 let partners = [];
 let backgroundDraftUrl = "";
+let currentAdminEmail = "";
 
 function status(id, message, isError = false) {
   $(id).textContent = message;
@@ -262,6 +263,8 @@ async function checkSession() {
       .maybeSingle();
 
     if (admin && !error) {
+      currentAdminEmail = session.user.email || "";
+      if ($("accountEmail")) $("accountEmail").textContent = currentAdminEmail || "Administrator account";
       showDashboard(true);
       await loadAdminProjects();
       await loadWebsiteSettings();
@@ -306,6 +309,8 @@ $("loginButton").addEventListener("click", async () => {
     return status("loginStatus", "This account is not authorized as an administrator.", true);
   }
 
+  currentAdminEmail = data.user.email || "";
+  if ($("accountEmail")) $("accountEmail").textContent = currentAdminEmail || "Administrator account";
   showDashboard(true);
   await loadAdminProjects();
   await loadWebsiteSettings();
@@ -317,6 +322,42 @@ $("logoutButton").addEventListener("click", async () => {
   await supabase.auth.signOut();
   showDashboard(false);
   status("loginStatus", "You have signed out.");
+});
+
+// Administrator account management: verify the current password, then update it.
+$("accountPasswordForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const current=$("accountCurrentPassword").value;
+  const next=$("accountNewPassword").value;
+  const confirm=$("accountConfirmPassword").value;
+  if(next.length<8)return status("accountPasswordStatus","Use at least 8 characters for the new password.",true);
+  if(next!==confirm)return status("accountPasswordStatus","The new passwords do not match.",true);
+  if(next===current)return status("accountPasswordStatus","Choose a password different from your current one.",true);
+  const button=$("accountSavePassword");button.disabled=true;
+  status("accountPasswordStatus","Verifying your current password…");
+  try{
+    const {data:{user},error:userError}=await supabase.auth.getUser();
+    if(userError||!user?.email)throw userError||new Error("Could not identify the signed-in account.");
+    const {error:verifyError}=await supabase.auth.signInWithPassword({email:user.email,password:current});
+    if(verifyError)throw new Error("Your current password is incorrect.");
+    const {error:updateError}=await supabase.auth.updateUser({password:next});
+    if(updateError)throw updateError;
+    $("accountPasswordForm").reset();
+    status("accountPasswordStatus","Password updated successfully.");
+  }catch(error){status("accountPasswordStatus",error.message||"Could not update the password.",true);}
+  finally{button.disabled=false;}
+});
+$("accountSendReset")?.addEventListener("click",async()=>{
+  const button=$("accountSendReset");button.disabled=true;
+  try{
+    const {data:{user},error:userError}=await supabase.auth.getUser();
+    if(userError||!user?.email)throw userError||new Error("Could not identify the signed-in account.");
+    const redirectTo=window.location.origin+window.location.pathname+"?reset=1";
+    const {error}=await supabase.auth.resetPasswordForEmail(user.email,{redirectTo});
+    if(error)throw error;
+    status("accountResetStatus","Password reset link sent. Check your inbox and spam folder.");
+  }catch(error){status("accountResetStatus",error.message||"Could not send the reset link.",true);}
+  finally{button.disabled=false;}
 });
 
 // Preview files
@@ -1226,7 +1267,7 @@ const adminI18n = {
     noProjects:"لا توجد أعمال منشورة حالياً. انشر أقوى أعمالك الحقيقية قبل إنفاق أي ميزانية على الترويج.",
     noClientAccounts:"لا توجد حسابات عملاء حتى الآن. وضّح طريقة طلب الخدمة وادعُ المهتمين لاستخدام «كن عميلاً».",
     recommendationsDisclaimer:"هذه اقتراحات عملية وليست تحليلات مقاسة لسلوك الزوار. لن تظهر إحصائيات الزوار إلا بعد تفعيل تحليلات تراعي الموافقة.",
-    clientsTitle:"العملاء",clientsIntro:"تظهر هنا الحسابات المسجلة فقط. تتم إدارة موافقة التسويق بشكل منفصل ولا نفترض الموافقة أبداً.",exportContacts:"تصدير جهات الاتصال الموافقين على التسويق CSV",navContent:"محتوى الموقع",navProjects:"المشاريع",navPartners:"التعاونات",navTeam:"أعضاء الفريق",navReviews:"آراء العملاء",navDesign:"الخلفية والتصميم",navClients:"العملاء",navMarketing:"ذكاء التسويق",navMedia:"مكتبة الوسائط",navLogout:"تسجيل الخروج",
+    clientsTitle:"العملاء",clientsIntro:"تظهر هنا الحسابات المسجلة فقط. تتم إدارة موافقة التسويق بشكل منفصل ولا نفترض الموافقة أبداً.",exportContacts:"تصدير جهات الاتصال الموافقين على التسويق CSV",navContent:"محتوى الموقع",navProjects:"المشاريع",navPartners:"التعاونات",navTeam:"أعضاء الفريق",navReviews:"آراء العملاء",navDesign:"الخلفية والتصميم",navClients:"العملاء",navMarketing:"ذكاء التسويق",navMedia:"مكتبة الوسائط",navAccount:"إدارة الحساب",navLogout:"تسجيل الخروج",
     loginTitle:"دخول المسؤول",loginNote:"هذه المنطقة مخصصة لمالك الموقع فقط.",loginButton:"تسجيل الدخول",viewSite:"← عرض الموقع"
   }
 };
@@ -1239,7 +1280,7 @@ function setAdminLanguage(lang) {
   if (wrap) wrap.dir = adminLanguage === "ar" ? "rtl" : "ltr";
   const t = adminI18n[adminLanguage];
   const adminTextAr = {
-    "WORKSPACE":"مساحة العمل","ACCOUNT":"الحساب","Website content":"محتوى الموقع","Projects":"المشاريع","Collaborations":"التعاونات","Team members":"أعضاء الفريق","Client reviews":"آراء العملاء","Background & design":"الخلفية والتصميم","Clients":"إدارة العملاء","CRM — Client management":"إدارة العملاء والمبيعات","SALES PIPELINE & RELATIONSHIPS":"مسار المبيعات وعلاقات العملاء","Track every enquiry from first contact to a signed deal. Private to authorized administrators.":"تابع كل استفسار من أول تواصل حتى إتمام التعاقد. البيانات خاصة بالإدارة فقط.","Refresh CRM":"تحديث نظام العملاء","Add a new enquiry":"إضافة استفسار جديد","Client name *":"اسم العميل *","Email":"البريد الإلكتروني","Phone / WhatsApp":"الهاتف / واتساب","Company":"الشركة","Service required":"الخدمة المطلوبة","Lead source":"مصدر العميل","Pipeline stage":"مرحلة العميل","Expected deal value (AED)":"قيمة الصفقة المتوقعة (درهم)","Next follow-up date":"موعد المتابعة القادم","Notes / conversation summary":"ملاحظات / ملخص المحادثة","Client explicitly agreed to receive marketing messages":"وافق العميل صراحةً على استلام رسائل تسويقية","Save client enquiry":"حفظ استفسار العميل","Clear form":"مسح الحقول","Sales pipeline":"مسار المبيعات","Search name, phone, email or company":"ابحث بالاسم أو الهاتف أو البريد أو الشركة","Registered website accounts":"حسابات الموقع المسجلة","These are visitor accounts, separate from enquiries entered into the sales pipeline.":"هذه حسابات الزوار المسجلة، وهي منفصلة عن الاستفسارات التي تضيفها في مسار المبيعات.","Marketing insights":"ذكاء التسويق","Media library":"مكتبة الوسائط","Sign out":"تسجيل الخروج",
+    "WORKSPACE":"مساحة العمل","ACCOUNT":"الحساب","Website content":"محتوى الموقع","Projects":"المشاريع","Collaborations":"التعاونات","Team members":"أعضاء الفريق","Client reviews":"آراء العملاء","Background & design":"الخلفية والتصميم","Clients":"إدارة العملاء","CRM — Client management":"إدارة العملاء والمبيعات","SALES PIPELINE & RELATIONSHIPS":"مسار المبيعات وعلاقات العملاء","Track every enquiry from first contact to a signed deal. Private to authorized administrators.":"تابع كل استفسار من أول تواصل حتى إتمام التعاقد. البيانات خاصة بالإدارة فقط.","Refresh CRM":"تحديث نظام العملاء","Add a new enquiry":"إضافة استفسار جديد","Client name *":"اسم العميل *","Email":"البريد الإلكتروني","Phone / WhatsApp":"الهاتف / واتساب","Company":"الشركة","Service required":"الخدمة المطلوبة","Lead source":"مصدر العميل","Pipeline stage":"مرحلة العميل","Expected deal value (AED)":"قيمة الصفقة المتوقعة (درهم)","Next follow-up date":"موعد المتابعة القادم","Notes / conversation summary":"ملاحظات / ملخص المحادثة","Client explicitly agreed to receive marketing messages":"وافق العميل صراحةً على استلام رسائل تسويقية","Save client enquiry":"حفظ استفسار العميل","Clear form":"مسح الحقول","Sales pipeline":"مسار المبيعات","Search name, phone, email or company":"ابحث بالاسم أو الهاتف أو البريد أو الشركة","Registered website accounts":"حسابات الموقع المسجلة","These are visitor accounts, separate from enquiries entered into the sales pipeline.":"هذه حسابات الزوار المسجلة، وهي منفصلة عن الاستفسارات التي تضيفها في مسار المبيعات.","Marketing insights":"ذكاء التسويق","Media library":"مكتبة الوسائط","Account management":"إدارة الحساب","Security & profile":"الأمان والملف الشخصي","Manage the administrator account used to access the MAGED dashboard.":"إدارة حساب المسؤول المستخدم للدخول إلى لوحة MAGED.","SIGNED-IN ACCOUNT":"الحساب المسجل","Loading account…":"جارٍ تحميل الحساب…","Change password":"تغيير كلمة المرور","Choose a strong password with at least 8 characters. You will remain signed in after changing it.":"اختر كلمة مرور قوية من 8 أحرف على الأقل. ستظل مسجل الدخول بعد تغييرها.","Current password":"كلمة المرور الحالية","Enter your current password":"أدخل كلمة المرور الحالية","New password":"كلمة المرور الجديدة","Confirm new password":"تأكيد كلمة المرور الجديدة","Repeat new password":"أعد كتابة كلمة المرور الجديدة","Update password":"تحديث كلمة المرور","Password recovery by email":"استعادة كلمة المرور عبر البريد","Send a secure password reset link to the signed-in administrator email above.":"أرسل رابطاً آمناً لإعادة تعيين كلمة المرور إلى بريد المسؤول الموضح أعلاه.","Send password reset link":"إرسال رابط إعادة تعيين كلمة المرور","Sign out":"تسجيل الخروج",
     "WEBSITE CUSTOMIZATION":"تخصيص الموقع","Website Settings":"إعدادات الموقع","Edit your website text in Arabic and English, and update your logo.":"عدّل نصوص الموقع بالعربية والإنجليزية وحدّث الشعار.","Website Identity":"هوية الموقع","Website name":"اسم الموقع","Website Logo":"شعار الموقع","Upload logo":"رفع الشعار","Logo prominence — header and main display":"حجم الشعار في الترويسة والعرض الرئيسي","Other Website Texts — Editable in Both Languages":"نصوص الموقع الأخرى — قابلة للتعديل باللغتين","Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.":"عدّل القوائم والأزرار والتسميات والتصنيفات. اترك الحقل فارغاً لاستخدام النص الافتراضي.",
     "Social media — منصات التواصل":"منصات التواصل الاجتماعي","Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.":"أضف حسابات التواصل أو عدّلها أو رتّبها أو أخفها. استخدم روابط كاملة واختر أيقونة كل منصة.","+ Add social link":"+ إضافة حساب تواصل","Hero Section — Main Header":"القسم الرئيسي","Main title (English)":"العنوان الرئيسي (إنجليزي)","العنوان الرئيسي (عربي)":"العنوان الرئيسي (عربي)","Main description (English)":"الوصف الرئيسي (إنجليزي)","الوصف الرئيسي (عربي)":"الوصف الرئيسي (عربي)","About Section — من أنا":"قسم من أنا","About title (English)":"عنوان من أنا (إنجليزي)","عنوان من أنا (عربي)":"عنوان من أنا (عربي)","About text (English)":"نبذة (إنجليزي)","نبذة عني (عربي)":"نبذة عني (عربي)","Work Section — أعمالي":"قسم الأعمال","Work title (English)":"عنوان الأعمال (إنجليزي)","عنوان أعمالي (عربي)":"عنوان الأعمال (عربي)","Work description (English)":"وصف الأعمال (إنجليزي)","وصف الأعمال (عربي)":"وصف الأعمال (عربي)","Contact Section — التواصل":"قسم التواصل","Contact title (English)":"عنوان التواصل (إنجليزي)","عنوان التواصل (عربي)":"عنوان التواصل (عربي)","Contact description (English)":"وصف التواصل (إنجليزي)","وصف التواصل (عربي)":"وصف التواصل (عربي)","Save Website Settings":"حفظ إعدادات الموقع",
     "Project title (English)":"عنوان المشروع (إنجليزي)","Category":"التصنيف","Video":"فيديو","Motion Graphics":"موشن جرافيك","Graphic Design":"تصميم جرافيك","Photography":"تصوير فوتوغرافي","Media type":"نوع الوسائط","YouTube video":"فيديو يوتيوب","Google Drive video":"فيديو من Google Drive","Direct video URL":"رابط فيديو مباشر","Image":"صورة","Other embed URL":"رابط تضمين آخر","Upload project media from your computer":"ارفع ملفات المشروع من جهازك","Maximum file size: 50 MB. You can also use an external link below.":"الحد الأقصى 50 ميجابايت. يمكنك أيضاً استخدام رابط خارجي أدناه.","Media URL":"رابط الوسائط","Upload cover image from your computer (optional)":"رفع صورة الغلاف من جهازك (اختياري)","Cover image URL (optional)":"رابط صورة الغلاف (اختياري)","Attach PDF files (optional, multiple files allowed)":"إرفاق ملفات PDF (اختياري، يمكن اختيار عدة ملفات)","PDF documents will appear with this project. Maximum 50 MB per file.":"ستظهر ملفات PDF مع المشروع. الحد الأقصى 50 ميجابايت لكل ملف.","Description (English)":"الوصف (إنجليزي)","Sort order":"ترتيب العرض","Published on public website":"منشور على الموقع العام","Clear form":"مسح الحقول","Existing projects":"المشاريع الحالية","YOUR NETWORK":"شبكتك المهنية","Company name":"اسم الشركة","Display order":"ترتيب العرض","Logo URL":"رابط الشعار","Upload company logo":"رفع شعار الشركة","Show on public website":"إظهار على الموقع العام","Save company":"حفظ الشركة","Companies":"الشركات","PEOPLE & EXPERTISE":"الأشخاص والخبرات","Name (English)":"الاسم (إنجليزي)","Job title (English)":"المسمى الوظيفي (إنجليزي)","Creative Director":"المدير الإبداعي","Short bio (English)":"نبذة قصيرة (إنجليزي)","Member photo":"صورة العضو","Or photo URL":"أو رابط الصورة","Save team member":"حفظ عضو الفريق","Team list":"قائمة الفريق","CLIENT EXPERIENCE":"تجربة العملاء","Client name":"اسم العميل","Company / project (optional)":"الشركة / المشروع (اختياري)","Rating":"التقييم","5 — Excellent":"5 — ممتاز","4 — Very good":"4 — جيد جداً","3 — Good":"3 — جيد","2 — Fair":"2 — مقبول","1 — Poor":"1 — ضعيف","Client review (English)":"رأي العميل (إنجليزي)","Save review":"حفظ التقييم","Published and saved reviews":"التقييمات المنشورة والمحفوظه","VISUAL IDENTITY":"الهوية البصرية","Brand colors":"ألوان الهوية","Complete visual themes":"الثيمات البصرية الكاملة","Choose a complete visual identity. Typography, effects, surfaces and motion change together.":"اختر هوية بصرية كاملة؛ تتغير الخطوط والتأثيرات والأسطح والحركة معاً.","Apple Liquid Glass":"زجاج أبل السائل","Black Luxury":"الفخامة السوداء","90s Retro":"تسعينيات ريترو","Neon Creative":"نيون إبداعي","Heading size":"حجم العناوين","Body text size":"حجم النصوص","Small text size":"حجم النصوص الصغيرة","Text weight":"سماكة الخط","Balanced":"متوسط","Bold":"عريض","Light":"خفيف","Primary accent":"اللون الأساسي","Light accent":"اللون الثانوي الفاتح","Website background":"خلفية الموقع","Main text":"النص الأساسي","Heading color":"لون العناوين","Muted text color":"لون النص الثانوي","Color style":"نمط اللون","Solid color":"لون ثابت","Gradient":"تدرج لوني","Gradient start":"بداية التدرج","Gradient end":"نهاية التدرج","Gradient direction":"اتجاه التدرج","LIVE BRAND PREVIEW":"معاينة الهوية مباشرة","Background preview":"معاينة الخلفية","Use compressed MP4/WebM video for a smoother experience. The default design remains available.":"استخدم فيديو MP4/WebM مضغوطاً للحصول على أداء أفضل. يظل التصميم الافتراضي متاحاً.",
