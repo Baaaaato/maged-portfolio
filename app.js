@@ -227,8 +227,26 @@ function applyWebsiteSettings() {
       const block=identity.querySelector('[data-company-block="'+key+'"]'),label=identity.querySelector('[data-company-label="'+key+'"]'),target=document.getElementById("company"+key[0].toUpperCase()+key.slice(1)),copy=String(value||"").trim();
       if(block){block.hidden=!copy;if(copy)visible++}if(target)target.textContent=copy;
       if(label)label.textContent=({vision:lang==="ar"?"رؤيتنا":"VISION",mission:lang==="ar"?"رسالتنا":"MISSION",values:lang==="ar"?"قيمنا":"VALUES"})[key];
-    });identity.hidden=visible===0;
+    });identity.hidden=visible===0 || mode==="personal";
   }
+  const content=websiteSettings.site_content||{};
+  const mode=["company","personal","dual"].includes(content.identity_mode)?content.identity_mode:"dual";
+  const personal=content.personal||{};
+  const lang=language==="ar"?"ar":"en";
+  const personalName=String(personal["name_"+lang]||personal.name_en||personal.name_ar||"").trim();
+  const personalTitle=String(personal["title_"+lang]||personal.title_en||personal.title_ar||"").trim();
+  const personalBio=String(personal["bio_"+lang]||personal.bio_en||personal.bio_ar||"").trim();
+  const personalPanel=document.getElementById("personalIdentityDisplay");
+  if(personalPanel){
+    document.getElementById("personalProfileName").textContent=personalName;
+    document.getElementById("personalProfileTitle").textContent=personalTitle;
+    document.getElementById("personalProfileBio").textContent=personalBio;
+    document.getElementById("personalProfileEyebrow").textContent=lang==="ar"?"الهوية الشخصية":"PERSONAL PROFILE";
+    personalPanel.hidden=mode==="company"||!(personalName||personalTitle||personalBio);
+  }
+  if(identity && mode==="personal") identity.hidden=true;
+  const skills=document.querySelector(".skills-list");if(skills)skills.hidden=mode==="company";
+  document.documentElement.dataset.identityMode=mode;
   applyBrandIdentity();
   applySiteLayout();
   applyLogo(websiteSettings.logo_url);
@@ -465,7 +483,8 @@ const socialSvg = {
 };
 function renderSocialLinks(){
  const host=document.getElementById("footerSocials"); if(!host)return;
- const links=(websiteSettings?.site_content?.socials||[]).filter(x=>x&&x.url&&x.visible!==false&&/^https:\/\//i.test(x.url));
+ const mode=websiteSettings?.site_content?.identity_mode||"dual";
+ const links=(websiteSettings?.site_content?.socials||[]).filter(x=>x&&x.url&&x.visible!==false&&/^https:\/\//i.test(x.url)&& (mode==="dual" || (mode==="personal" ? (x.account_type||"personal")==="personal" : (x.account_type||"personal")!=="personal")));
  host.innerHTML=links.map(x=>{const key=Object.hasOwn(socialSvg,x.icon)?x.icon:"website";const icon=x.icon_url&&/^https:\/\//i.test(x.icon_url)?'<img src="'+escapeAttr(x.icon_url)+'" alt="" loading="lazy">':socialSvg[key];return '<a class="social-icon-link" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttr(x.label||x.platform||key)+'" title="'+escapeAttr(x.label||x.platform||key)+'" data-account-type="'+escapeAttr(x.account_type||"personal")+'">'+icon+'</a>';}).join("");
 }
 function updateFooterClock(){
