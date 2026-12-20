@@ -238,9 +238,9 @@ function applySiteLayout() {
   const sections=layout.sections.filter(item=>item&&defaults.includes(item.id));
   const main=document.querySelector("main");
   if(main){
-    sections.forEach(item=>{const node=document.getElementById(item.id);if(node&&node.parentElement===main)main.appendChild(node);});
+    sections.forEach(item=>{const node=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(node&&node.parentElement===main)main.appendChild(node);});
   }
-  sections.forEach(item=>{const node=document.getElementById(item.id);if(node)node.hidden=item.visible===false;});
+  sections.forEach(item=>{const node=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(node)node.hidden=item.visible===false;});
   const root=document.documentElement;
   root.style.setProperty("--site-card-radius",Math.min(36,Math.max(0,Number(layout.radius)||18))+"px");
   root.style.setProperty("--site-section-space",Math.min(160,Math.max(40,Number(layout.spacing)||88))+"px");
