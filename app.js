@@ -233,7 +233,7 @@ function applyWebsiteSettings() {
 
 function applySiteExperience(experienceOverride) {
   const experience=experienceOverride||websiteSettings?.site_content?.layout?.experience||"classic";
-  const allowed=["classic","sight","salo","cosmos","tactile","neon","editorial","noir"];
+  const allowed=["classic","sight","salo","cosmos","tactile","neon","editorial","noir","orbit","kinetic","gallery"];
   document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
 }
 
