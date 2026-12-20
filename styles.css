@@ -2965,3 +2965,13 @@ html[data-theme="neon-glass"] .growth-dot.engage{background:#b18cff}html[data-th
 @media(max-width:760px){.company-identity-display{grid-template-columns:1fr;gap:10px}.company-identity-display article{padding:16px}}
 
 .company-identity-display[hidden],.company-identity-display article[hidden]{display:none!important}
+
+
+/* Separate personal profile presentation for company/personal/dual identity modes */
+.personal-identity-display{grid-template-columns:minmax(0,1fr);margin-top:18px}
+.personal-profile-card h3{margin:0 0 8px;color:var(--heading-text,#fff);font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15}
+.personal-profile-card strong{display:block;margin-bottom:14px;color:var(--accent,#c6a46a);font-size:1rem;font-weight:600}
+.personal-profile-card p{max-width:850px}
+.personal-identity-display[hidden]{display:none!important}
+html[data-identity-mode="company"] .personal-identity-display{display:none!important}
+html[data-identity-mode="personal"] .company-identity-display{display:none!important}
