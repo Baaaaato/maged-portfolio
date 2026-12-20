@@ -137,6 +137,16 @@ function renderCompanyIdentityFields(company={}) {
 function readCompanyIdentityFields() {
  return {vision_en:$("visionEn")?.value.trim()||"",vision_ar:$("visionAr")?.value.trim()||"",mission_en:$("missionEn")?.value.trim()||"",mission_ar:$("missionAr")?.value.trim()||"",values_en:$("valuesEn")?.value.trim()||"",values_ar:$("valuesAr")?.value.trim()||"",domain_primary:$("domainPrimary")?.value.trim()||"",domain_alternate:$("domainAlternate")?.value.trim()||""};
 }
+function renderIdentitySettings(content={}) {
+ const mode=["company","personal","dual"].includes(content.identity_mode)?content.identity_mode:"dual";
+ const modeField=$("identityMode");if(modeField)modeField.value=mode;
+ const p=content.personal||{};
+ const fields={personalNameEn:"name_en",personalNameAr:"name_ar",personalTitleEn:"title_en",personalTitleAr:"title_ar",personalBioEn:"bio_en",personalBioAr:"bio_ar"};
+ Object.entries(fields).forEach(([id,key])=>{const el=$(id);if(el)el.value=p[key]||"";});
+}
+function readPersonalIdentityFields() {
+ return {name_en:$("personalNameEn")?.value.trim()||"",name_ar:$("personalNameAr")?.value.trim()||"",title_en:$("personalTitleEn")?.value.trim()||"",title_ar:$("personalTitleAr")?.value.trim()||"",bio_en:$("personalBioEn")?.value.trim()||"",bio_ar:$("personalBioAr")?.value.trim()||""};
+}
 function readCustomTextFields() {
   const result = { en: {}, ar: {} };
   document.querySelectorAll("[data-custom-lang][data-custom-key]").forEach(field => {
@@ -580,6 +590,7 @@ async function loadWebsiteSettings() {
   renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
   renderCompanyIdentityFields(content.company || {});
+  renderIdentitySettings(content);
   const offer=content.client_offer||{};
   $("clientOfferEnabled").checked=offer.enabled!==false;
   $("clientOfferBadgeEn").value=offer.badge_en||"SPECIAL OFFER";
@@ -667,7 +678,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), company: readCompanyIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), company: readCompanyIdentityFields(), identity_mode: $("identityMode")?.value || "dual", personal: readPersonalIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
