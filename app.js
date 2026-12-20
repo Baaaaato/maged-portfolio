@@ -806,10 +806,17 @@ async function copyProjectLink(url) {
       field.remove();
       if (!copied) throw new Error("Copy command failed");
     }
-    window.alert(language === "ar" ? "تم نسخ رابط المشروع." : "Project link copied.");
+    const feedback = document.createElement("span");
+    feedback.className = "project-share-feedback";
+    feedback.textContent = language === "ar" ? "تم نسخ الرابط ✓" : "Link copied ✓";
+    dialogContent?.querySelector(".project-share-tools")?.appendChild(feedback);
+    window.setTimeout(() => feedback.remove(), 2600);
   } catch (error) {
     console.warn("Could not copy project link:", error);
-    window.prompt(language === "ar" ? "انسخ رابط المشروع:" : "Copy project link:", url);
+    const feedback = document.createElement("span");
+    feedback.className = "project-share-feedback";
+    feedback.textContent = language === "ar" ? "تعذر النسخ تلقائياً — انسخ الرابط من شريط العنوان." : "Copy unavailable — copy the URL from your address bar.";
+    dialogContent?.querySelector(".project-share-tools")?.appendChild(feedback);
   }
 }
 
@@ -911,7 +918,8 @@ function openProject(id, options = {}) {
   if (options.updateUrl !== false) {
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set("project", String(p.id));
-    window.history.pushState({ project: String(p.id) }, "", nextUrl);
+    if (options.replaceUrl) window.history.replaceState({ project: String(p.id) }, "", nextUrl);
+    else window.history.pushState({ project: String(p.id) }, "", nextUrl);
   }
   const orderedProjects = (window.magedProjects || []).filter(item =>
     activeCategory === "all" || item.category === activeCategory
@@ -925,7 +933,7 @@ function openProject(id, options = {}) {
     button.disabled = disabled;
     button.addEventListener("click", () => {
       const nextIndex = currentIndex + (direction === "next" ? 1 : -1);
-      if (orderedProjects[nextIndex]) openProject(orderedProjects[nextIndex].id);
+      if (orderedProjects[nextIndex]) openProject(orderedProjects[nextIndex].id, { replaceUrl: true });
     });
   });
 
