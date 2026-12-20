@@ -227,7 +227,7 @@ function applyWebsiteSettings() {
       const block=identity.querySelector('[data-company-block="'+key+'"]'),label=identity.querySelector('[data-company-label="'+key+'"]'),target=document.getElementById("company"+key[0].toUpperCase()+key.slice(1)),copy=String(value||"").trim();
       if(block){block.hidden=!copy;if(copy)visible++}if(target)target.textContent=copy;
       if(label)label.textContent=({vision:lang==="ar"?"رؤيتنا":"VISION",mission:lang==="ar"?"رسالتنا":"MISSION",values:lang==="ar"?"قيمنا":"VALUES"})[key];
-    });identity.hidden=visible===0 || mode==="personal";
+    });identity.hidden=visible===0;
   }
   const content=websiteSettings.site_content||{};
   const mode=["company","personal","dual"].includes(content.identity_mode)?content.identity_mode:"dual";
