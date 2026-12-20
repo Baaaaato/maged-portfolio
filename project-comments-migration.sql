@@ -4,7 +4,7 @@
 
 create table if not exists public.project_comments (
   id uuid primary key default gen_random_uuid(),
-  project_id uuid not null references public.projects(id) on delete cascade,
+  project_id bigint not null references public.projects(id) on delete cascade,
   author_user_id uuid references auth.users(id) on delete set null,
   author_name text not null default 'زائر',
   body text not null check (char_length(body) between 2 and 1000),
@@ -40,7 +40,7 @@ using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
 
 grant select, update, delete on public.project_comments to authenticated;
 
-create or replace function public.get_project_comments(p_project_id uuid)
+create or replace function public.get_project_comments(p_project_id bigint)
 returns table (id uuid, author_name text, body text, created_at timestamptz)
 language sql stable security definer
 set search_path = public, pg_temp
@@ -56,7 +56,7 @@ as $$
 $$;
 
 create or replace function public.submit_project_comment(
-  p_project_id uuid, p_body text, p_visitor_token uuid
+  p_project_id bigint, p_body text, p_visitor_token uuid
 )
 returns table (accepted boolean, comment_id uuid)
 language plpgsql security definer
@@ -114,7 +114,7 @@ begin
 end;
 $$;
 
-revoke all on function public.get_project_comments(uuid) from public;
-revoke all on function public.submit_project_comment(uuid,text,uuid) from public;
-grant execute on function public.get_project_comments(uuid) to anon,authenticated;
-grant execute on function public.submit_project_comment(uuid,text,uuid) to anon,authenticated;
+revoke all on function public.get_project_comments(bigint) from public;
+revoke all on function public.submit_project_comment(bigint,text,uuid) from public;
+grant execute on function public.get_project_comments(bigint) to anon,authenticated;
+grant execute on function public.submit_project_comment(bigint,text,uuid) to anon,authenticated;
