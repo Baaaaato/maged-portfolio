@@ -231,7 +231,14 @@ function applyWebsiteSettings() {
 }
 
 
+function applySiteExperience() {
+  const experience=websiteSettings?.site_content?.layout?.experience||"classic";
+  const allowed=["classic","sight","salo","cosmos"];
+  document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
+}
+
 function applySiteLayout() {
+  applySiteExperience();
   const layout=websiteSettings?.site_content?.layout;
   if(!layout||!Array.isArray(layout.sections))return;
   const defaults=["hero","work","about","partners","team","reviews","contact"];
