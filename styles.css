@@ -2039,3 +2039,45 @@ html[data-experience="noir"] .site-footer{padding-inline:8vw}
  html[data-experience="noir"] .hero-copy{padding-bottom:12vh}
  html[data-experience="noir"] .hero h1{font-size:clamp(3.8rem,16vw,6.5rem)}
 }
+
+
+/* Category-specific glyphs: preserve meaning while changing each theme's icon family. */
+html[data-experience="tactile"] .filter-button[data-category="all"] .filter-icon:before{content:"✣"}
+html[data-experience="tactile"] .filter-button[data-category="video"] .filter-icon:before{content:"▷"}
+html[data-experience="tactile"] .filter-button[data-category="motion"] .filter-icon:before{content:"✳"}
+html[data-experience="tactile"] .filter-button[data-category="design"] .filter-icon:before{content:"✎"}
+html[data-experience="tactile"] .filter-button[data-category="photo"] .filter-icon:before{content:"◉"}
+html[data-experience="tactile"] .project-card[data-category="video"] .media-type-mark:after{content:"▷"}
+html[data-experience="tactile"] .project-card[data-category="motion"] .media-type-mark:after{content:"✳"}
+html[data-experience="tactile"] .project-card[data-category="design"] .media-type-mark:after{content:"✎"}
+html[data-experience="tactile"] .project-card[data-category="photo"] .media-type-mark:after{content:"◉"}
+
+html[data-experience="neon"] .filter-button[data-category="all"] .filter-icon:before{content:"⊞"}
+html[data-experience="neon"] .filter-button[data-category="video"] .filter-icon:before{content:"▶"}
+html[data-experience="neon"] .filter-button[data-category="motion"] .filter-icon:before{content:"⌁"}
+html[data-experience="neon"] .filter-button[data-category="design"] .filter-icon:before{content:"⌘"}
+html[data-experience="neon"] .filter-button[data-category="photo"] .filter-icon:before{content:"◉"}
+html[data-experience="neon"] .project-card[data-category="video"] .media-type-mark:after{content:"▶"}
+html[data-experience="neon"] .project-card[data-category="motion"] .media-type-mark:after{content:"⌁"}
+html[data-experience="neon"] .project-card[data-category="design"] .media-type-mark:after{content:"⌘"}
+html[data-experience="neon"] .project-card[data-category="photo"] .media-type-mark:after{content:"◉"}
+
+html[data-experience="editorial"] .filter-button[data-category="all"] .filter-icon:before{content:"⊞"}
+html[data-experience="editorial"] .filter-button[data-category="video"] .filter-icon:before{content:"▷"}
+html[data-experience="editorial"] .filter-button[data-category="motion"] .filter-icon:before{content:"✣"}
+html[data-experience="editorial"] .filter-button[data-category="design"] .filter-icon:before{content:"✎"}
+html[data-experience="editorial"] .filter-button[data-category="photo"] .filter-icon:before{content:"◎"}
+html[data-experience="editorial"] .project-card[data-category="video"] .media-type-mark:after{content:"▷"}
+html[data-experience="editorial"] .project-card[data-category="motion"] .media-type-mark:after{content:"✣"}
+html[data-experience="editorial"] .project-card[data-category="design"] .media-type-mark:after{content:"✎"}
+html[data-experience="editorial"] .project-card[data-category="photo"] .media-type-mark:after{content:"◎"}
+
+html[data-experience="noir"] .filter-button[data-category="all"] .filter-icon:before{content:"◼"}
+html[data-experience="noir"] .filter-button[data-category="video"] .filter-icon:before{content:"▶"}
+html[data-experience="noir"] .filter-button[data-category="motion"] .filter-icon:before{content:"≋"}
+html[data-experience="noir"] .filter-button[data-category="design"] .filter-icon:before{content:"◇"}
+html[data-experience="noir"] .filter-button[data-category="photo"] .filter-icon:before{content:"◎"}
+html[data-experience="noir"] .project-card[data-category="video"] .media-type-mark:after{content:"▶"}
+html[data-experience="noir"] .project-card[data-category="motion"] .media-type-mark:after{content:"≋"}
+html[data-experience="noir"] .project-card[data-category="design"] .media-type-mark:after{content:"◇"}
+html[data-experience="noir"] .project-card[data-category="photo"] .media-type-mark:after{content:"◎"}
