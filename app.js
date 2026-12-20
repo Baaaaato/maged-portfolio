@@ -219,6 +219,16 @@ function applyWebsiteSettings() {
     }
   });
 
+  const company=websiteSettings.site_content?.company||{};
+  const identity=document.getElementById("companyIdentityDisplay");
+  if(identity){
+    const lang=language==="ar"?"ar":"en";let visible=0;
+    [["vision",company["vision_"+lang]],["mission",company["mission_"+lang]],["values",company["values_"+lang]]].forEach(([key,value])=>{
+      const block=identity.querySelector('[data-company-block="'+key+'"]'),label=identity.querySelector('[data-company-label="'+key+'"]'),target=document.getElementById("company"+key[0].toUpperCase()+key.slice(1)),copy=String(value||"").trim();
+      if(block){block.hidden=!copy;if(copy)visible++}if(target)target.textContent=copy;
+      if(label)label.textContent=({vision:lang==="ar"?"رؤيتنا":"VISION",mission:lang==="ar"?"رسالتنا":"MISSION",values:lang==="ar"?"قيمنا":"VALUES"})[key];
+    });identity.hidden=visible===0;
+  }
   applyBrandIdentity();
   applySiteLayout();
   applyLogo(websiteSettings.logo_url);
@@ -456,7 +466,7 @@ const socialSvg = {
 function renderSocialLinks(){
  const host=document.getElementById("footerSocials"); if(!host)return;
  const links=(websiteSettings?.site_content?.socials||[]).filter(x=>x&&x.url&&x.visible!==false&&/^https:\/\//i.test(x.url));
- host.innerHTML=links.map(x=>{const key=Object.hasOwn(socialSvg,x.icon)?x.icon:"website";return '<a class="social-icon-link" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttr(x.label||x.platform||key)+'" title="'+escapeAttr(x.label||x.platform||key)+'">'+socialSvg[key]+'</a>';}).join("");
+ host.innerHTML=links.map(x=>{const key=Object.hasOwn(socialSvg,x.icon)?x.icon:"website";const icon=x.icon_url&&/^https:\/\//i.test(x.icon_url)?'<img src="'+escapeAttr(x.icon_url)+'" alt="" loading="lazy">':socialSvg[key];return '<a class="social-icon-link" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttr(x.label||x.platform||key)+'" title="'+escapeAttr(x.label||x.platform||key)+'" data-account-type="'+escapeAttr(x.account_type||"personal")+'">'+icon+'</a>';}).join("");
 }
 function updateFooterClock(){
  const now=new Date(), dateEl=document.getElementById("footerDate"), clockEl=document.getElementById("footerClock");
