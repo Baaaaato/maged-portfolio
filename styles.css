@@ -1356,3 +1356,7 @@ html[data-theme="luxury"] .client-offer-panel{background:radial-gradient(ellipse
 .project-share-actions button:hover,.project-share-actions a:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold-light);background:rgba(198,164,106,.1)}
 .project-share-actions button:first-child{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold-light)}
 @media(max-width:560px){.project-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.project-share-actions button,.project-share-actions a{width:100%}}
+
+.project-share-feedback{display:block;color:var(--gold-light);font-size:.78rem;line-height:1.5;animation:share-feedback-in .22s ease both}
+@keyframes share-feedback-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.project-share-feedback{animation:none}}
