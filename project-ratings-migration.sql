@@ -1,7 +1,5 @@
 -- MAGED project ratings
 -- Run once in Supabase SQL Editor. Ratings are anonymous and contain no personal details.
-create extension if not exists pgcrypto;
-
 create table if not exists public.project_ratings (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.projects(id) on delete cascade,
@@ -40,13 +38,13 @@ declare
   v_inserted integer := 0;
   v_hash text;
 begin
-  if p_rating < 1 or p_rating > 5 or p_voter_token is null then
+  if p_rating is null or p_rating < 1 or p_rating > 5 or p_voter_token is null then
     raise exception 'Invalid rating submission';
   end if;
   if not exists (select 1 from public.projects where id = p_project_id and published = true) then
     raise exception 'Project is not available for rating';
   end if;
-  v_hash := encode(digest(p_voter_token::text, 'sha256'), 'hex');
+  v_hash := md5(p_voter_token::text);
   insert into public.project_ratings(project_id, rating, voter_hash)
   values (p_project_id, p_rating, v_hash)
   on conflict (project_id, voter_hash) do nothing;
