@@ -423,7 +423,7 @@ async function uploadFile(file, progressId, statusId) {
 
 /* Editable public social profiles stored in site_content.socials */
 let socialLinks=[];
-const SOCIAL_ICON_OPTIONS=["instagram","facebook","linkedin","youtube","tiktok","x","whatsapp","behance","website"];
+const SOCIAL_ICON_OPTIONS=["instagram","facebook","linkedin","youtube","tiktok","x","whatsapp","telegram","snapchat","pinterest","threads","twitch","vimeo","behance","website"];
 function renderSocialEditor(items=socialLinks){
  socialLinks=Array.isArray(items)?items:[];
  const host=$("socialLinksEditor");if(!host)return;

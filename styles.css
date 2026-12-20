@@ -2892,3 +2892,9 @@ html body .skills-list .app-mark.photo{background:linear-gradient(145deg,#174b51
     font-size:.82rem!important;
   }
 }
+
+
+/* User-positionable floating client call-to-action */
+.client-floating-cta{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:left,top}
+.client-floating-cta.is-dragging{cursor:grabbing;transition:none!important;transform:none!important;z-index:1000;box-shadow:0 22px 60px #000c,0 0 36px color-mix(in srgb,var(--gold) 34%,transparent)}
+.client-floating-cta:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
