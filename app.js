@@ -231,15 +231,22 @@ function applyWebsiteSettings() {
 }
 
 
-function applySiteExperience() {
-  const experience=websiteSettings?.site_content?.layout?.experience||"classic";
-  const allowed=["classic","sight","salo","cosmos"];
+function applySiteExperience(experienceOverride) {
+  const experience=experienceOverride||websiteSettings?.site_content?.layout?.experience||"classic";
+  const allowed=["classic","sight","salo","cosmos","tactile","neon","editorial","noir"];
   document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
 }
 
 function applySiteLayout() {
-  applySiteExperience();
-  const layout=websiteSettings?.site_content?.layout;
+  const previewMode=new URLSearchParams(window.location.search).get("maged-preview")==="1";
+  let layout=websiteSettings?.site_content?.layout;
+  if(previewMode){
+    try{
+      const draft=localStorage.getItem("maged-site-layout-draft-v1");
+      if(draft)layout={...(layout||{}),...JSON.parse(draft)};
+    }catch(error){console.warn("Could not read local visual preview:",error);}
+  }
+  applySiteExperience(layout?.experience);
   if(!layout||!Array.isArray(layout.sections))return;
   const defaults=["hero","work","about","partners","team","reviews","contact"];
   const sections=layout.sections.filter(item=>item&&defaults.includes(item.id));
@@ -253,6 +260,13 @@ function applySiteLayout() {
   root.style.setProperty("--site-section-space",Math.min(160,Math.max(40,Number(layout.spacing)||88))+"px");
   root.style.setProperty("--site-gallery-columns",String(Math.min(4,Math.max(1,Number(layout.columns)||3))));
   root.dataset.motion=["full","subtle","off"].includes(layout.motion)?layout.motion:"full";
+  if(previewMode&&!document.getElementById("magedPreviewBanner")){
+    const banner=document.createElement("div");
+    banner.id="magedPreviewBanner";
+    banner.className="maged-preview-banner";
+    banner.innerHTML='<span>LOCAL DESIGN PREVIEW · NOT PUBLISHED</span><a href="/">Exit preview</a>';
+    document.body.appendChild(banner);
+  }
 }
 
 function applySiteName(name) {
