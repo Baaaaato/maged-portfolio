@@ -2794,3 +2794,22 @@ html body .work-toolbar{align-items:center}
   html body .hero-copy{animation:none}
   html body .project-card,html body .project-card .project-thumb img{transition:none}
 }
+
+
+/* MAGED project comments */
+.project-comments{margin:30px 0;padding:22px 0;border-top:1px solid var(--line-soft,#333);border-bottom:1px solid var(--line-soft,#333)}
+.project-comments-heading{margin-bottom:16px}
+.project-comments-list{display:grid;gap:12px;margin:0 0 18px}
+.project-comment{padding:14px 16px;border:1px solid var(--line-soft,#333);border-radius:12px;background:var(--panel,rgba(255,255,255,.025))}
+.project-comment-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.project-comment-meta strong{font-size:.9rem}
+.project-comment-meta time{font-size:.75rem;color:var(--muted,#999)}
+.project-comment p{margin:9px 0 0;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.project-comments-empty{margin:0;color:var(--muted,#999);font-size:.88rem}
+.project-comment-form{display:grid;gap:10px}
+.project-comment-form textarea{width:100%;min-height:90px;resize:vertical;padding:13px 15px;border:1px solid var(--line-soft,#444);border-radius:12px;background:var(--panel,#111);color:var(--text,#fff);font:inherit}
+.project-comment-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.project-comment-footer [data-comment-message]{font-size:.8rem;color:var(--muted,#aaa)}
+.project-comment-footer button{border:0;border-radius:999px;padding:11px 18px;background:var(--accent,#d1ad70);color:#111;font:inherit;font-weight:700;cursor:pointer}
+.project-comment-footer button:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){.project-comments{padding:18px 0}.project-comment-footer{align-items:stretch}.project-comment-footer button{width:100%}}
