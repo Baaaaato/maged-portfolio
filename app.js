@@ -14,7 +14,7 @@ import {
 
 const translations = {
   en: {
-    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
+    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
@@ -48,7 +48,7 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
+    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
@@ -488,6 +488,22 @@ document.getElementById("clientLoginForm")?.addEventListener("submit",async even
  event.preventDefault();if(!supabase)return;const button=event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
  try{const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById("clientLoginEmail").value.trim(),password:document.getElementById("clientLoginPassword").value});if(error)throw error;document.getElementById("clientLoginForm").hidden=true;document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientPortalAccount").hidden=false;document.getElementById("clientPortalAccountText").textContent=data.user.email;portalStatus(language==="ar"?"تم تسجيل الدخول.":"You are signed in.");}
  catch(error){portalStatus(error.message||"Sign in failed.",true);}finally{button.disabled=false;}
+});
+document.querySelectorAll("[data-auth-provider]").forEach(button=>button.addEventListener("click",async()=>{
+ if(!supabase){portalStatus(language==="ar"?"خدمة تسجيل الدخول غير متاحة حالياً.":"Sign-in service is unavailable.",true);return;}
+ const provider=button.dataset.authProvider;
+ button.disabled=true;portalStatus(language==="ar"?"جاري تحويلك لتسجيل الدخول…":"Redirecting to sign in…");
+ try{
+  const {error}=await supabase.auth.signInWithOAuth({provider,options:{redirectTo:window.location.origin+window.location.pathname}});
+  if(error)throw error;
+ }catch(error){portalStatus(error.message||"Social sign-in failed.",true);button.disabled=false;}
+}));
+supabase?.auth.onAuthStateChange((event,session)=>{
+ if(event!=="SIGNED_IN"||!session)return;
+ const register=document.getElementById("clientRegisterForm"),login=document.getElementById("clientLoginForm"),account=document.getElementById("clientPortalAccount");
+ if(register)register.hidden=true;if(login)login.hidden=true;if(account)account.hidden=false;
+ const accountText=document.getElementById("clientPortalAccountText");if(accountText)accountText.textContent=session.user.email||session.user.user_metadata?.full_name||"Signed in";
+ portalStatus(language==="ar"?"تم تسجيل الدخول بنجاح.":"You are signed in.");
 });
 document.getElementById("clientLogoutButton")?.addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){portalStatus(error.message,true);return;}document.getElementById("clientPortalAccount").hidden=true;setClientTab("register");portalStatus(language==="ar"?"تم تسجيل الخروج.":"Signed out.");});
 
