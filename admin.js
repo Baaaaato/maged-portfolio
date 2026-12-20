@@ -192,6 +192,57 @@ function showDashboard(show) {
   dashboard.classList.toggle("hidden", !show);
 }
 
+/* Password visibility and secure email-based recovery */
+document.querySelectorAll("[data-password-toggle]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const input=$(button.dataset.passwordToggle);if(!input)return;
+    const visible=input.type==="password";input.type=visible?"text":"password";
+    button.setAttribute("aria-pressed",String(visible));
+    button.setAttribute("aria-label",visible?"Hide password":"Show password");
+  });
+});
+$("forgotPasswordButton")?.addEventListener("click",async()=>{
+  if(!configured())return status("loginStatus","Supabase is not configured.",true);
+  const email=$("loginEmail").value.trim();
+  if(!email)return status("loginStatus","Enter your admin email first.",true);
+  if(!supabase)supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  status("loginStatus","Sending password reset email…");
+  const redirectTo=window.location.origin+window.location.pathname+"?reset=1";
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)return status("loginStatus",error.message,true);
+  status("loginStatus","If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.");
+});
+let recoveryListenerAttached=false;
+function watchPasswordRecovery(){
+  if(!supabase||recoveryListenerAttached)return;
+  recoveryListenerAttached=true;
+  supabase.auth.onAuthStateChange((event,session)=>{
+    if(event==="PASSWORD_RECOVERY"&&session){
+      $("passwordRecoveryPanel")?.classList.remove("hidden");
+      $("loginButton")?.classList.add("hidden");
+      $("forgotPasswordButton")?.classList.add("hidden");
+      status("loginStatus","Choose a new password for your account.");
+    }
+  });
+}
+$("saveNewPasswordButton")?.addEventListener("click",async()=>{
+  const password=$("newPassword").value,confirm=$("confirmNewPassword").value;
+  if(password.length<8)return status("loginStatus","Use at least 8 characters for your new password.",true);
+  if(password!==confirm)return status("loginStatus","The passwords do not match.",true);
+  if(!supabase)supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const button=$("saveNewPasswordButton");button.disabled=true;
+  const {error}=await supabase.auth.updateUser({password});
+  button.disabled=false;
+  if(error)return status("loginStatus",error.message,true);
+  $("passwordRecoveryPanel").classList.add("hidden");
+  $("loginButton").classList.remove("hidden");
+  $("forgotPasswordButton").classList.remove("hidden");
+  $("loginPassword").value=password;
+  status("loginStatus","Password updated successfully. Sign in with your new password.");
+  await supabase.auth.signOut();
+});
+
+
 async function checkSession() {
   if (!configured()) {
     status("loginStatus", "Supabase is not configured. Check config.js.", true);
@@ -199,6 +250,7 @@ async function checkSession() {
   }
 
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  watchPasswordRecovery();
 
   const { data: { session } } = await supabase.auth.getSession();
 
@@ -230,6 +282,7 @@ $("loginButton").addEventListener("click", async () => {
   if (!supabase) {
     supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }
+  watchPasswordRecovery();
 
   status("loginStatus", "Signing in…");
 
