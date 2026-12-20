@@ -847,6 +847,7 @@ document.querySelectorAll("[data-page-target]").forEach(button => button.addEven
   document.querySelectorAll(".admin-nav[data-page-target]").forEach(item => item.classList.toggle("active", item.dataset.pageTarget === target));
   document.querySelectorAll("[data-admin-page]").forEach(page => page.classList.toggle("active", page.dataset.adminPage === target));
   if (target === "clients") { loadCrmLeads(); loadClientDirectory(); }
+  if (target === "reviews") { loadProjectCommentsAdmin(); }
 }));
 $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
@@ -1010,6 +1011,37 @@ $("reviewForm")?.addEventListener("submit", async event => {
 $("reviewReset")?.addEventListener("click", () => {
   $("reviewForm").reset(); $("reviewId").value=""; $("reviewOrder").value="0"; $("reviewRating").value="5";
 });
+
+
+/* Public project comments moderation. Guest identity is assigned server-side as "زائر". */
+async function loadProjectCommentsAdmin(){
+ const host=$("projectCommentsAdminList");if(!host||!supabase)return;
+ host.textContent="Loading project comments…";
+ try{
+  const {data,error}=await supabase.from("project_comments").select("id,project_id,author_name,body,status,created_at").order("created_at",{ascending:false}).limit(250);
+  if(error)throw error;
+  const rows=data||[];
+  host.innerHTML=rows.length?rows.map(c=>'<article class="admin-row"><div><strong>'+safe(c.author_name||"زائر")+'</strong><small>Project: '+safe(c.project_id)+' · '+safe(c.status)+' · '+new Date(c.created_at).toLocaleString()+'</small><p class="hint">'+safe(c.body)+'</p></div><div class="admin-actions">'+(c.status!=="approved"?'<button class="admin-button secondary" type="button" data-comment-approve="'+c.id+'">Approve</button>':'<span class="hint">Published</span>')+'<button class="admin-button danger" type="button" data-comment-delete="'+c.id+'">Delete</button></div></article>').join(""):'<p class="hint">No project comments yet.</p>';
+  host.querySelectorAll("[data-comment-approve]").forEach(button=>button.addEventListener("click",async()=>{
+   button.disabled=true;
+   const {error}=await supabase.from("project_comments").update({status:"approved"}).eq("id",button.dataset.commentApprove);
+   if(error){status("projectCommentsStatus",error.message,true);button.disabled=false;return;}
+   await loadProjectCommentsAdmin();status("projectCommentsStatus","Comment published.");
+  }));
+  host.querySelectorAll("[data-comment-delete]").forEach(button=>button.addEventListener("click",async()=>{
+   if(!confirm("Delete this project comment permanently?"))return;
+   button.disabled=true;
+   const {error}=await supabase.from("project_comments").delete().eq("id",button.dataset.commentDelete);
+   if(error){status("projectCommentsStatus",error.message,true);button.disabled=false;return;}
+   await loadProjectCommentsAdmin();status("projectCommentsStatus","Comment deleted.");
+  }));
+  status("projectCommentsStatus",rows.length+" comments · pending comments can be approved before publication.");
+ }catch(error){
+  host.textContent=error.message||"Could not load comments. Run project-comments-migration.sql in Supabase first.";
+  status("projectCommentsStatus",error.message||"Comments are unavailable.",true);
+ }
+}
+$("refreshProjectComments")?.addEventListener("click",loadProjectCommentsAdmin);
 
 async function loadMediaLibrary(){
  const host=$("mediaLibraryList");if(!host||!supabase)return;
