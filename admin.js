@@ -1262,7 +1262,7 @@ function normalizeSiteLayout(value={}) {
   const incoming=Array.isArray(value.sections)?value.sections:[];
   const sections=defaults.map(item=>({...item,...(incoming.find(x=>x?.id===item.id)||{})}));
   const extras=incoming.filter(x=>x?.id&&!defaults.some(d=>d.id===x.id));
-  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||18)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full",experience:["classic","sight","salo","cosmos","tactile","neon","editorial","noir"].includes(value.experience)?value.experience:"classic"};
+  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||18)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full",experience:["classic","neon","framo","signature"].includes(value.experience)?value.experience:"classic"};
 }
 function renderSiteSectionControls(){
   const host=$("siteSectionControls");if(!host)return;
@@ -1275,17 +1275,10 @@ function renderSiteSectionControls(){
 }
 
 const SITE_EXPERIENCES = {
-  classic:{label:"Original MAGED",description:"Keeps the existing MAGED presentation and visual rhythm."},
-  sight:{label:"Cinematic studio",description:"Full-bleed art direction, dramatic typography, atmospheric image treatment and high-impact featured work."},
-  salo:{label:"Editorial motion",description:"Magazine-like layouts, asymmetric project rhythm, refined typography and subtle scroll-led movement."},
-  cosmos:{label:"Immersive gallery",description:"Spatial gallery feel, layered project cards, depth, luminous hover states and exploratory interactions."},
-  tactile:{label:"Tactile Atelier",description:"A tactile art direction with grain, paper and brushed-metal textures, soft dimensional shadows, sculpted controls and warm editorial type."},
-  neon:{label:"Neon Afterdark",description:"A deep-black cyber identity with electric cyan and ultraviolet light, glowing edges, kinetic hover feedback and technical typography."},
-  editorial:{label:"Editorial Culture",description:"A radically different magazine layout with oversized serif headlines, warm paper tones, asymmetric image compositions and refined typography."},
-  noir:{label:"Noir Cinema",description:"An ultra-dark monochrome experience with oversized cinematic imagery, restrained contrast, film grain and dramatic shadow."},
-  orbit:{label:"ORBIT — Immersive Universe",description:"A cinematic digital universe with floating glass navigation, dramatic scale, layered imagery and coral light."},
-  kinetic:{label:"KINETIC — Experimental Energy",description:"A bold acid-lime art direction with oversized typography, brutalist compositions, graphic contrast and energetic motion."},
-  gallery:{label:"OPEN GALLERY — Art Museum",description:"A quiet, image-led gallery with generous whitespace, elegant typography, editorial image walls and refined transitions."}
+  classic:{label:"Original MAGED",description:"The original black-and-gold MAGED experience, preserved as the permanent fallback."},
+  neon:{label:"NEON FUTURE",description:"A full cyber-studio art direction: electric cyan and ultraviolet, technical display type, custom geometric icons, luminous controls and a horizontal project reel."},
+  framo:{label:"FRAMO — Creative Studio",description:"A clean multipurpose studio direction inspired by Framo's modular headers, confident typography, generous spacing, polished cards and editorial project carousel."},
+  signature:{label:"MAGED SIGNATURE",description:"A distinctive creative-index direction: warm gallery paper, ink-black typography, acid-lime accents, oversized type and an asymmetric art-directed project wall."}
 };
 function updateSiteExperiencePreview(){
   const select=$("siteExperience");if(!select)return;

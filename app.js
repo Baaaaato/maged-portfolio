@@ -233,8 +233,9 @@ function applyWebsiteSettings() {
 
 function applySiteExperience(experienceOverride) {
   const experience=experienceOverride||websiteSettings?.site_content?.layout?.experience||"classic";
-  const allowed=["classic","sight","salo","cosmos","tactile","neon","editorial","noir","orbit","kinetic","gallery"];
+  const allowed=["classic","neon","framo","signature"];
   document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
+  if (typeof renderProjects === "function") renderProjects();
 }
 
 function applySiteLayout() {
@@ -635,29 +636,52 @@ const categoryIcons = {
 };
 
 function categoryIcon(category) {
-  return categoryIcons[category] || categoryIcons.design;
+  const experience = document.documentElement.dataset.experience || "classic";
+  const name = ["video","motion","design","photo"].includes(category) ? category : "design";
+  const icons = {
+    neon: {
+      video: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="bevel"><path d="M4 7h17v18H4zM21 12l7-4v16l-7-4z"/><path d="M9 12h7M9 17h4"/></svg>',
+      motion: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="bevel"><path d="m16 2 3 10 11 4-11 4-3 10-3-10L2 16l11-4 3-10Z"/><path d="m25 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4Z"/></svg>',
+      design: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="bevel"><path d="m5 25 3-9L22 2l8 8-14 14-11 3Z"/><path d="m18 6 8 8M5 25l-2 5 6-2"/></svg>',
+      photo: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="bevel"><path d="M3 10h7l3-4h7l3 4h6v18H3z"/><circle cx="16" cy="19" r="5"/><path d="M24 14h2"/></svg>'
+    },
+    framo: {
+      video: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="19" height="20" rx="4"/><path d="m22 13 7-4v14l-7-4z"/></svg>',
+      motion: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v7M16 22v7M3 16h7M22 16h7"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="2"/></svg>',
+      design: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 23 3-8L22 2l8 8-14 14-11 3z"/><path d="m18 6 8 8"/></svg>',
+      photo: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="26" height="19" rx="4"/><path d="m10 8 2-4h8l2 4"/><circle cx="16" cy="18" r="5"/></svg>'
+    },
+    signature: {
+      video: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M3 5h19v22H3zM22 12l8-5v18l-8-5z"/></svg>',
+      motion: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="m16 1 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></svg>',
+      design: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="m4 24 4-9L22 1l9 9-14 14-13 5z"/></svg>',
+      photo: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M2 9h7l3-4h8l3 4h7v21H2z"/><circle cx="16" cy="19" r="6" fill="#f0eee5"/></svg>'
+    }
+  };
+  return icons[experience]?.[name] || categoryIcons[name] || categoryIcons.design;
 }
 
 function mediaTypeIcon(type) {
   const icons = {
-    video: categoryIcons.video,
-    youtube: categoryIcons.video,
+    video: categoryIcon("video"),
+    youtube: categoryIcon("video"),
     drive: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m11 4-9 16 5 8 9-16-5-8ZM11 4h10l9 16H20L11 4ZM7 28h18l5-8H12l-5 8Z"/></svg>',
-    image: categoryIcons.photo,
-    photo: categoryIcons.photo,
+    image: categoryIcon("photo"),
+    photo: categoryIcon("photo"),
     pdf: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h12l7 7V28H7V3.5Z"/><path d="M19 3.5v7h7M11 17h11M11 21h8M11 25h5"/></svg>'
   };
-  return icons[String(type || "").toLowerCase()] || categoryIcons.design;
+  return icons[String(type || "").toLowerCase()] || categoryIcon("design");
 }
 
 function addFilterIcons() {
   document.querySelectorAll(".filter-button").forEach(button => {
-    if (button.querySelector(".filter-icon")) return;
     const category = button.dataset.category;
     const icon = category === "all"
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>'
       : categoryIcon(category);
-    button.insertAdjacentHTML("afterbegin", '<span class="filter-icon">' + icon + '</span>');
+    const existing = button.querySelector(".filter-icon");
+    if (existing) existing.innerHTML = icon;
+    else button.insertAdjacentHTML("afterbegin", '<span class="filter-icon">' + icon + '</span>');
   });
 }
 
@@ -1237,6 +1261,20 @@ document.getElementById("heroFeatured")?.addEventListener("click", () => {
   const featured = (window.magedProjects || []).find(p => String(p.id) === document.getElementById("heroFeatured")?.dataset.projectId);
   if (featured) openProject(featured.id);
 });
+
+
+const projectSlidePrev = document.getElementById("projectSlidePrev");
+const projectSlideNext = document.getElementById("projectSlideNext");
+const scrollProjectReel = direction => {
+  const track = document.getElementById("projectGrid");
+  if (!track) return;
+  const firstCard = track.querySelector(".project-card");
+  const distance = firstCard ? firstCard.getBoundingClientRect().width + 28 : Math.max(280, track.clientWidth * .72);
+  const rtl = document.documentElement.dir === "rtl";
+  track.scrollBy({left: direction * distance * (rtl ? -1 : 1), behavior: "smooth"});
+};
+projectSlidePrev?.addEventListener("click", () => scrollProjectReel(-1));
+projectSlideNext?.addEventListener("click", () => scrollProjectReel(1));
 
 const featuredHost = document.querySelector(".hero-showcase");
 const featuredPrev = document.getElementById("featuredPrev");
