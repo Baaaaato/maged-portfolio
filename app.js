@@ -20,7 +20,7 @@ const translations = {
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
     exploreWork:"Explore my work", featuredCta:"EXPLORE FEATURED WORK ↗",
-    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share", rateProject:"Rate this project", submitRating:"Submit rating", ratingThanks:"Thanks for rating!", alreadyRated:"You have already rated this project.", ratingError:"Could not submit your rating. Please try again.", ratingCount:"ratings", noRatings:"No ratings yet",
+    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share", rateProject:"Rate this project", submitRating:"Submit rating", ratingThanks:"Thanks for rating!", alreadyRated:"You have already rated this project.", ratingError:"Could not submit your rating. Please try again.", ratingCount:"ratings", noRatings:"No ratings yet", commentTitle:"Project comments", commentPlaceholder:"Write a comment…", postComment:"Post comment", commentPending:"Your comment was sent and will appear after review.", commentError:"Could not send your comment. Please try again.", commentsEmpty:"No comments yet.", visitor:"Visitor",
     heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",
     selectedWork:"SELECTED WORK",
@@ -55,7 +55,7 @@ const translations = {
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
     exploreWork:"استكشف أعمالي", featuredCta:"اكتشف العمل المميز ↗",
-    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة", rateProject:"قيّم هذا المشروع", submitRating:"إرسال التقييم", ratingThanks:"شكراً على تقييمك!", alreadyRated:"لقد قيّمت هذا المشروع من قبل.", ratingError:"تعذر إرسال التقييم. حاول مرة أخرى.", ratingCount:"تقييم", noRatings:"لا توجد تقييمات بعد",
+    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة", rateProject:"قيّم هذا المشروع", submitRating:"إرسال التقييم", ratingThanks:"شكراً على تقييمك!", alreadyRated:"لقد قيّمت هذا المشروع من قبل.", ratingError:"تعذر إرسال التقييم. حاول مرة أخرى.", ratingCount:"تقييم", noRatings:"لا توجد تقييمات بعد", commentTitle:"تعليقات المشروع", commentPlaceholder:"اكتب تعليقك…", postComment:"إرسال التعليق", commentPending:"تم إرسال تعليقك وسيظهر بعد المراجعة.", commentError:"تعذر إرسال التعليق. حاول مرة أخرى.", commentsEmpty:"لا توجد تعليقات بعد.", visitor:"زائر",
     heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",
     selectedWork:"أعمال مختارة",
@@ -1003,6 +1003,70 @@ async function initProjectRating(projectId) {
   await showSummary();
 }
 
+
+async function initProjectComments(projectId) {
+  const panel = dialogContent?.querySelector("[data-project-comments]");
+  if (!panel || !supabase) return;
+  const t = localizedTranslations();
+  const list = panel.querySelector("[data-comments-list]");
+  const form = panel.querySelector("[data-comment-form]");
+  const input = panel.querySelector("[data-comment-input]");
+  const message = panel.querySelector("[data-comment-message]");
+  const visitorToken = getRatingVisitorToken();
+
+  const loadComments = async () => {
+    const { data, error } = await supabase.rpc("get_project_comments", { p_project_id: projectId });
+    if (error) {
+      console.warn("Could not load project comments:", error.message);
+      list.innerHTML = '<p class="project-comments-empty">' + escapeHtml(t.commentsEmpty) + '</p>';
+      return;
+    }
+    const comments = Array.isArray(data) ? data : [];
+    list.innerHTML = comments.length ? comments.map(comment => {
+      const author = comment.author_name === "زائر" ? t.visitor : (comment.author_name || t.visitor);
+      const date = comment.created_at ? new Date(comment.created_at).toLocaleDateString(language === "ar" ? "ar" : "en") : "";
+      return '<article class="project-comment"><div class="project-comment-meta"><strong>' + escapeHtml(author) + '</strong><time>' + escapeHtml(date) + '</time></div><p>' + escapeHtml(comment.body || "") + '</p></article>';
+    }).join("") : '<p class="project-comments-empty">' + escapeHtml(t.commentsEmpty) + '</p>';
+  };
+
+  if (!visitorToken) {
+    message.textContent = language === "ar" ? "فعّل التخزين المحلي لإرسال تعليق." : "Enable browser storage to comment.";
+    input.disabled = true;
+    form.querySelector("button").disabled = true;
+    await loadComments();
+    return;
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const body = input.value.trim();
+    if (body.length < 2 || body.length > 1000) {
+      message.textContent = language === "ar" ? "اكتب تعليقاً من حرفين على الأقل." : "Please enter at least 2 characters.";
+      return;
+    }
+    const button = form.querySelector("button");
+    button.disabled = true;
+    message.textContent = "";
+    const { data, error } = await supabase.rpc("submit_project_comment", {
+      p_project_id: projectId,
+      p_body: body,
+      p_visitor_token: visitorToken
+    });
+    const result = Array.isArray(data) ? data[0] : data;
+    if (error || !result?.accepted) {
+      message.textContent = t.commentError;
+      button.disabled = false;
+      return;
+    }
+    input.value = "";
+    message.textContent = t.commentPending;
+    button.disabled = false;
+    await loadComments();
+  });
+
+  await loadComments();
+}
+
 function openProject(id, options = {}) {
   const p = (window.magedProjects || []).find(
     x => String(x.id) === String(id)
@@ -1066,6 +1130,14 @@ function openProject(id, options = {}) {
         </div>
         <div class="project-rating-footer"><span class="project-rating-message" data-rating-message aria-live="polite"></span><button type="button" class="project-rating-submit" data-rating-submit disabled>${localizedTranslations().submitRating}</button></div>
       </section>
+      <section class="project-comments" data-project-comments aria-label="${localizedTranslations().commentTitle}">
+        <div class="project-comments-heading"><span class="project-share-label">${localizedTranslations().commentTitle}</span></div>
+        <div class="project-comments-list" data-comments-list><p class="project-comments-empty">${localizedTranslations().commentsEmpty}</p></div>
+        <form class="project-comment-form" data-comment-form>
+          <textarea data-comment-input maxlength="1000" rows="3" required placeholder="${localizedTranslations().commentPlaceholder}"></textarea>
+          <div class="project-comment-footer"><span data-comment-message aria-live="polite"></span><button type="submit">${localizedTranslations().postComment}</button></div>
+        </form>
+      </section>
       <div class="project-share-tools">
         <span class="project-share-label">${localizedTranslations().shareProject}</span>
         <div class="project-share-actions">
@@ -1086,6 +1158,7 @@ function openProject(id, options = {}) {
   `;
 
   initProjectRating(p.id);
+  initProjectComments(p.id);
   const shareUrl = projectShareUrl(p.id);
   const shareText = (title || "MAGED project") + " — MAGED";
   const encodedUrl = encodeURIComponent(shareUrl);
