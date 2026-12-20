@@ -1400,3 +1400,14 @@ html[data-theme="luxury"] .client-offer-panel{background:radial-gradient(ellipse
 .cookie-always-on{font-size:.72rem;color:var(--gold-light);white-space:nowrap}
 .cookie-preferences .cookie-button{justify-self:start;min-width:170px}
 @media(max-width:640px){.cookie-consent{inset-inline:10px;bottom:10px;width:calc(100% - 20px);grid-template-columns:1fr;gap:14px;padding:19px;border-radius:18px;max-height:82dvh;overflow:auto}.cookie-consent-actions{grid-template-columns:1fr 1fr}.cookie-consent-actions .cookie-text-button{grid-column:1/-1}.cookie-consent h2{font-size:1.2rem}}
+
+
+/* Admin-published layout controls */
+:root{--site-card-radius:18px;--site-section-space:88px;--site-gallery-columns:3}
+.project-card,.project-item,.work-card,.team-card,.review-card,.partner-card{border-radius:var(--site-card-radius)}
+.section-shell{margin-block:var(--site-section-space)}
+#work .projects-grid,#work .project-grid,#projectsGrid{grid-template-columns:repeat(var(--site-gallery-columns),minmax(0,1fr))}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion="subtle"] *{animation-duration:.65s!important;transition-duration:.2s!important}
+@media(max-width:900px){#work .projects-grid,#work .project-grid,#projectsGrid{grid-template-columns:repeat(min(2,var(--site-gallery-columns)),minmax(0,1fr))}}
+@media(max-width:560px){#work .projects-grid,#work .project-grid,#projectsGrid{grid-template-columns:1fr}}
