@@ -19,7 +19,7 @@ const translations = {
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
     exploreWork:"Explore my work", featuredCta:"EXPLORE FEATURED WORK ↗",
-    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.",
+    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share",
     heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",
     selectedWork:"SELECTED WORK",
@@ -53,7 +53,7 @@ const translations = {
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
     exploreWork:"استكشف أعمالي", featuredCta:"اكتشف العمل المميز ↗",
-    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.",
+    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة",
     heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",
     selectedWork:"أعمال مختارة",
@@ -783,7 +783,44 @@ function renderProjects() {
    PROJECT DETAILS
 ========================= */
 
-function openProject(id) {
+function projectShareUrl(id) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("project", String(id));
+  url.hash = "";
+  return url.href;
+}
+
+async function copyProjectLink(url) {
+  try {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = url;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Copy command failed");
+    }
+    const feedback = document.createElement("span");
+    feedback.className = "project-share-feedback";
+    feedback.textContent = language === "ar" ? "تم نسخ الرابط ✓" : "Link copied ✓";
+    dialogContent?.querySelector(".project-share-tools")?.appendChild(feedback);
+    window.setTimeout(() => feedback.remove(), 2600);
+  } catch (error) {
+    console.warn("Could not copy project link:", error);
+    const feedback = document.createElement("span");
+    feedback.className = "project-share-feedback";
+    feedback.textContent = language === "ar" ? "تعذر النسخ تلقائياً — انسخ الرابط من شريط العنوان." : "Copy unavailable — copy the URL from your address bar.";
+    dialogContent?.querySelector(".project-share-tools")?.appendChild(feedback);
+  }
+}
+
+function openProject(id, options = {}) {
   const p = (window.magedProjects || []).find(
     x => String(x.id) === String(id)
   );
@@ -836,6 +873,17 @@ function openProject(id) {
       <h2>${escapeHtml(title || "")}</h2>
       <p>${escapeHtml(description || "")}</p>
       ${pdfMarkup}
+      <div class="project-share-tools">
+        <span class="project-share-label">${localizedTranslations().shareProject}</span>
+        <div class="project-share-actions">
+          <button type="button" data-share-copy>${localizedTranslations().copyLink}</button>
+          <button type="button" data-share-native>${localizedTranslations().nativeShare}</button>
+          <a data-share-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a data-share-facebook target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a data-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a data-share-telegram target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
       <div class="project-dialog-navigation">
         <button type="button" data-project-nav="prev"><span aria-hidden="true">←</span> <span data-nav-label="prev">${language === "ar" ? "المشروع السابق" : "Previous project"}</span></button>
         <span class="project-dialog-index" data-project-index></span>
@@ -844,8 +892,35 @@ function openProject(id) {
     </div>
   `;
 
+  const shareUrl = projectShareUrl(p.id);
+  const shareText = (title || "MAGED project") + " — MAGED";
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedText = encodeURIComponent(shareText);
+  const shareLinks = {
+    whatsapp: "https://wa.me/?text=" + encodeURIComponent(shareText + " " + shareUrl),
+    facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
+    linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodedUrl,
+    telegram: "https://t.me/share/url?url=" + encodedUrl + "&text=" + encodedText
+  };
+  Object.entries(shareLinks).forEach(([provider, url]) => {
+    const link = dialogContent.querySelector("[data-share-" + provider + "]");
+    if (link) link.href = url;
+  });
+  dialogContent.querySelector("[data-share-copy]")?.addEventListener("click", () => copyProjectLink(shareUrl));
+  dialogContent.querySelector("[data-share-native]")?.addEventListener("click", async () => {
+    if (!navigator.share) { copyProjectLink(shareUrl); return; }
+    try { await navigator.share({ title: shareText, text: shareText, url: shareUrl }); }
+    catch (error) { if (error?.name !== "AbortError") copyProjectLink(shareUrl); }
+  });
+
   dialog.showModal();
   activeProjectId = p.id;
+  if (options.updateUrl !== false) {
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("project", String(p.id));
+    if (options.replaceUrl) window.history.replaceState({ project: String(p.id) }, "", nextUrl);
+    else window.history.pushState({ project: String(p.id) }, "", nextUrl);
+  }
   const orderedProjects = (window.magedProjects || []).filter(item =>
     activeCategory === "all" || item.category === activeCategory
   );
@@ -858,7 +933,7 @@ function openProject(id) {
     button.disabled = disabled;
     button.addEventListener("click", () => {
       const nextIndex = currentIndex + (direction === "next" ? 1 : -1);
-      if (orderedProjects[nextIndex]) openProject(orderedProjects[nextIndex].id);
+      if (orderedProjects[nextIndex]) openProject(orderedProjects[nextIndex].id, { replaceUrl: true });
     });
   });
 
@@ -939,6 +1014,25 @@ dialog?.addEventListener("click", e => {
   if (e.target === dialog) dialog.close();
 });
 
+dialog?.addEventListener("close", () => {
+  activeProjectId = null;
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("project")) {
+    url.searchParams.delete("project");
+    window.history.replaceState({}, "", url);
+  }
+});
+
+window.addEventListener("popstate", () => {
+  const projectId = new URL(window.location.href).searchParams.get("project");
+  if (projectId) {
+    const project = (window.magedProjects || []).find(item => String(item.id) === projectId);
+    if (project) openProject(project.id, { updateUrl: false });
+  } else if (dialog?.open) {
+    dialog.close();
+  }
+});
+
 /* =========================
    PROJECT FILTERS
 ========================= */
@@ -1013,6 +1107,11 @@ async function loadProjects() {
   renderProjects();
   updateFeaturedProject();
   startFeaturedRotation();
+  const requestedProject = new URL(window.location.href).searchParams.get("project");
+  if (requestedProject) {
+    const target = window.magedProjects.find(item => String(item.id) === requestedProject);
+    if (target) openProject(target.id, { updateUrl: false });
+  }
 }
 
 /* =========================

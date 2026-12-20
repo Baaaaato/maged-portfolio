@@ -1346,3 +1346,17 @@ html[data-theme="luxury"] .client-offer-panel{background:radial-gradient(ellipse
 .client-social-button:disabled{opacity:.55;cursor:wait;transform:none}
 .client-social-button>span:first-child{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;color:#202124;font-weight:800;font-family:Arial,sans-serif;font-size:1rem}
 .client-social-button.facebook>span:first-child{background:#1877f2;color:#fff}
+
+
+/* Project-specific share controls */
+.project-share-tools{display:grid;gap:11px;margin:22px 0;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-share-label{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.project-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.project-share-actions button,.project-share-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045);color:var(--text);font:inherit;font-size:.78rem;text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,color .2s,background .2s}
+.project-share-actions button:hover,.project-share-actions a:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold-light);background:rgba(198,164,106,.1)}
+.project-share-actions button:first-child{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold-light)}
+@media(max-width:560px){.project-share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.project-share-actions button,.project-share-actions a{width:100%}}
+
+.project-share-feedback{display:block;color:var(--gold-light);font-size:.78rem;line-height:1.5;animation:share-feedback-in .22s ease both}
+@keyframes share-feedback-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.project-share-feedback{animation:none}}
