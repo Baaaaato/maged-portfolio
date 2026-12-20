@@ -130,6 +130,13 @@ function renderCustomTextFields(saved = {}) {
   }).join("");
 }
 
+function renderCompanyIdentityFields(company={}) {
+ const fields={visionEn:"vision_en",visionAr:"vision_ar",missionEn:"mission_en",missionAr:"mission_ar",valuesEn:"values_en",valuesAr:"values_ar",domainPrimary:"domain_primary",domainAlternate:"domain_alternate"};
+ Object.entries(fields).forEach(([id,key])=>{const el=$(id);if(el)el.value=company[key]||"";});
+}
+function readCompanyIdentityFields() {
+ return {vision_en:$("visionEn")?.value.trim()||"",vision_ar:$("visionAr")?.value.trim()||"",mission_en:$("missionEn")?.value.trim()||"",mission_ar:$("missionAr")?.value.trim()||"",values_en:$("valuesEn")?.value.trim()||"",values_ar:$("valuesAr")?.value.trim()||"",domain_primary:$("domainPrimary")?.value.trim()||"",domain_alternate:$("domainAlternate")?.value.trim()||""};
+}
 function readCustomTextFields() {
   const result = { en: {}, ar: {} };
   document.querySelectorAll("[data-custom-lang][data-custom-key]").forEach(field => {
@@ -521,7 +528,7 @@ const SOCIAL_ICON_OPTIONS=["instagram","facebook","linkedin","youtube","tiktok",
 function renderSocialEditor(items=socialLinks){
  socialLinks=Array.isArray(items)?items:[];
  const host=$("socialLinksEditor");if(!host)return;
- host.innerHTML=socialLinks.map((item,i)=>'<div class="social-admin-row" data-social-row="'+i+'"><label>Platform / label<input data-social-field="platform" value="'+safe(item.platform||"")+'" placeholder="Instagram"></label><label>Profile URL<input data-social-field="url" type="url" value="'+safe(item.url||"")+'" placeholder="https://..."></label><label>Icon<select data-social-field="icon">'+SOCIAL_ICON_OPTIONS.map(k=>'<option value="'+k+'" '+(item.icon===k?"selected":"")+'>'+k+'</option>').join("")+'</select></label><label class="social-visible"><input type="checkbox" data-social-field="visible" '+(item.visible===false?"":"checked")+'> Visible</label><button class="admin-button danger" type="button" data-social-remove="'+i+'">Remove</button></div>').join("");
+ host.innerHTML=socialLinks.map((item,i)=>'<div class="social-admin-row" data-social-row="'+i+'"><label>Platform / account<input data-social-field="platform" value="'+safe(item.platform||"")+'" placeholder="Facebook"></label><label>Profile URL<input data-social-field="url" type="url" value="'+safe(item.url||"")+'" placeholder="https://..."></label><label>Account type<select data-social-field="account_type"><option value="personal" '+((item.account_type||"personal")==="personal"?"selected":"")+'>Personal</option><option value="company" '+(item.account_type==="company"?"selected":"")+'>Company / Brand</option><option value="institution" '+(item.account_type==="institution"?"selected":"")+'>Institution</option></select></label><label>Platform icon<select data-social-field="icon">'+SOCIAL_ICON_OPTIONS.map(k=>'<option value="'+k+'" '+(item.icon===k?"selected":"")+'>'+k+'</option>').join("")+'</select></label><label>Custom icon URL (optional)<input data-social-field="icon_url" type="url" value="'+safe(item.icon_url||"")+'" placeholder="https://.../icon.svg"></label><label class="social-visible"><input type="checkbox" data-social-field="visible" '+(item.visible===false?"":"checked")+'> Visible</label><button class="admin-button danger" type="button" data-social-remove="'+i+'">Remove</button></div>').join("");
  host.querySelectorAll("[data-social-remove]").forEach(btn=>btn.addEventListener("click",()=>{socialLinks.splice(Number(btn.dataset.socialRemove),1);renderSocialEditor();}));
 }
 function readSocialEditor(){
@@ -530,10 +537,12 @@ function readSocialEditor(){
   label:row.querySelector('[data-social-field="platform"]').value.trim(),
   url:row.querySelector('[data-social-field="url"]').value.trim(),
   icon:row.querySelector('[data-social-field="icon"]').value,
+  account_type:row.querySelector('[data-social-field="account_type"]').value,
+  icon_url:row.querySelector('[data-social-field="icon_url"]').value.trim(),
   visible:row.querySelector('[data-social-field="visible"]').checked
  })).filter(x=>x.platform&&x.url&&/^https:\/\//i.test(x.url));
 }
-$("addSocialLink")?.addEventListener("click",()=>{socialLinks.push({platform:"",url:"",icon:"instagram",visible:true});renderSocialEditor();});
+$("addSocialLink")?.addEventListener("click",()=>{socialLinks.push({platform:"",url:"",account_type:"personal",icon:"facebook",visible:true});renderSocialEditor();});
 
 // ========================================
 // WEBSITE SETTINGS
@@ -570,6 +579,7 @@ async function loadWebsiteSettings() {
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
   renderCustomTextFields(data.site_content || {});
+  renderCompanyIdentityFields(content.company || {});
   const offer=content.client_offer||{};
   $("clientOfferEnabled").checked=offer.enabled!==false;
   $("clientOfferBadgeEn").value=offer.badge_en||"SPECIAL OFFER";
@@ -657,7 +667,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), company: readCompanyIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
