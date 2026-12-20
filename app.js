@@ -233,7 +233,7 @@ function applyWebsiteSettings() {
 
 function applySiteExperience(experienceOverride) {
   const experience=experienceOverride||websiteSettings?.site_content?.layout?.experience||"classic";
-  const allowed=["classic","sight","salo","cosmos","tactile","neon","editorial","noir","orbit","kinetic","gallery"];
+  const allowed=["classic","neon","framo","signature"];
   document.documentElement.dataset.experience=allowed.includes(experience)?experience:"classic";
 }
 
@@ -1237,6 +1237,19 @@ document.getElementById("heroFeatured")?.addEventListener("click", () => {
   const featured = (window.magedProjects || []).find(p => String(p.id) === document.getElementById("heroFeatured")?.dataset.projectId);
   if (featured) openProject(featured.id);
 });
+
+
+const projectSlidePrev = document.getElementById("projectSlidePrev");
+const projectSlideNext = document.getElementById("projectSlideNext");
+const scrollProjectReel = direction => {
+  const track = document.getElementById("projectGrid");
+  if (!track) return;
+  const firstCard = track.querySelector(".project-card");
+  const distance = firstCard ? firstCard.getBoundingClientRect().width + 28 : Math.max(280, track.clientWidth * .72);
+  track.scrollBy({left: direction * distance, behavior: "smooth"});
+};
+projectSlidePrev?.addEventListener("click", () => scrollProjectReel(-1));
+projectSlideNext?.addEventListener("click", () => scrollProjectReel(1));
 
 const featuredHost = document.querySelector(".hero-showcase");
 const featuredPrev = document.getElementById("featuredPrev");
