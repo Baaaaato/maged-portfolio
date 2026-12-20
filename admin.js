@@ -212,14 +212,19 @@ $("forgotPasswordButton")?.addEventListener("click",async()=>{
   if(error)return status("loginStatus",error.message,true);
   status("loginStatus","If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.");
 });
-supabase?.auth?.onAuthStateChange?.((event,session)=>{
-  if(event==="PASSWORD_RECOVERY"&&session){
-    $("passwordRecoveryPanel")?.classList.remove("hidden");
-    $("loginButton")?.classList.add("hidden");
-    $("forgotPasswordButton")?.classList.add("hidden");
-    status("loginStatus","Choose a new password for your account.");
-  }
-});
+let recoveryListenerAttached=false;
+function watchPasswordRecovery(){
+  if(!supabase||recoveryListenerAttached)return;
+  recoveryListenerAttached=true;
+  supabase.auth.onAuthStateChange((event,session)=>{
+    if(event==="PASSWORD_RECOVERY"&&session){
+      $("passwordRecoveryPanel")?.classList.remove("hidden");
+      $("loginButton")?.classList.add("hidden");
+      $("forgotPasswordButton")?.classList.add("hidden");
+      status("loginStatus","Choose a new password for your account.");
+    }
+  });
+}
 $("saveNewPasswordButton")?.addEventListener("click",async()=>{
   const password=$("newPassword").value,confirm=$("confirmNewPassword").value;
   if(password.length<8)return status("loginStatus","Use at least 8 characters for your new password.",true);
@@ -245,6 +250,7 @@ async function checkSession() {
   }
 
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  watchPasswordRecovery();
 
   const { data: { session } } = await supabase.auth.getSession();
 
@@ -276,6 +282,7 @@ $("loginButton").addEventListener("click", async () => {
   if (!supabase) {
     supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }
+  watchPasswordRecovery();
 
   status("loginStatus", "Signing in…");
 
