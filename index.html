@@ -264,6 +264,7 @@
     <a href="#home" data-i18n="backTop">
       Back to top ↑
     </a>
+    <button class="cookie-settings-link" id="cookieSettingsOpen" type="button" data-i18n="cookieSettings">Cookie settings</button>
 
     <a class="admin-entry" href="admin.html" style="color:#bda477;font-size:.75rem;letter-spacing:.04em;opacity:.8">Admin Login / دخول الإدارة</a>
 
@@ -321,6 +322,27 @@
     <div id="dialogContent"></div>
 
   </dialog>
+
+  <!-- COOKIE CONSENT -->
+  <section class="cookie-consent" id="cookieConsent" role="dialog" aria-modal="false" aria-labelledby="cookieConsentTitle" hidden>
+    <div class="cookie-consent-copy">
+      <span class="cookie-consent-kicker">MAGED · PRIVACY</span>
+      <h2 id="cookieConsentTitle" data-i18n="cookieTitle">Your privacy matters</h2>
+      <p data-i18n="cookieDescription">We use essential storage to run this site. With your permission, optional analytics and marketing technologies help us improve your experience.</p>
+      <a href="privacy.html" data-i18n="cookiePrivacy">Read our privacy policy</a>
+    </div>
+    <div class="cookie-consent-actions">
+      <button type="button" class="cookie-button cookie-accept" id="cookieAcceptAll" data-i18n="cookieAcceptAll">Accept all</button>
+      <button type="button" class="cookie-button cookie-reject" id="cookieRejectOptional" data-i18n="cookieReject">Reject optional</button>
+      <button type="button" class="cookie-text-button" id="cookieCustomizeOpen" data-i18n="cookieCustomize">Customize</button>
+    </div>
+    <div class="cookie-preferences" id="cookiePreferences" hidden>
+      <div class="cookie-preference-row"><span><strong data-i18n="cookieEssential">Essential</strong><small data-i18n="cookieEssentialDesc">Required for security and core site functions.</small></span><span class="cookie-always-on" data-i18n="cookieAlwaysOn">Always on</span></div>
+      <label class="cookie-preference-row"><span><strong data-i18n="cookieAnalytics">Analytics</strong><small data-i18n="cookieAnalyticsDesc">Help us understand visits and popular content.</small></span><input id="cookieAnalytics" type="checkbox"></label>
+      <label class="cookie-preference-row"><span><strong data-i18n="cookieMarketing">Marketing</strong><small data-i18n="cookieMarketingDesc">Allow measurement of marketing campaigns.</small></span><input id="cookieMarketing" type="checkbox"></label>
+      <button type="button" class="cookie-button cookie-accept" id="cookieSaveChoices" data-i18n="cookieSave">Save my choices</button>
+    </div>
+  </section>
 
   <!-- MAIN JAVASCRIPT -->
   <script type="module" src="app.js"></script>
