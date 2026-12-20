@@ -3097,3 +3097,107 @@ html[data-identity-mode="personal"] .company-identity-display{display:none!impor
   .about-copy>p:not(.eyebrow){font-size:1rem}
   .filter-button{font-size:.82rem}
 }
+
+
+/* MAGED — bring the client portal's premium glass language into the public experience.
+   The client drawer itself is intentionally untouched. */
+.site-header{
+  background:linear-gradient(120deg,rgba(255,255,255,.105),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:999px!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.16)!important;
+  backdrop-filter:blur(26px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(155%)!important;
+}
+.site-header .language-switch{
+  border-radius:999px;
+  background:rgba(255,255,255,.075);
+  border-color:rgba(255,255,255,.16);
+  padding:10px 18px;
+}
+.main-nav a{font-weight:600}
+.main-nav a:after{height:2px;border-radius:99px}
+.hero-copy{position:relative;z-index:1}
+.hero-copy:before{
+  content:"";position:absolute;z-index:-1;inset:-42px -34px;
+  background:radial-gradient(ellipse at 28% 42%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 68%);
+  filter:blur(22px);pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 13px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);
+  border-radius:999px;background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  letter-spacing:.16em;
+}
+.hero h1,.section-heading h2,.about-copy h2,.contact-section h2{
+  text-shadow:0 8px 38px rgba(0,0,0,.22);
+}
+.hero-description,.section-note,.about-copy>p{
+  color:color-mix(in srgb,var(--text) 76%,var(--muted));
+}
+.gold-button{
+  border-radius:999px!important;
+  padding:16px 24px;
+  min-height:54px;
+  box-shadow:0 12px 34px color-mix(in srgb,var(--gold) 17%,transparent),inset 0 1px rgba(255,255,255,.28)!important;
+}
+.gold-button:hover{box-shadow:0 18px 42px color-mix(in srgb,var(--gold) 24%,transparent)!important}
+.section-heading{align-items:end}
+.section-heading h2{max-width:17ch}
+.work-toolbar{
+  padding:12px;
+  border:1px solid rgba(255,255,255,.095);
+  border-radius:22px;
+  background:linear-gradient(130deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.filter-button,.project-search{
+  border-radius:999px!important;
+  border-color:rgba(255,255,255,.14)!important;
+  background:rgba(255,255,255,.055)!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.filter-button.active,.filter-button:hover{
+  box-shadow:0 8px 24px color-mix(in srgb,var(--gold) 12%,transparent);
+}
+.project-card,.team-card,.review-card,.partner-logo-card{
+  border-radius:26px!important;
+  border-color:rgba(255,255,255,.13)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.022))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.11)!important;
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+.project-card:hover,.team-card:hover,.review-card:hover,.partner-logo-card:hover{
+  border-color:color-mix(in srgb,var(--gold) 38%,rgba(255,255,255,.15))!important;
+  box-shadow:0 26px 70px rgba(0,0,0,.3),0 0 34px color-mix(in srgb,var(--gold) 9%,transparent),inset 0 1px rgba(255,255,255,.16)!important;
+}
+.project-thumb{border-radius:20px!important;overflow:hidden}
+.contact-section{
+  position:relative;isolation:isolate;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:clamp(26px,3vw,42px);
+  padding:clamp(30px,5vw,68px);
+  background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 48%),linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.018));
+  box-shadow:0 28px 80px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.14);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.contact-section:before{
+  content:"";position:absolute;z-index:-1;width:260px;height:260px;inset-inline-end:-100px;bottom:-150px;
+  border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);
+  box-shadow:0 0 0 24px color-mix(in srgb,var(--gold) 4%,transparent),0 0 0 52px color-mix(in srgb,var(--gold) 2%,transparent);
+  pointer-events:none;
+}
+input:not([type=checkbox]):not([type=radio]),textarea,select{
+  border-radius:14px;
+}
+@media(max-width:760px){
+  .site-header{border-radius:24px!important}
+  .work-toolbar{border-radius:18px;padding:9px}
+  .project-card,.team-card,.review-card,.partner-logo-card{border-radius:20px!important}
+  .contact-section{border-radius:24px;padding:26px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card,.team-card,.review-card,.partner-logo-card,.gold-button{transition:none!important}
+}
