@@ -1282,7 +1282,10 @@ const SITE_EXPERIENCES = {
   tactile:{label:"Tactile Atelier",description:"A tactile art direction with grain, paper and brushed-metal textures, soft dimensional shadows, sculpted controls and warm editorial type."},
   neon:{label:"Neon Afterdark",description:"A deep-black cyber identity with electric cyan and ultraviolet light, glowing edges, kinetic hover feedback and technical typography."},
   editorial:{label:"Editorial Culture",description:"A radically different magazine layout with oversized serif headlines, warm paper tones, asymmetric image compositions and refined typography."},
-  noir:{label:"Noir Cinema",description:"An ultra-dark monochrome experience with oversized cinematic imagery, restrained contrast, film grain and dramatic shadow."}
+  noir:{label:"Noir Cinema",description:"An ultra-dark monochrome experience with oversized cinematic imagery, restrained contrast, film grain and dramatic shadow."},
+  orbit:{label:"ORBIT — Immersive Universe",description:"A cinematic digital universe with floating glass navigation, dramatic scale, layered imagery and coral light."},
+  kinetic:{label:"KINETIC — Experimental Energy",description:"A bold acid-lime art direction with oversized typography, brutalist compositions, graphic contrast and energetic motion."},
+  gallery:{label:"OPEN GALLERY — Art Museum",description:"A quiet, image-led gallery with generous whitespace, elegant typography, editorial image walls and refined transitions."}
 };
 function updateSiteExperiencePreview(){
   const select=$("siteExperience");if(!select)return;
