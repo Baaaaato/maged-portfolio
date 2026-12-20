@@ -821,7 +821,6 @@ async function copyProjectLink(url) {
 }
 
 
-const ratingSelections = new Map();
 
 function getRatingVisitorToken() {
   const storageKey = "maged-rating-visitor-v1";
