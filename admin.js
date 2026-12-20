@@ -1256,6 +1256,7 @@ const SITE_LAYOUT_DEFAULT = {
 };
 const SITE_LAYOUT_DRAFT_KEY = "maged-site-layout-draft-v1";
 let siteLayoutState = structuredClone(SITE_LAYOUT_DEFAULT);
+let siteExperienceState = "classic";
 function normalizeSiteLayout(value={}) {
   const defaults=SITE_LAYOUT_DEFAULT.sections;
   const incoming=Array.isArray(value.sections)?value.sections:[];
@@ -1272,12 +1273,27 @@ function renderSiteSectionControls(){
     row.querySelector("[data-section-visible]")?.addEventListener("change",event=>{siteLayoutState.sections[index].visible=event.target.checked;});
   });
 }
+
+const SITE_EXPERIENCES = {
+  classic:{label:"Original MAGED",description:"Keeps the existing MAGED presentation and visual rhythm."},
+  sight:{label:"Cinematic studio",description:"Full-bleed art direction, dramatic typography, atmospheric image treatment and high-impact featured work."},
+  salo:{label:"Editorial motion",description:"Magazine-like layouts, asymmetric project rhythm, refined typography and subtle scroll-led movement."},
+  cosmos:{label:"Immersive gallery",description:"Spatial gallery feel, layered project cards, depth, luminous hover states and exploratory interactions."}
+};
+function updateSiteExperiencePreview(){
+  const select=$("siteExperience");if(!select)return;
+  siteExperienceState=select.value in SITE_EXPERIENCES?select.value:"classic";
+  const meta=SITE_EXPERIENCES[siteExperienceState];
+  $("siteExperienceDescription").textContent=meta.description;
+  $("siteExperienceSamples").dataset.experience=siteExperienceState;
+}
+
 function readSiteLayoutControls(){
   siteLayoutState.columns=Number($("layoutColumns")?.value||3);
   siteLayoutState.radius=Number($("layoutRadius")?.value||18);
   siteLayoutState.spacing=Number($("layoutSpacing")?.value||88);
   siteLayoutState.motion=$("layoutMotion")?.value||"full";
-  return normalizeSiteLayout(siteLayoutState);
+  return {...normalizeSiteLayout(siteLayoutState),experience:siteExperienceState};
 }
 function updateSiteLayoutPreview(){
   const state=readSiteLayoutControls(),preview=$("siteLayoutPreview");if(!preview)return;
@@ -1295,6 +1311,9 @@ function loadSiteLayoutEditor(){
   else siteLayoutState=normalizeSiteLayout();
   $("layoutColumns").value=siteLayoutState.columns;$("layoutRadius").value=siteLayoutState.radius;$("layoutSpacing").value=siteLayoutState.spacing;$("layoutMotion").value=siteLayoutState.motion;
   renderSiteSectionControls();updateSiteLayoutPreview();
+  siteExperienceState=siteLayoutState.experience||"classic";
+  if($("siteExperience"))$("siteExperience").value=siteExperienceState;
+  updateSiteExperiencePreview();
 }
 function applyLayoutPreview(state){
   const layout=normalizeSiteLayout(state);
@@ -1311,6 +1330,7 @@ $("layoutColumns")?.addEventListener("input",updateSiteLayoutPreview);
 $("layoutRadius")?.addEventListener("input",updateSiteLayoutPreview);
 $("layoutSpacing")?.addEventListener("input",updateSiteLayoutPreview);
 $("layoutMotion")?.addEventListener("change",updateSiteLayoutPreview);
+$("siteExperience")?.addEventListener("change",updateSiteExperiencePreview);
 $("layoutPreviewButton")?.addEventListener("click",()=>{const state=readSiteLayoutControls();applyLayoutPreview(state);$("layoutEditorStatus").textContent="Preview applied to this browser only. The public website has not changed.";});
 $("layoutDraftButton")?.addEventListener("click",()=>{const state=readSiteLayoutControls();localStorage.setItem(SITE_LAYOUT_DRAFT_KEY,JSON.stringify(state));$("layoutEditorStatus").textContent="Draft saved in this browser. It is not published and is not synced to other devices.";});
 $("layoutResetButton")?.addEventListener("click",()=>{localStorage.removeItem(SITE_LAYOUT_DRAFT_KEY);loadSiteLayoutEditor();$("layoutEditorStatus").textContent="Editor reset to the default layout. Nothing was published.";});
