@@ -1262,7 +1262,7 @@ function normalizeSiteLayout(value={}) {
   const incoming=Array.isArray(value.sections)?value.sections:[];
   const sections=defaults.map(item=>({...item,...(incoming.find(x=>x?.id===item.id)||{})}));
   const extras=incoming.filter(x=>x?.id&&!defaults.some(d=>d.id===x.id));
-  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||18)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full",experience:["classic","sight","salo","cosmos"].includes(value.experience)?value.experience:"classic"};
+  return {sections:[...sections.filter(x=>incoming.some(y=>y?.id===x.id)).sort((x,y)=>incoming.findIndex(z=>z.id===x.id)-incoming.findIndex(z=>z.id===y.id)),...sections.filter(x=>!incoming.some(y=>y?.id===x.id)),...extras],columns:Math.min(4,Math.max(1,Number(value.columns)||3)),radius:Math.min(36,Math.max(0,Number(value.radius)||18)),spacing:Math.min(160,Math.max(40,Number(value.spacing)||88)),motion:["full","subtle","off"].includes(value.motion)?value.motion:"full",experience:["classic","sight","salo","cosmos","tactile","neon","editorial","noir"].includes(value.experience)?value.experience:"classic"};
 }
 function renderSiteSectionControls(){
   const host=$("siteSectionControls");if(!host)return;
@@ -1278,7 +1278,11 @@ const SITE_EXPERIENCES = {
   classic:{label:"Original MAGED",description:"Keeps the existing MAGED presentation and visual rhythm."},
   sight:{label:"Cinematic studio",description:"Full-bleed art direction, dramatic typography, atmospheric image treatment and high-impact featured work."},
   salo:{label:"Editorial motion",description:"Magazine-like layouts, asymmetric project rhythm, refined typography and subtle scroll-led movement."},
-  cosmos:{label:"Immersive gallery",description:"Spatial gallery feel, layered project cards, depth, luminous hover states and exploratory interactions."}
+  cosmos:{label:"Immersive gallery",description:"Spatial gallery feel, layered project cards, depth, luminous hover states and exploratory interactions."},
+  tactile:{label:"Tactile Atelier",description:"A tactile art direction with grain, paper and brushed-metal textures, soft dimensional shadows, sculpted controls and warm editorial type."},
+  neon:{label:"Neon Afterdark",description:"A deep-black cyber identity with electric cyan and ultraviolet light, glowing edges, kinetic hover feedback and technical typography."},
+  editorial:{label:"Editorial Culture",description:"A radically different magazine layout with oversized serif headlines, warm paper tones, asymmetric image compositions and refined typography."},
+  noir:{label:"Noir Cinema",description:"An ultra-dark monochrome experience with oversized cinematic imagery, restrained contrast, film grain and dramatic shadow."}
 };
 function updateSiteExperiencePreview(){
   const select=$("siteExperience");if(!select)return;
@@ -1332,7 +1336,13 @@ $("layoutRadius")?.addEventListener("input",updateSiteLayoutPreview);
 $("layoutSpacing")?.addEventListener("input",updateSiteLayoutPreview);
 $("layoutMotion")?.addEventListener("change",updateSiteLayoutPreview);
 $("siteExperience")?.addEventListener("change",updateSiteExperiencePreview);
-$("layoutPreviewButton")?.addEventListener("click",()=>{const state=readSiteLayoutControls();applyLayoutPreview(state);$("layoutEditorStatus").textContent="Preview applied to this browser only. The public website has not changed.";});
+$("layoutPreviewButton")?.addEventListener("click",()=>{
+  const state=readSiteLayoutControls();
+  localStorage.setItem(SITE_LAYOUT_DRAFT_KEY,JSON.stringify(state));
+  const previewUrl=new URL("/?maged-preview=1",window.location.origin);
+  window.open(previewUrl.href,"_blank","noopener");
+  $("layoutEditorStatus").textContent="Full website preview opened in a new tab. It uses this browser's local draft only; the public site is unchanged.";
+});
 $("layoutDraftButton")?.addEventListener("click",()=>{const state=readSiteLayoutControls();localStorage.setItem(SITE_LAYOUT_DRAFT_KEY,JSON.stringify(state));$("layoutEditorStatus").textContent="Draft saved in this browser. It is not published and is not synced to other devices.";});
 $("layoutResetButton")?.addEventListener("click",()=>{localStorage.removeItem(SITE_LAYOUT_DRAFT_KEY);loadSiteLayoutEditor();$("layoutEditorStatus").textContent="Editor reset to the default layout. Nothing was published.";});
 $("layoutPublishButton")?.addEventListener("click",async()=>{
