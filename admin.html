@@ -115,6 +115,12 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 .theme-preview-card[data-theme="neon"]{background:linear-gradient(130deg,#08070e,#171024);border-color:#75449a;box-shadow:0 0 18px #8b32cc22}
 .theme-preview-card[data-theme="dark"]{background:linear-gradient(130deg,#050607,#1a2029);border-color:#596779}
 .theme-preview-card[data-theme="neon"] strong{font-family:"Orbitron","Cairo",sans-serif}
+.theme-preview-card[data-theme="neon-glass"]{background:linear-gradient(135deg,rgba(24,53,77,.9),rgba(13,16,39,.95));border-color:#62f4ee88;box-shadow:0 16px 36px #000b,0 0 24px #62f4ee33,inset 0 1px #ffffff44;backdrop-filter:blur(20px)}
+.theme-preview-card[data-theme="neon-next"]{background:radial-gradient(circle at 90% 10%,#8a43ff55,transparent 38%),linear-gradient(135deg,#07101f,#071b30);border-color:#48f4ee;box-shadow:0 18px 42px #000c,0 0 28px #48f4ee55,inset 0 1px #ffffff33}
+.theme-preview-card[data-theme="neon-next"] strong{font-family:"Orbitron","Cairo",sans-serif;text-shadow:0 0 16px #48f4ee88}
+.theme-preview-card[data-theme="texture"]{background:repeating-linear-gradient(0deg,#211c16 0 2px,#171411 2px 4px);border-color:#b88a52;box-shadow:0 18px 40px #000c,inset 0 1px #ffe0aa33}
+.theme-preview-card[data-theme="texture"] strong{font-family:"Space Grotesk","Cairo",sans-serif}
+.theme-preview-card[data-theme="glass"]{box-shadow:0 18px 40px #000a,0 0 24px #a9caff33,inset 0 1px #ffffff66}
 @media(max-width:620px){.theme-choice-grid{grid-template-columns:1fr}}
 
 .admin-top-actions{display:flex;align-items:center;gap:14px}.marketing-notice{padding:15px 17px;border-inline-start:3px solid var(--admin-gold);background:#d1ad7010;border-radius:8px;color:#d8cdbb;line-height:1.7;margin:18px 0}.marketing-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 28px}.marketing-recommendations{display:grid;gap:12px;margin:16px 0 28px}.marketing-recommendation{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:start;padding:17px;background:#101010;border:1px solid #302a20;border-radius:12px}.marketing-recommendation .rec-icon{font-size:1.4rem;color:var(--admin-gold)}.marketing-recommendation strong{display:block;color:#f4f0e8;margin-bottom:5px}.marketing-recommendation p{margin:0;color:var(--admin-muted);line-height:1.7}.marketing-campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.marketing-campaign-grid .admin-stat strong{font-size:1rem;color:var(--admin-gold-soft);margin-bottom:8px}.marketing-campaign-grid .admin-stat span{display:block;line-height:1.7}.admin-wrap[dir=rtl] .admin-workspace{grid-template-columns:minmax(0,1fr) 230px}.admin-wrap[dir=rtl] .admin-sidebar{grid-column:2;grid-row:1}.admin-wrap[dir=rtl] .admin-content{grid-column:1;grid-row:1}.admin-wrap[dir=rtl] .admin-nav{text-align:right}.admin-wrap[dir=rtl] .admin-page-head{direction:rtl}.admin-wrap[dir=rtl] .admin-top-actions{direction:rtl}@media(max-width:850px){.admin-wrap[dir=rtl] .admin-workspace{grid-template-columns:1fr}.admin-wrap[dir=rtl] .admin-sidebar,.admin-wrap[dir=rtl] .admin-content{grid-column:1;grid-row:auto}}@media(max-width:620px){.marketing-metrics{grid-template-columns:1fr}.marketing-campaign-grid{grid-template-columns:1fr}.admin-top-actions{width:100%;justify-content:space-between}}
@@ -503,14 +509,13 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 <div class="admin-panel brand-controls-panel">
   <h2>Brand colors</h2>
   <h2>Complete visual themes</h2>
-  <p class="hint">Choose a complete visual identity. Typography, effects, surfaces and motion change together.</p>
+  <p class="hint">Choose one of five visual identities. The original and Neon Cyber Studio are preserved; three new experimental styles are available to test.</p>
   <div class="theme-choice-grid">
-    <label class="theme-choice"><input type="radio" name="siteTheme" value="glass"><span class="theme-swatch theme-glass"></span><strong>Apple Liquid Glass</strong><small>Frosted glass · soft light · clean typography</small></label>
-    <label class="theme-choice"><input type="radio" name="siteTheme" value="luxury"><span class="theme-swatch theme-luxury"></span><strong>Black Luxury</strong><small>Deep black · champagne gold · editorial serif</small></label>
-    <label class="theme-choice"><input type="radio" name="siteTheme" value="retro"><span class="theme-swatch theme-retro"></span><strong>90s Retro</strong><small>Chrome · grain · bold geometric type</small></label>
-    <label class="theme-choice"><input type="radio" name="siteTheme" value="neon"><span class="theme-swatch theme-neon"></span><strong>Neon Dark</strong><small>Deep black · restrained violet and blue glow</small></label>
-     <label class="theme-choice"><input type="radio" name="siteTheme" value="neon-glass"><span class="theme-swatch theme-neon-glass"></span><strong>Neon Glass</strong><small>Liquid glass · electric cyan, aqua and ultraviolet light</small></label>
-    <label class="theme-choice"><input type="radio" name="siteTheme" value="dark"><span class="theme-swatch theme-dark"></span><strong>Pure Dark</strong><small>Graphite black · cool silver · minimal contrast</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="luxury"><span class="theme-swatch theme-luxury"></span><strong>MAGED Base</strong><small>الثيم الأساسي الحالي — محفوظ كما هو</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="neon-glass"><span class="theme-swatch theme-neon-glass"></span><strong>Neon Cyber Studio</strong><small>الثيم الحالي — زجاج سيبراني وإضاءة سماوية وبنفسجية</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="neon-next"><span class="theme-swatch theme-neon-next"></span><strong>Neon Experimental</strong><small>نيون مستقبلي جديد — عمق ثلاثي الأبعاد وحركة GSAP</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="texture"><span class="theme-swatch theme-texture"></span><strong>Textured Studio</strong><small>خامات ملموسة وحبيبات وطبقات وظلال عميقة</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="glass"><span class="theme-swatch theme-glass"></span><strong>Glass Studio</strong><small>زجاج شفاف وانعكاسات وطبقات ضوئية</small></label>
   </div>
   <h3 class="settings-heading">Typography controls — التحكم في الخطوط والنصوص</h3>
   <div class="brand-color-grid type-control-grid">

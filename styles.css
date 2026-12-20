@@ -3201,3 +3201,184 @@ input:not([type=checkbox]):not([type=radio]),textarea,select{
 @media(prefers-reduced-motion:reduce){
   .project-card,.team-card,.review-card,.partner-logo-card,.gold-button{transition:none!important}
 }
+
+
+
+/* MAGED experimental theme set — isolated visual systems.
+   Original MAGED (luxury) and Neon Cyber Studio (neon-glass) remain untouched. */
+
+/* NEON EXPERIMENTAL — hard-surface cyber interface, deep extrusion and luminous edges */
+html[data-theme="neon-next"]{
+  --neon-ink:#050711;--neon-panel:#0b1020;--neon-cyan:#48f4ee;--neon-blue:#4d8dff;--neon-violet:#b14cff;
+  --gold:var(--neon-cyan);--gold-light:#c2fffc;--bg:#050711;--text:#e9f5ff;--heading-text:#ffffff;--muted:#9aacc8;
+  color-scheme:dark;background:#050711;
+}
+html[data-theme="neon-next"] body{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(34,225,230,.16),transparent 32%),
+    radial-gradient(ellipse at 88% 24%,rgba(139,67,255,.18),transparent 34%),
+    radial-gradient(ellipse at 52% 88%,rgba(28,101,255,.12),transparent 42%),
+    linear-gradient(145deg,#040610,#090d1b 52%,#050711);
+}
+html[data-theme="neon-next"] body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;
+  background-image:linear-gradient(rgba(80,230,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(80,230,255,.08) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 82%);
+}
+html[data-theme="neon-next"] .site-header,
+html[data-theme="neon-next"] .work-toolbar,
+html[data-theme="neon-next"] .project-search-wrap,
+html[data-theme="neon-next"] .filter-button,
+html[data-theme="neon-next"] .project-card,
+html[data-theme="neon-next"] .team-card,
+html[data-theme="neon-next"] .review-card,
+html[data-theme="neon-next"] .partner-logo-card,
+html[data-theme="neon-next"] .contact-section,
+html[data-theme="neon-next"] .project-dialog{
+  background:linear-gradient(145deg,rgba(17,28,52,.96),rgba(5,10,24,.96))!important;
+  border:1px solid rgba(72,244,238,.24)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.58),0 7px 22px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.12),inset 0 -1px rgba(72,244,238,.08)!important;
+}
+html[data-theme="neon-next"] .site-header{border-radius:18px!important;box-shadow:0 18px 52px #000a,0 0 28px rgba(72,244,238,.13),inset 0 1px rgba(255,255,255,.16)!important}
+html[data-theme="neon-next"] .hero h1 em,
+html[data-theme="neon-next"] .section-heading h2 em,
+html[data-theme="neon-next"] .about-copy h2 em,
+html[data-theme="neon-next"] .contact-section h2 em{
+  color:var(--neon-cyan);text-shadow:0 0 10px rgba(72,244,238,.75),0 0 28px rgba(77,141,255,.42),0 8px 36px #000;
+}
+html[data-theme="neon-next"] .eyebrow{color:#8efffa;border-color:#48f4ee66;background:#071522;box-shadow:0 8px 24px #0008,0 0 22px #48f4ee16}
+html[data-theme="neon-next"] .gold-button{
+  color:#031013!important;background:linear-gradient(110deg,#48f4ee,#5b9dff 58%,#c26aff)!important;border:1px solid #c4ffff!important;
+  box-shadow:0 12px 30px rgba(25,218,230,.3),0 0 34px rgba(91,120,255,.22),inset 0 1px #fff!important;
+}
+html[data-theme="neon-next"] .gold-button:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(25,218,230,.4),0 0 52px rgba(91,120,255,.3),inset 0 1px #fff!important}
+html[data-theme="neon-next"] .project-card,
+html[data-theme="neon-next"] .team-card,
+html[data-theme="neon-next"] .review-card,
+html[data-theme="neon-next"] .partner-logo-card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+html[data-theme="neon-next"] .project-card:hover,
+html[data-theme="neon-next"] .team-card:hover,
+html[data-theme="neon-next"] .review-card:hover,
+html[data-theme="neon-next"] .partner-logo-card:hover{
+  transform:translateY(-9px) perspective(900px) rotateX(1deg);
+  border-color:#48f4eeaa!important;
+  box-shadow:0 34px 90px #000c,0 0 34px #48f4ee2b,0 0 70px #814cff1b,inset 0 1px #d7ffff55!important;
+}
+html[data-theme="neon-next"] .project-thumb{box-shadow:0 14px 32px #0009,inset 0 1px #ffffff22}
+html[data-theme="neon-next"] .hero-feature-image{filter:drop-shadow(0 30px 55px #000c) drop-shadow(0 0 24px #48f4ee38)}
+html[data-theme="neon-next"] .hero-copy:before{background:radial-gradient(ellipse,rgba(72,244,238,.18),rgba(177,76,255,.1),transparent 70%)}
+html[data-theme="neon-next"] .contact-section{background:radial-gradient(ellipse at 85% 0%,#48f4ee20,transparent 48%),linear-gradient(145deg,#101a30,#060b18)!important}
+html[data-theme="neon-next"] .filter-button.active,
+html[data-theme="neon-next"] .filter-button:hover{color:#baffff;border-color:#48f4ee!important;box-shadow:0 8px 28px #48f4ee25,0 0 20px #48f4ee16}
+html[data-theme="neon-next"] a:focus-visible,
+html[data-theme="neon-next"] button:focus-visible,
+html[data-theme="neon-next"] input:focus-visible{outline:2px solid #48f4ee;outline-offset:4px}
+.theme-swatch.theme-neon-next{background:radial-gradient(circle at 75% 25%,#bd5cff,transparent 34%),linear-gradient(125deg,#050711,#0b3450 58%,#48f4ee);box-shadow:0 8px 22px #000b,0 0 22px #48f4ee45}
+
+/* TEXTURED STUDIO — tactile grain, brushed surfaces and layered dimensional shadows */
+html[data-theme="texture"]{
+  --gold:#e4b66d;--gold-light:#ffe0a3;--bg:#11100f;--text:#eee9df;--heading-text:#fff8ed;--muted:#b4a99a;color-scheme:dark;background:#11100f;
+}
+html[data-theme="texture"] body{
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(190,143,83,.16),transparent 34%),
+    radial-gradient(ellipse at 86% 68%,rgba(102,87,69,.14),transparent 38%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+    linear-gradient(135deg,#171512,#0b0b0b 58%,#17130f);
+}
+html[data-theme="texture"] body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+html[data-theme="texture"] .site-header,
+html[data-theme="texture"] .work-toolbar,
+html[data-theme="texture"] .project-card,
+html[data-theme="texture"] .team-card,
+html[data-theme="texture"] .review-card,
+html[data-theme="texture"] .partner-logo-card,
+html[data-theme="texture"] .contact-section{
+  background:linear-gradient(145deg,rgba(48,43,36,.98),rgba(18,17,15,.99))!important;
+  border:1px solid rgba(218,185,137,.22)!important;
+  box-shadow:0 26px 58px rgba(0,0,0,.58),0 8px 18px rgba(0,0,0,.42),inset 0 1px rgba(255,244,220,.14),inset 0 -2px rgba(0,0,0,.5)!important;
+}
+html[data-theme="texture"] .site-header{border-radius:10px!important}
+html[data-theme="texture"] .eyebrow{color:#f1c98e;border-color:#d8b17b55;background:linear-gradient(120deg,#3b3022,#171512);box-shadow:0 8px 22px #0009,inset 0 1px #fff2}
+html[data-theme="texture"] .hero h1 em,
+html[data-theme="texture"] .section-heading h2 em,
+html[data-theme="texture"] .about-copy h2 em,
+html[data-theme="texture"] .contact-section h2 em{color:#e8bb79;text-shadow:0 5px 22px #000,0 0 18px #d39a4a26}
+html[data-theme="texture"] .gold-button{background:linear-gradient(145deg,#f0ca8d,#a8753d)!important;color:#1b140c!important;border:1px solid #ffe0aa!important;box-shadow:0 15px 32px #000b,0 5px 14px #d49a4a38,inset 0 1px #fff9!important}
+html[data-theme="texture"] .project-card,
+html[data-theme="texture"] .team-card,
+html[data-theme="texture"] .review-card,
+html[data-theme="texture"] .partner-logo-card{transition:transform .35s ease,box-shadow .35s ease}
+html[data-theme="texture"] .project-card:hover,
+html[data-theme="texture"] .team-card:hover,
+html[data-theme="texture"] .review-card:hover,
+html[data-theme="texture"] .partner-logo-card:hover{transform:translateY(-7px);box-shadow:0 36px 78px #000d,0 10px 24px #0009,inset 0 1px #fff3!important;border-color:#e4b66d88!important}
+html[data-theme="texture"] .project-thumb{box-shadow:0 16px 32px #000b,inset 0 1px #fff3}
+html[data-theme="texture"] .work-toolbar{border-radius:14px}
+html[data-theme="texture"] .contact-section{background:radial-gradient(ellipse at 90% 0%,#e4b66d20,transparent 48%),linear-gradient(145deg,#30291f,#11100e)!important}
+.theme-swatch.theme-texture{background:repeating-linear-gradient(135deg,#796047 0 2px,#211a14 2px 7px);box-shadow:inset 0 0 22px #000c,0 8px 22px #0009}
+
+/* GLASS STUDIO — optical depth, reflected highlights and soft luminous shadows */
+html[data-theme="glass"]{
+  --gold:#a9caff;--gold-light:#e1efff;--bg:#08101f;--text:#eef5ff;--heading-text:#fff;--muted:#aabbd4;color-scheme:dark;background:#08101f;
+}
+html[data-theme="glass"] body{
+  background:
+    radial-gradient(ellipse at 16% 8%,rgba(125,169,255,.3),transparent 34%),
+    radial-gradient(ellipse at 86% 24%,rgba(184,143,255,.22),transparent 35%),
+    radial-gradient(ellipse at 48% 90%,rgba(78,214,222,.14),transparent 42%),
+    linear-gradient(145deg,#07101f,#151d37 52%,#080d1d);
+}
+html[data-theme="glass"] body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(rgba(218,234,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(218,234,255,.08) 1px,transparent 1px);
+  background-size:84px 84px;mask-image:linear-gradient(to bottom,#000,transparent 76%);
+}
+html[data-theme="glass"] .site-header,
+html[data-theme="glass"] .work-toolbar,
+html[data-theme="glass"] .project-search-wrap,
+html[data-theme="glass"] .filter-button,
+html[data-theme="glass"] .project-card,
+html[data-theme="glass"] .team-card,
+html[data-theme="glass"] .review-card,
+html[data-theme="glass"] .partner-logo-card,
+html[data-theme="glass"] .contact-section,
+html[data-theme="glass"] .project-dialog{
+  background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(154,185,255,.055) 48%,rgba(255,255,255,.025))!important;
+  border:1px solid rgba(220,235,255,.28)!important;
+  backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);
+  box-shadow:0 28px 72px rgba(0,0,0,.42),0 8px 26px rgba(70,111,180,.2),inset 0 1px rgba(255,255,255,.38),inset 0 -1px rgba(255,255,255,.06)!important;
+}
+html[data-theme="glass"] .site-header{border-radius:999px!important;box-shadow:0 18px 52px #020611a8,0 0 38px #8fbaff2b,inset 0 1px #ffffff66!important}
+html[data-theme="glass"] .eyebrow{color:#dceaff;border-color:#d9eaff55;background:linear-gradient(120deg,#ffffff20,#ffffff08);box-shadow:0 10px 26px #02061166,inset 0 1px #ffffff55}
+html[data-theme="glass"] .hero h1 em,
+html[data-theme="glass"] .section-heading h2 em,
+html[data-theme="glass"] .about-copy h2 em,
+html[data-theme="glass"] .contact-section h2 em{color:#b9d7ff;text-shadow:0 0 18px #9fc9ff75,0 12px 36px #0008}
+html[data-theme="glass"] .gold-button{background:linear-gradient(120deg,rgba(164,201,255,.82),rgba(191,163,255,.76))!important;color:#101a30!important;border:1px solid #ffffffb0!important;box-shadow:0 16px 36px #02061188,0 0 28px #a8c9ff38,inset 0 1px #fff!important}
+html[data-theme="glass"] .project-card,
+html[data-theme="glass"] .team-card,
+html[data-theme="glass"] .review-card,
+html[data-theme="glass"] .partner-logo-card{transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease}
+html[data-theme="glass"] .project-card:hover,
+html[data-theme="glass"] .team-card:hover,
+html[data-theme="glass"] .review-card:hover,
+html[data-theme="glass"] .partner-logo-card:hover{transform:translateY(-8px);border-color:#e6f2ff88!important;box-shadow:0 38px 90px #020611c7,0 0 42px #9dc7ff30,inset 0 1px #ffffff88!important}
+html[data-theme="glass"] .project-thumb{box-shadow:0 18px 38px #02061199,inset 0 1px #ffffff44}
+html[data-theme="glass"] .contact-section{background:radial-gradient(ellipse at 90% 0%,#a9caff32,transparent 52%),linear-gradient(135deg,#ffffff1d,#ffffff05)!important}
+html[data-theme="glass"] .filter-button.active,
+html[data-theme="glass"] .filter-button:hover{border-color:#d6e9ff!important;box-shadow:0 12px 28px #03081788,0 0 24px #a9caff35}
+html[data-theme="glass"] a:focus-visible,
+html[data-theme="glass"] button:focus-visible,
+html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-offset:4px}
+.theme-swatch.theme-glass{background:radial-gradient(circle at 75% 20%,#c8b5ff,transparent 38%),linear-gradient(130deg,#07101f,#31517a 58%,#a9caff);box-shadow:0 8px 22px #0008,0 0 22px #a9caff45}
+
+@media(prefers-reduced-motion:reduce){
+ html[data-theme="neon-next"] *,html[data-theme="texture"] *,html[data-theme="glass"] *,
+ html[data-theme="neon-next"] *:before,html[data-theme="texture"] *:before,html[data-theme="glass"] *:before,
+ html[data-theme="neon-next"] *:after,html[data-theme="texture"] *:after,html[data-theme="glass"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
