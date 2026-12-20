@@ -443,6 +443,12 @@ const socialSvg = {
  youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>',
  tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c.5 3 2.5 5 6 5"/></svg>',
  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>',
+ telegram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Z"/><path d="m10.2 13.8 5.1-5.1"/></svg>',
+ snapchat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 0-4.7 2.2-4.7 5.1 0 1.2.2 2.3-.1 3.3-.3 1-1.4 1.8-2.7 2.2-.6.2-.5 1 .1 1.2l2 .6c.4.1.7.5.8.9.2.8 1 1.3 2 1.1.8-.2 1.7-.1 2.6.8.9-.9 1.8-1 2.6-.8 1 .2 1.8-.3 2-1.1.1-.4.4-.8.8-.9l2-.6c.6-.2.7-1 .1-1.2-1.3-.4-2.4-1.2-2.7-2.2-.3-1-.1-2.1-.1-3.3C16.7 5.2 15 3 12 3Z"/></svg>',
+ pinterest:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-1.5 0-3.1.4-4.5l1.2-5.1s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.3-2.5 3.3-5.4 0-2.2-1.5-3.9-4.2-3.9-3.1 0-5 2.3-5 4.9 0 .9.3 1.8.8 2.3.2.3.3.4.2.7l-.2.9c-.1.3-.3.4-.6.3-1.4-.6-2-2.2-2-4 0-3 2.5-6.6 7.5-6.6 4 0 6.6 2.9 6.6 6.1 0 4.2-2.3 7.4-5.7 7.4-1.1 0-2.1-.6-2.5-1.3l-.7 2.8c-.3 1-.8 2-1.3 2.8A9 9 0 1 0 12 3Z"/></svg>',
+ threads:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4.7 0-7.5-3.2-7.5-8S7.3 4 12 4c3.7 0 6 1.8 6.8 5.1M8.5 10.2c1.2-1.2 3.2-1.5 5.2-.7 2 .8 3.1 2.6 3.1 4.6 0 2.4-1.5 4-3.9 4-2 0-3.4-1.1-3.4-2.8 0-1.5 1.2-2.5 3-2.5 2.1 0 3.7.8 4.8 2.2"/></svg>',
+ twitch:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h17v12l-5 5h-4l-3 2v-2H4V3Z"/><path d="M9 7v5m6-5v5"/></svg>',
+ vimeo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7c-.1 3.1-2.3 7.3-6.6 12.5-2.2 2.7-4.1 4-5.7 4-1 0-1.9-.9-2.6-2.8L3.8 12C3 9.1 2.2 8.5 1 9.7l-1 1.3-.9-1.2C1.8 6.5 4.2 4.6 6.2 4.5c1.6-.2 2.6 1 3.1 3.5l1.4 7.3c.5 2.4 1 3.6 1.7 3.6.5 0 1.3-.8 2.2-2.5.9-1.7 1.4-3 1.5-3.9.1-1.5-.5-2.2-1.8-2.2-.6 0-1.2.1-1.8.4 1.2-4 3.4-5.9 6.6-5.8 2.4.1 3.5 1.7 3.4 4.1Z"/></svg>',
  whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.5 2 4 4.5 5l1.2-1.2 2 1c-.3 1.5-1.4 2.2-2.7 2-3.8-.7-6.5-3.4-7.2-7.2-.2-1.3.5-2.4 2-2.7l1 2Z"/></svg>',
  behance:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7a3 3 0 0 1 0 6H3zm0 6h8a3 3 0 0 1 0 6H3zM15 7h6M14 14h8a4 4 0 0 0-8 0Zm0 0a4 4 0 0 0 8 2"/></svg>',
  website:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
@@ -506,6 +512,43 @@ function setClientTab(tab){
  if(reg)reg.hidden=tab!=="register";if(login)login.hidden=tab!=="login";portalStatus("");
 }
 ["clientPortalOpen","clientFloatingCta"].forEach(id=>document.getElementById(id)?.addEventListener("click",openClientDrawer));
+
+/* Drag the floating client CTA anywhere in the viewport; remember its position. */
+(()=>{
+ const button=document.getElementById("clientFloatingCta");if(!button)return;
+ const storageKey="maged-client-cta-position";
+ let startX=0,startY=0,originX=0,originY=0,moved=false,suppressClick=false;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const place=(x,y)=>{
+  const rect=button.getBoundingClientRect();
+  const left=clamp(x,8,Math.max(8,innerWidth-rect.width-8));
+  const top=clamp(y,8,Math.max(8,innerHeight-rect.height-8));
+  button.style.inset="auto";button.style.right="auto";button.style.bottom="auto";
+  button.style.left=left+"px";button.style.top=top+"px";
+  return {x:left,y:top};
+ };
+ try{const saved=JSON.parse(localStorage.getItem(storageKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){requestAnimationFrame(()=>place(saved.x,saved.y));}}catch{}
+ button.addEventListener("pointerdown",event=>{
+  if(event.button!==0||button.hidden)return;
+  const r=button.getBoundingClientRect();startX=event.clientX;startY=event.clientY;originX=r.left;originY=r.top;moved=false;
+  button.setPointerCapture?.(event.pointerId);
+ });
+ button.addEventListener("pointermove",event=>{
+  if(!button.hasPointerCapture?.(event.pointerId))return;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  if(!moved&&Math.hypot(dx,dy)<5)return;
+  moved=true;button.classList.add("is-dragging");place(originX+dx,originY+dy);
+ });
+ const finish=event=>{
+  if(!button.hasPointerCapture?.(event.pointerId))return;
+  if(moved){const r=button.getBoundingClientRect();try{localStorage.setItem(storageKey,JSON.stringify({x:r.left,y:r.top}));}catch{}suppressClick=true;setTimeout(()=>{suppressClick=false;},350);}
+  button.classList.remove("is-dragging");
+  try{button.releasePointerCapture(event.pointerId);}catch{}
+ };
+ button.addEventListener("pointerup",finish);button.addEventListener("pointercancel",finish);
+ button.addEventListener("click",event=>{if(suppressClick){event.preventDefault();event.stopImmediatePropagation();suppressClick=false;}},true);
+ addEventListener("resize",()=>{if(button.style.left){const r=button.getBoundingClientRect();place(r.left,r.top);}});
+})();
 document.getElementById("clientPortalClose")?.addEventListener("click",closeClientDrawer);
 drawerBackdrop?.addEventListener("click",closeClientDrawer);
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeClientDrawer();});
