@@ -1360,3 +1360,19 @@ html[data-theme="luxury"] .client-offer-panel{background:radial-gradient(ellipse
 .project-share-feedback{display:block;color:var(--gold-light);font-size:.78rem;line-height:1.5;animation:share-feedback-in .22s ease both}
 @keyframes share-feedback-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.project-share-feedback{animation:none}}
+
+/* Project ratings */
+.project-rating{display:grid;gap:13px;margin:24px 0;padding:19px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.project-rating-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.project-rating-summary{margin-top:5px;color:var(--muted);font-size:.8rem}
+.project-rating-average{color:var(--gold-light);font-size:1.05rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.project-rating-stars{display:flex;gap:7px;direction:ltr}
+.project-rating-star{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);color:var(--muted);font-size:1.35rem;cursor:pointer;transition:transform .18s,color .18s,border-color .18s,background .18s}
+.project-rating-star:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);color:var(--gold-light)}
+.project-rating-star.is-selected{color:var(--gold-light);border-color:rgba(198,164,106,.55);background:rgba(198,164,106,.12)}
+.project-rating-star:disabled{cursor:default;opacity:.78}
+.project-rating-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.project-rating-message{color:var(--gold-light);font-size:.78rem}
+.project-rating-submit{padding:9px 15px;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#17130d;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.project-rating-submit:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:560px){.project-rating{padding:15px}.project-rating-footer{align-items:stretch}.project-rating-submit{width:100%}}

@@ -19,7 +19,7 @@ const translations = {
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
     exploreWork:"Explore my work", featuredCta:"EXPLORE FEATURED WORK ↗",
-    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share",
+    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share", rateProject:"Rate this project", submitRating:"Submit rating", ratingThanks:"Thanks for rating!", alreadyRated:"You have already rated this project.", ratingError:"Could not submit your rating. Please try again.", ratingCount:"ratings", noRatings:"No ratings yet",
     heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",
     selectedWork:"SELECTED WORK",
@@ -53,7 +53,7 @@ const translations = {
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
     exploreWork:"استكشف أعمالي", featuredCta:"اكتشف العمل المميز ↗",
-    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة",
+    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة", rateProject:"قيّم هذا المشروع", submitRating:"إرسال التقييم", ratingThanks:"شكراً على تقييمك!", alreadyRated:"لقد قيّمت هذا المشروع من قبل.", ratingError:"تعذر إرسال التقييم. حاول مرة أخرى.", ratingCount:"تقييم", noRatings:"لا توجد تقييمات بعد",
     heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",
     selectedWork:"أعمال مختارة",
@@ -820,6 +820,123 @@ async function copyProjectLink(url) {
   }
 }
 
+
+
+function getRatingVisitorToken() {
+  const storageKey = "maged-rating-visitor-v1";
+  try {
+    let token = localStorage.getItem(storageKey);
+    if (!token) {
+      token = crypto.randomUUID
+        ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, char => {
+            const random = Math.random() * 16 | 0;
+            return (char === "x" ? random : (random & 3 | 8)).toString(16);
+          });
+      localStorage.setItem(storageKey, token);
+    }
+    return token;
+  } catch {
+    return null;
+  }
+}
+
+async function initProjectRating(projectId) {
+  const panel = dialogContent?.querySelector("[data-project-rating]");
+  if (!panel || !supabase) return;
+  const t = localizedTranslations();
+  const visitorToken = getRatingVisitorToken();
+  const message = panel.querySelector("[data-rating-message]");
+  const submit = panel.querySelector("[data-rating-submit]");
+  const stars = [...panel.querySelectorAll("[data-rating-value]")];
+  const savedKey = "maged-rated-project-" + projectId;
+  let selected = 0;
+  let alreadyRated = false;
+
+  const paintStars = value => {
+    stars.forEach(star => {
+      const active = Number(star.dataset.ratingValue) <= value;
+      star.classList.toggle("is-selected", active);
+      star.setAttribute("aria-pressed", String(Number(star.dataset.ratingValue) === value));
+    });
+  };
+
+  const showSummary = async () => {
+    const { data, error } = await supabase.rpc("get_project_rating_summary", {
+      p_project_id: projectId
+    });
+    if (error) {
+      console.warn("Could not load project rating:", error.message);
+      return;
+    }
+    const summary = Array.isArray(data) ? data[0] : data;
+    const count = Number(summary?.rating_count || 0);
+    const average = Number(summary?.average_rating || 0);
+    const averageEl = panel.querySelector("[data-rating-average]");
+    const countEl = panel.querySelector("[data-rating-summary]");
+    if (averageEl) averageEl.textContent = count ? average.toFixed(1) + " / 5 ★" : "—";
+    if (countEl) countEl.textContent = count ? count + " " + t.ratingCount : t.noRatings;
+  };
+
+  const lockRating = () => {
+    alreadyRated = true;
+    stars.forEach(star => { star.disabled = true; });
+    submit.disabled = true;
+    message.textContent = t.alreadyRated;
+  };
+
+  if (!visitorToken) {
+    message.textContent = language === "ar"
+      ? "فعّل التخزين المحلي في المتصفح حتى تتمكن من التقييم."
+      : "Enable browser storage to submit a rating.";
+    stars.forEach(star => { star.disabled = true; });
+    await showSummary();
+    return;
+  }
+
+  if (localStorage.getItem(savedKey) === "1") lockRating();
+
+  stars.forEach(star => star.addEventListener("click", () => {
+    if (alreadyRated) return;
+    selected = Number(star.dataset.ratingValue);
+    paintStars(selected);
+    submit.disabled = false;
+    message.textContent = "";
+  }));
+
+  submit.addEventListener("click", async () => {
+    if (!selected || alreadyRated || submit.disabled) return;
+    submit.disabled = true;
+    stars.forEach(star => { star.disabled = true; });
+    message.textContent = "";
+    const { data, error } = await supabase.rpc("submit_project_rating", {
+      p_project_id: projectId,
+      p_rating: selected,
+      p_voter_token: visitorToken
+    });
+    const result = Array.isArray(data) ? data[0] : data;
+    if (error || !result?.accepted) {
+      if (result?.accepted === false) {
+        try { localStorage.setItem(savedKey, "1"); } catch {}
+        lockRating();
+      } else {
+        stars.forEach(star => { star.disabled = false; });
+        submit.disabled = false;
+        message.textContent = t.ratingError;
+      }
+      await showSummary();
+      return;
+    }
+    try { localStorage.setItem(savedKey, "1"); } catch {}
+    alreadyRated = true;
+    message.textContent = t.ratingThanks;
+    submit.textContent = language === "ar" ? "تم التقييم ✓" : "Rated ✓";
+    await showSummary();
+  });
+
+  await showSummary();
+}
+
 function openProject(id, options = {}) {
   const p = (window.magedProjects || []).find(
     x => String(x.id) === String(id)
@@ -873,6 +990,16 @@ function openProject(id, options = {}) {
       <h2>${escapeHtml(title || "")}</h2>
       <p>${escapeHtml(description || "")}</p>
       ${pdfMarkup}
+      <section class="project-rating" data-project-rating aria-label="${language === "ar" ? "تقييم المشروع" : "Project rating"}">
+        <div class="project-rating-heading">
+          <div><span class="project-share-label">${localizedTranslations().rateProject}</span><div class="project-rating-summary" data-rating-summary>${localizedTranslations().noRatings}</div></div>
+          <div class="project-rating-average" data-rating-average>—</div>
+        </div>
+        <div class="project-rating-stars" role="group" aria-label="${language === "ar" ? "اختر من نجمة إلى خمس نجوم" : "Choose one to five stars"}">
+          ${[1,2,3,4,5].map(value => '<button type="button" class="project-rating-star" data-rating-value="' + value + '" aria-label="' + value + ' stars" aria-pressed="false">★</button>').join("")}
+        </div>
+        <div class="project-rating-footer"><span class="project-rating-message" data-rating-message aria-live="polite"></span><button type="button" class="project-rating-submit" data-rating-submit disabled>${localizedTranslations().submitRating}</button></div>
+      </section>
       <div class="project-share-tools">
         <span class="project-share-label">${localizedTranslations().shareProject}</span>
         <div class="project-share-actions">
@@ -892,6 +1019,7 @@ function openProject(id, options = {}) {
     </div>
   `;
 
+  initProjectRating(p.id);
   const shareUrl = projectShareUrl(p.id);
   const shareText = (title || "MAGED project") + " — MAGED";
   const encodedUrl = encodeURIComponent(shareUrl);
