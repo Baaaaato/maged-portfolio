@@ -214,14 +214,22 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <p class="hint wide">Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.</p>
           <div id="customTextFields" class="wide admin-form"></div>
 
-          <h3 class="settings-heading">Company identity — هوية الشركة</h3>
+          <h3 class="settings-heading">Identity display — طريقة عرض الهوية</h3>
+<p class="hint wide">Choose whether the public website presents the company, the personal profile, or both together. Your saved profiles remain separate.</p>
+<label class="wide">Public identity mode<select id="identityMode"><option value="dual">Company + Personal — الاثنين معاً</option><option value="company">Company only — هوية الشركة فقط</option><option value="personal">Personal only — الهوية الشخصية فقط</option></select></label>
+<h3 class="settings-heading">Company identity — هوية الشركة</h3>
 <p class="hint wide">Edit the company vision, mission and values in Arabic and English. These appear in the public About section when filled.</p>
 <label>Vision (English)<textarea id="visionEn" rows="2"></textarea></label><label>الرؤية (عربي)<textarea id="visionAr" rows="2" dir="rtl"></textarea></label>
 <label>Mission (English)<textarea id="missionEn" rows="2"></textarea></label><label>الرسالة (عربي)<textarea id="missionAr" rows="2" dir="rtl"></textarea></label>
 <label>Values (English)<textarea id="valuesEn" rows="2"></textarea></label><label>القيم (عربي)<textarea id="valuesAr" rows="2" dir="rtl"></textarea></label>
 <h3 class="settings-heading">Domain management — إدارة الدومين</h3>
 <p class="hint wide">Save your preferred domain names here. A real domain switch still requires domain ownership and Cloudflare DNS/custom-domain configuration.</p>
-<label>Primary custom domain<input id="domainPrimary" placeholder="www.yourcompany.com"></label><label>Future / alternate domain<input id="domainAlternate" placeholder="newbrand.com"></label><h3 class="settings-heading">Social media — منصات التواصل</h3>
+<label>Primary custom domain<input id="domainPrimary" placeholder="www.yourcompany.com"></label><label>Future / alternate domain<input id="domainAlternate" placeholder="newbrand.com"></label><h3 class="settings-heading">Personal identity — الهوية الشخصية</h3>
+<p class="hint wide">These details are stored separately from the company profile and appear when Personal or Both modes are selected.</p>
+<label>Personal name (English)<input id="personalNameEn" maxlength="100" placeholder="Your name"></label><label>الاسم الشخصي (عربي)<input id="personalNameAr" maxlength="100" dir="rtl" placeholder="اسمك"></label>
+<label>Professional title (English)<input id="personalTitleEn" maxlength="140" placeholder="Creative Director · Visual Artist"></label><label>المسمى المهني (عربي)<input id="personalTitleAr" maxlength="140" dir="rtl" placeholder="المسمى المهني"></label>
+<label class="wide">Personal bio (English)<textarea id="personalBioEn" rows="3" placeholder="Introduce yourself and what you do."></textarea></label><label class="wide">نبذة شخصية (عربي)<textarea id="personalBioAr" rows="3" dir="rtl" placeholder="اكتب نبذة عنك ومجالك."></textarea></label>
+<h3 class="settings-heading">Social media — منصات التواصل</h3>
           <p class="hint wide">Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.</p>
           <div class="wide social-admin-wrap"><div id="socialLinksEditor" class="social-admin-list"></div><button class="admin-button secondary" type="button" id="addSocialLink">+ Add social link</button></div>
           <h3 class="settings-heading">Client acquisition offer — كن عميلاً</h3>
