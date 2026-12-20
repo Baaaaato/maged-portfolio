@@ -299,6 +299,26 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
         <div id="siteSectionControls" class="site-section-controls"></div>
       </section>
       <section class="site-editor-card">
+        <h2>Visual experience</h2>
+        <p class="hint">Choose a complete art direction inspired by established creative-agency patterns. Each option changes the public homepage presentation while keeping your projects, text, CRM and visitor features.</p>
+        <div class="site-editor-fields">
+          <label>Homepage experience
+            <select id="siteExperience">
+              <option value="classic">Original MAGED — keep current layout</option>
+              <option value="sight">Cinematic studio — Sight-inspired</option>
+              <option value="salo">Editorial motion — Salo-inspired</option>
+              <option value="cosmos">Immersive gallery — Cosmos-inspired</option>
+            </select>
+          </label>
+          <p class="hint" id="siteExperienceDescription">Original MAGED layout with your selected theme.</p>
+        </div>
+        <div class="site-experience-samples" id="siteExperienceSamples">
+          <div class="experience-sample"><span>01 / CINEMATIC</span><strong>Visuals<br>with impact.</strong><i></i></div>
+          <div class="experience-sample"><span>02 / EDITORIAL</span><strong>Stories in<br>motion.</strong><i></i></div>
+          <div class="experience-sample"><span>03 / IMMERSIVE</span><strong>Explore<br>the frame.</strong><i></i></div>
+        </div>
+      </section>
+      <section class="site-editor-card">
         <h2>Layout appearance</h2>
         <div class="site-editor-fields">
           <label>Gallery columns <output id="layoutColumnsValue">3</output><input id="layoutColumns" type="range" min="1" max="4" step="1" value="3"></label>
