@@ -15,6 +15,7 @@ import {
 const translations = {
   en: {
     navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
+    cookieSettings:"Cookie settings", cookieTitle:"Your privacy matters", cookieDescription:"We use essential storage to run this site. With your permission, optional analytics and marketing technologies help us improve your experience.", cookiePrivacy:"Read our privacy policy", cookieAcceptAll:"Accept all", cookieReject:"Reject optional", cookieCustomize:"Customize", cookieEssential:"Essential", cookieEssentialDesc:"Required for security and core site functions.", cookieAlwaysOn:"Always on", cookieAnalytics:"Analytics", cookieAnalyticsDesc:"Help us understand visits and popular content.", cookieMarketing:"Marketing", cookieMarketingDesc:"Allow measurement of marketing campaigns.", cookieSave:"Save my choices",
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
     heroDescription:"I turn ideas into visual experiences through video, motion, design and photography.",
@@ -49,6 +50,7 @@ const translations = {
 
   ar: {
     navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
+    cookieSettings:"إعدادات ملفات الارتباط", cookieTitle:"خصوصيتك تهمنا", cookieDescription:"نستخدم التخزين الضروري لتشغيل الموقع. وبموافقتك، تساعدنا تقنيات التحليلات والتسويق الاختيارية على تحسين تجربتك.", cookiePrivacy:"اطّلع على سياسة الخصوصية", cookieAcceptAll:"قبول الكل", cookieReject:"رفض الاختياري", cookieCustomize:"تخصيص الاختيارات", cookieEssential:"ضرورية", cookieEssentialDesc:"مطلوبة للأمان وتشغيل الوظائف الأساسية للموقع.", cookieAlwaysOn:"مفعّلة دائماً", cookieAnalytics:"التحليلات", cookieAnalyticsDesc:"تساعدنا على فهم الزيارات والمحتوى الأكثر مشاهدة.", cookieMarketing:"التسويق", cookieMarketingDesc:"تسمح بقياس أداء الحملات التسويقية.", cookieSave:"حفظ اختياراتي",
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
     heroDescription:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
@@ -1241,6 +1243,51 @@ async function loadProjects() {
     if (target) openProject(target.id, { updateUrl: false });
   }
 }
+
+/* =========================
+   COOKIE CONSENT & PREFERENCES
+========================= */
+const COOKIE_CONSENT_KEY = "maged-cookie-consent-v1";
+const cookieConsentPanel = document.getElementById("cookieConsent");
+const cookiePreferencesPanel = document.getElementById("cookiePreferences");
+
+function readCookieConsent() {
+  try { return JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY) || "null"); }
+  catch { return null; }
+}
+function saveCookieConsent(analytics, marketing) {
+  const choice = { essential: true, analytics: Boolean(analytics), marketing: Boolean(marketing), updatedAt: new Date().toISOString(), version: 1 };
+  try { localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(choice)); } catch (error) { console.warn("Could not save cookie preferences:", error); }
+  if (cookieConsentPanel) cookieConsentPanel.hidden = true;
+  if (cookiePreferencesPanel) cookiePreferencesPanel.hidden = true;
+  document.dispatchEvent(new CustomEvent("maged:consentchange", { detail: choice }));
+  return choice;
+}
+function openCookieSettings() {
+  if (!cookieConsentPanel) return;
+  const current = readCookieConsent();
+  const analytics = document.getElementById("cookieAnalytics");
+  const marketing = document.getElementById("cookieMarketing");
+  if (analytics) analytics.checked = Boolean(current?.analytics);
+  if (marketing) marketing.checked = Boolean(current?.marketing);
+  cookiePreferencesPanel.hidden = false;
+  cookieConsentPanel.hidden = false;
+}
+document.getElementById("cookieAcceptAll")?.addEventListener("click", () => saveCookieConsent(true, true));
+document.getElementById("cookieRejectOptional")?.addEventListener("click", () => saveCookieConsent(false, false));
+document.getElementById("cookieCustomizeOpen")?.addEventListener("click", () => {
+  const current = readCookieConsent();
+  const analytics = document.getElementById("cookieAnalytics");
+  const marketing = document.getElementById("cookieMarketing");
+  if (analytics) analytics.checked = Boolean(current?.analytics);
+  if (marketing) marketing.checked = Boolean(current?.marketing);
+  cookiePreferencesPanel.hidden = false;
+});
+document.getElementById("cookieSaveChoices")?.addEventListener("click", () => {
+  saveCookieConsent(document.getElementById("cookieAnalytics")?.checked, document.getElementById("cookieMarketing")?.checked);
+});
+document.getElementById("cookieSettingsOpen")?.addEventListener("click", openCookieSettings);
+if (!readCookieConsent() && cookieConsentPanel) cookieConsentPanel.hidden = false;
 
 /* =========================
    INITIALIZE WEBSITE
