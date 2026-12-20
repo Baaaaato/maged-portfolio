@@ -59,3 +59,20 @@ The current admin uploader stores files in the Supabase bucket named `maged-medi
 - Public visitors can only read published projects. Only user IDs inserted into `admin_users` can manage content.
 - Never put a Supabase `service_role` secret in `config.js`, GitHub, or any browser-side file.
 - Free-plan limits and provider terms can change. Large video files are better hosted on a video platform; store links in the project database.
+
+
+## Step 5 — Enable client sign-in with Google and Facebook
+
+The website already uses Supabase Auth for email/password. Social sign-in also uses Supabase OAuth, but each provider must be enabled with credentials from its developer console.
+
+1. In Supabase, open **Authentication → URL Configuration**.
+2. Set **Site URL** to your deployed website origin:
+   `https://maged-portfolio.baaaaato.workers.dev`
+3. Add the exact redirect URL below to **Redirect URLs**:
+   `https://maged-portfolio.baaaaato.workers.dev/`
+   If you later use a custom domain, add its root URL too. The website sends visitors back to the current page origin/path.
+4. Open **Authentication → Providers → Google**. Enable Google, then enter the Google OAuth Client ID and Client Secret created in Google Cloud Console. In Google Cloud, configure the authorized redirect URI shown by the Supabase provider setup page (the Supabase callback URL, not the website URL).
+5. Open **Authentication → Providers → Facebook**. Enable Facebook, then enter the Facebook App ID and App Secret from Meta for Developers. In the Facebook Login product settings, add the Supabase callback URL shown in the Supabase provider setup page as the Valid OAuth Redirect URI.
+6. Save both providers and test each button in a private/incognito browser window.
+
+**Important:** Google Client Secret and Facebook App Secret belong only in the Supabase dashboard. Never put them in `config.js`, browser JavaScript, GitHub, or messages. The public website code cannot activate provider accounts by itself; valid provider credentials and matching callback/redirect allowlists are required.
