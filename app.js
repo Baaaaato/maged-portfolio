@@ -335,6 +335,7 @@ function renderMarketingCatalog() {
   const features = item ? catalogFeatures(item["features_" + (language === "ar" ? "ar" : "en")] || item.features_en || item.features_ar) : [];
   const back = language === "ar" ? "العودة للموقع" : "Back to website";
   const action = catalogText(item,"cta") || (language === "ar" ? (isService ? "اطلب الخدمة" : "استفسر عن المنتج") : (isService ? "Request this service" : "Enquire about this product"));
+  const ctaUrl = item ? safeHttpsUrl(item.cta_url || "") : "";
   detailView.innerHTML = '<a class="catalog-back-link" href="/">' + back + ' ←</a>' +
     '<div class="catalog-detail-layout"><div class="catalog-detail-visual">' + (image ? '<img src="' + escapeAttr(image) + '" alt="' + escapeAttr(title) + '">' : '<span>M.</span>') + '</div>' +
     '<div class="catalog-detail-copy"><p class="eyebrow">' + (isService ? (language === "ar" ? "تفاصيل الخدمة" : "SERVICE DETAILS") : (language === "ar" ? "تفاصيل المنتج" : "PRODUCT DETAILS")) + '</p>' +
@@ -342,7 +343,7 @@ function renderMarketingCatalog() {
     (price ? '<p class="catalog-detail-price">' + escapeHtml(price) + '</p>' : '') +
     (description ? '<div class="catalog-detail-description">' + escapeHtml(description).replace(/\n/g,"<br>") + '</div>' : '') +
     (features.length ? '<div class="catalog-detail-features"><h2>' + (language === "ar" ? "المميزات والتفاصيل" : "Highlights & features") + '</h2><ul>' + features.map(feature => '<li>' + escapeHtml(feature) + '</li>').join("") + '</ul></div>' : '') +
-    '<button class="gold-button catalog-inquiry-button" type="button" data-catalog-inquiry="' + escapeAttr(item?.slug || "") + '" data-catalog-type="' + type + '">' + escapeHtml(action) + ' ↗</button></div></div>';
+    (ctaUrl ? '<a class="gold-button catalog-inquiry-button" href="' + escapeAttr(ctaUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(action) + ' ↗</a>' : '<button class="gold-button catalog-inquiry-button" type="button" data-catalog-inquiry="' + escapeAttr(item?.slug || "") + '" data-catalog-type="' + type + '">' + escapeHtml(action) + ' ↗</button>') + '</div></div>';
   detailView.hidden = false;
   document.querySelectorAll("main > section").forEach(node => { if (node !== detailView) node.hidden = true; });
   document.title = title + " — " + (websiteSettings.site_name || "MAGED");
