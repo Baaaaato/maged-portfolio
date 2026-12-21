@@ -1254,7 +1254,7 @@ async function loadClientRequests(){
   let profiles=[];
   if(userIds.length){
    const {data,error:profileError}=await supabase.from("client_profiles").select("user_id,full_name,email,phone").in("user_id",userIds);
-   if(profileError)throw profileError;profiles=profiles||[];
+   if(profileError)throw profileError;profiles=data||[];
   }
   renderAdminClientRequests(requests||[],profiles);
   status("clientRequestsStatus",(requests||[]).length+(adminLanguage==="ar"?" طلب محفوظ":" saved requests."));
