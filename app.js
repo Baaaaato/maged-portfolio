@@ -631,14 +631,10 @@ function setClientView(view){
  document.querySelectorAll(".client-view-panel").forEach(panel=>panel.hidden=panel.dataset.clientPanel!==view);
 }
 function renderClientRequests(requests){
- const list=document.getElementById("clientRequestsList"),count=document.getElementById("clientRequestCount");
- if(!list)return;
- if(count)count.textContent=String(requests.length);
- if(!requests.length){list.innerHTML='<div class="client-empty-state"><span>✦</span><p>'+clientLabel("لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.","No requests yet. Start by submitting your first project.")+'</p></div>';return;}
- list.innerHTML=requests.map(item=>{
-  const date=item.created_at?new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{dateStyle:"medium"}).format(new Date(item.created_at)):"";
-  return '<article class="client-request-item"><div class="client-request-top"><span class="client-request-service">'+escapeHtml(item.service||"")+'</span><span class="client-request-status status-'+escapeAttr(item.status||"new")+'">'+escapeHtml(clientStatusLabel(item.status))+'</span></div><h4>'+escapeHtml(item.title||"")+'</h4><p>'+escapeHtml(item.details||"")+'</p>'+(item.admin_note?'<div class="client-request-admin-message"><strong>'+clientLabel("تحديث من الإدارة","Update from the team")+'</strong><p>'+escapeHtml(item.admin_note)+'</p><small>'+clientLabel("آخر تحديث: ","Last updated: ")+escapeHtml(item.updated_at?new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{dateStyle:"medium",timeStyle:"short"}).format(new Date(item.updated_at)):"")+'</small></div>':'')+'<small>'+escapeHtml(date)+'</small></article>';
- }).join("");
+ const list=document.getElementById("clientRequestsList"),count=document.getElementById("clientRequestCount");if(!list)return;if(count)count.textContent=String(requests.length);
+ if(!requests.length){list.textContent=clientLabel("لا توجد طلبات بعد","No requests yet");return;}
+ list.innerHTML=requests.map(item=>{const fs=(item._signed||[]).map(v=>'<a href="'+escapeAttr(v.url)+'" target="_blank" rel="noopener">'+escapeHtml(v.name)+' ↓</a>').join(""),ls=(item.delivery_links||[]).map(v=>'<a href="'+escapeAttr(v)+'" target="_blank" rel="noopener">'+escapeHtml(v)+' ↗</a>').join(""),delivery=item.status==="completed"&&(item.delivery_message||fs||ls)?'<section class="client-request-delivery"><h4>'+clientLabel("تم تسليم مشروعك","Project delivered")+'</h4><p>'+escapeHtml(item.delivery_message||"")+'</p>'+fs+ls+'</section>':"";
+ return '<article class="client-request-item"><h4>'+escapeHtml(item.title||"")+'</h4><span class="client-request-status status-'+escapeAttr(item.status||"new")+'">'+escapeHtml(clientStatusLabel(item.status))+'</span><p>'+escapeHtml(item.details||"")+'</p>'+(item.admin_note?'<p>'+escapeHtml(item.admin_note)+'</p>':'')+delivery+'</article>';}).join("");
 }
 async function loadClientDashboard(session){
  if(!session||!supabase)return;
@@ -664,7 +660,8 @@ async function loadClientDashboard(session){
  if(phoneInput)phoneInput.value=currentProfile.phone||meta.phone||"";
  if(companyInput)companyInput.value=currentProfile.company||"";
  const {data:requests,error:requestError}=await supabase.from("client_requests").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
- if(requestError){portalStatus(clientLabel("تعذر تحميل الطلبات. تأكد من تحديث قاعدة البيانات.","Could not load requests. Check the database migration."),true);return;}
+ if(requestError){portalStatus(requestError.message,true);return;}
+ for(const r of requests||[]){r._signed=[];if(r.status==="completed")for(const file of r.delivery_files||[]){const {data,error}=await supabase.storage.from("client-deliveries").createSignedUrl(file.path,3600);if(!error&&data?.signedUrl)r._signed.push({name:file.name,url:data.signedUrl});}}
  renderClientRequests(requests||[]);
  const total=document.getElementById("clientRequestCountOverview");if(total)total.textContent=String((requests||[]).length);
  const latest=document.getElementById("clientLatestRequest");if(latest)latest.textContent=requests?.[0]?.title||clientLabel("لا توجد طلبات بعد","No requests yet");const latestStatus=document.getElementById("clientLatestStatus");if(latestStatus){const status=requests?.[0]?.status||"";latestStatus.textContent=status?clientStatusLabel(status):clientLabel("لا توجد حالة بعد","No status yet");latestStatus.className="client-request-status client-latest-status"+(status?" status-"+status:"");latestStatus.hidden=!status;}
