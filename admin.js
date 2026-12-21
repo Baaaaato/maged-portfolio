@@ -163,7 +163,7 @@ function renderPdfList(urls = []) {
   const safeUrls = Array.isArray(urls) ? urls.filter(url => typeof url === "string" && /^https:\/\//i.test(url)) : [];
   $("pdfUrls").value = JSON.stringify(safeUrls);
   host.innerHTML = safeUrls.length
-    ? safeUrls.map((url, index) => `<div class="admin-row"><span>PDF ${index + 1}: ${safe(url.split("/").pop().split("?")[0])}</span><button class="admin-button danger" type="button" data-remove-pdf="${index}">Remove</button></div>`).join("")
+    ? safeUrls.map((url, index) => `<div class="admin-row"><span>Attachment ${index + 1}: ${safe(decodeURIComponent(url.split("/").pop().split("?")[0]))}</span><button class="admin-button danger" type="button" data-remove-pdf="${index}">Remove</button></div>`).join("")
     : '<p class="hint">No PDF attachments yet.</p>';
   host.querySelectorAll("[data-remove-pdf]").forEach(button => {
     button.addEventListener("click", () => {
@@ -176,13 +176,7 @@ function renderPdfList(urls = []) {
 
 $("pdfFiles")?.addEventListener("change", () => {
   const files = Array.from($("pdfFiles").files || []);
-  const invalid = files.find(file => file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf"));
-  if (invalid) {
-    status("pdfUploadStatus", "Please select PDF files only.", true);
-    $("pdfFiles").value = "";
-    return;
-  }
-  status("pdfUploadStatus", files.length ? `${files.length} PDF file(s) selected. Save the project to upload.` : "");
+  status("pdfUploadStatus", files.length ? `${files.length} attachment(s) selected. Save the project to upload.` : "");
 }
 );
 const loginPanel = $("loginPanel");
@@ -811,12 +805,9 @@ $("projectForm").addEventListener("submit", async event => {
       $("coverUrl").value = coverUrl;
     }
 
-    for (const pdfFile of pdfFiles) {
-      if (pdfFile.type !== "application/pdf" && !pdfFile.name.toLowerCase().endsWith(".pdf")) {
-        throw new Error("Only PDF attachments are allowed.");
-      }
-      const uploadedPdf = await uploadFile(pdfFile, "pdfProgress", "pdfUploadStatus");
-      if (uploadedPdf) pdfUrls.push(uploadedPdf);
+    for (const attachmentFile of pdfFiles) {
+      const uploadedAttachment = await uploadFile(attachmentFile, "pdfProgress", "pdfUploadStatus");
+      if (uploadedAttachment) pdfUrls.push(uploadedAttachment);
     }
 
     const id = $("projectId").value;

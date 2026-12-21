@@ -1281,9 +1281,10 @@ function openProject(id, options = {}) {
     ? p.pdf_urls.filter(url => safeHttpsUrl(url))
     : [];
   const pdfMarkup = pdfUrls.length
-    ? `<div class="project-pdf-list"><h3>${language === "ar" ? "ملفات المشروع" : "Project files"}</h3><ul>${pdfUrls.map((url, index) => {
-        const fileName = decodeURIComponent((url.split("/").pop() || "").split("?")[0]);
-        return `<li><a href="${escapeAttr(url)}" target="_blank" rel="noopener" download>${escapeHtml(fileName || (language === "ar" ? `ملف PDF ${index + 1}` : `PDF file ${index + 1}`))}</a></li>`;
+    ? `<div class="project-pdf-list"><h3>${language === "ar" ? "مرفقات المشروع" : "Project attachments"}</h3><ul>${pdfUrls.map((url, index) => {
+        let fileName = url.split("/").pop()?.split("?")[0] || "";
+        try { fileName = decodeURIComponent(fileName); } catch {}
+        return `<li><a href="${escapeAttr(url)}" target="_blank" rel="noopener" download>${escapeHtml(fileName || (language === "ar" ? `ملف ${index + 1}` : `File ${index + 1}`))}</a></li>`;
       }).join("")}</ul></div>`
     : "";
 
