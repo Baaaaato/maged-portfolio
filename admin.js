@@ -1240,7 +1240,7 @@ function renderAdminClientRequests(requests,profiles=[]){
  host.innerHTML=requests.map(item=>{
   const profile=profileMap.get(item.user_id)||{},statusValue=item.status||"new";
   const options=["new","reviewing","in_progress","completed","cancelled"].map(value=>'<option value="'+value+'" '+(statusValue===value?"selected":"")+'>'+clientRequestStatusLabel(value)+'</option>').join("");
-  return '<article class="client-request-admin-card" data-request-id="'+safe(item.id)+'"><div class="client-request-admin-head"><div><strong>'+safe(item.title||"Project request")+'</strong><div class="client-request-admin-meta"><span>'+safe(profile.full_name||"Client")+'</span><span>'+""+'</span><span>'+safe(profile.phone||"")+'</span><span>'+new Date(item.created_at).toLocaleString()+'</span></div></div><span class="client-request-status status-'+safe(statusValue)+'">'+clientRequestStatusLabel(statusValue)+'</span></div><div class="client-request-admin-meta"><span>'+safe(serviceNames[item.service]||item.service||"—")+'</span><span>'+safe(item.budget||"—")+'</span></div><div class="client-request-admin-details">'+safe(item.details||"")+'</div><div class="client-request-admin-controls"><label>'+(adminLanguage==="ar"?"حالة الطلب":"Request status")+' <select data-request-status="'+safe(item.id)+'">'+options+'</select></label><span class="hint" data-request-save-state="'+safe(item.id)+'"></span></div></article>';
+  return '<article class="client-request-admin-card" data-request-id="'+safe(item.id)+'"><div class="client-request-admin-head"><div><strong>'+safe(item.title||"Project request")+'</strong><div class="client-request-admin-meta"><span>'+safe(profile.full_name||"Client")+'</span><span>'+""+'</span><span>'+safe(profile.phone||"")+'</span><span>'+new Date(item.created_at).toLocaleString()+'</span></div></div><span class="client-request-status status-'+safe(statusValue)+'">'+clientRequestStatusLabel(statusValue)+'</span></div><div class="client-request-admin-meta"><span>'+safe(serviceNames[item.service]||item.service||"—")+'</span><span>'+safe(item.budget||"—")+'</span></div><div class="client-request-admin-details">'+safe(item.details||"")+'</div><div class="client-request-admin-note"><label>'+(adminLanguage==="ar"?"ملاحظة للعميل":"Note to client")+'<textarea data-request-note="'+safe(item.id)+'" rows="3" placeholder="'+(adminLanguage==="ar"?"اكتب تحديثاً يراه العميل…":"Write an update visible to the client…")+'">'+safe(item.admin_note||"")+'</textarea></label><button type="button" class="admin-button secondary" data-request-note-save="'+safe(item.id)+'">'+(adminLanguage==="ar"?"حفظ الملاحظة":"Save note")+'</button><span class="hint" data-request-note-state="'+safe(item.id)+'"></span></div><div class="client-request-admin-controls"><label>'+(adminLanguage==="ar"?"حالة الطلب":"Request status")+' <select data-request-status="'+safe(item.id)+'">'+options+'</select></label><span class="hint" data-request-save-state="'+safe(item.id)+'"></span></div></article>';
  }).join("");
 }
 async function loadClientRequests(){
@@ -1248,7 +1248,7 @@ async function loadClientRequests(){
  host.textContent=adminLanguage==="ar"?"جارٍ تحميل طلبات العملاء…":"Loading client requests…";
  status("clientRequestsStatus","");
  try{
-  const {data:requests,error}=await supabase.from("client_requests").select("id,user_id,title,service,details,budget,status,created_at,updated_at").order("created_at",{ascending:false});
+  const {data:requests,error}=await supabase.from("client_requests").select("id,user_id,title,service,details,budget,status,admin_note,created_at,updated_at").order("created_at",{ascending:false});
   if(error)throw error;
   const userIds=[...new Set((requests||[]).map(item=>item.user_id).filter(Boolean))];
   let profiles=[];
@@ -1263,6 +1263,18 @@ async function loadClientRequests(){
   status("clientRequestsStatus",error.message||"Could not load client requests.",true);
  }
 }
+$("clientRequestsList")?.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-request-note-save]");if(!button)return;
+ const id=button.dataset.requestNoteSave,card=button.closest("[data-request-id]"),field=card?.querySelector("[data-request-note]"),state=card?.querySelector("[data-request-note-state]");
+ if(!field)return;
+ button.disabled=true;if(state)state.textContent=adminLanguage==="ar"?"جارٍ الحفظ…":"Saving…";
+ try{
+  const {error}=await supabase.from("client_requests").update({admin_note:field.value.trim(),updated_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw error;
+  if(state)state.textContent=adminLanguage==="ar"?"تم حفظ الملاحظة":"Note saved";
+ }catch(error){if(state)state.textContent=error.message||"Could not save note.";}
+ finally{button.disabled=false;}
+});
 $("clientRequestsList")?.addEventListener("change",async event=>{
  const select=event.target.closest("[data-request-status]");if(!select)return;
  const id=select.dataset.requestStatus,nextStatus=select.value,card=select.closest("[data-request-id]"),state=card?.querySelector("[data-request-save-state]");
