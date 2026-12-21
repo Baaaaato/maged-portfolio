@@ -192,3 +192,47 @@ using (bucket_id = 'maged-media' and exists (
 -- 2) Copy the user's UUID.
 -- 3) Run separately, replacing the placeholder:
 -- insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
+
+
+-- Client portal: private customer profiles and project requests.
+create table if not exists public.client_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null default '',
+  phone text not null default '',
+  company text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.client_profiles enable row level security;
+drop policy if exists "Clients can read own profile" on public.client_profiles;
+create policy "Clients can read own profile" on public.client_profiles for select to authenticated using (user_id = auth.uid());
+drop policy if exists "Clients can create own profile" on public.client_profiles;
+create policy "Clients can create own profile" on public.client_profiles for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "Clients can update own profile" on public.client_profiles;
+create policy "Clients can update own profile" on public.client_profiles for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "Admins can read client profiles" on public.client_profiles;
+create policy "Admins can read client profiles" on public.client_profiles for select to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+grant select, insert, update on public.client_profiles to authenticated;
+
+create table if not exists public.client_requests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  title text not null,
+  service text not null default 'other',
+  details text not null default '',
+  budget text not null default 'flexible',
+  status text not null default 'new' check (status in ('new','reviewing','in_progress','completed','cancelled')),
+  admin_note text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.client_requests enable row level security;
+drop policy if exists "Clients can submit own requests" on public.client_requests;
+create policy "Clients can submit own requests" on public.client_requests for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "Clients can view own requests" on public.client_requests;
+create policy "Clients can view own requests" on public.client_requests for select to authenticated using (user_id = auth.uid());
+drop policy if exists "Admins can view all client requests" on public.client_requests;
+create policy "Admins can view all client requests" on public.client_requests for select to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+drop policy if exists "Admins can update client requests" on public.client_requests;
+create policy "Admins can update client requests" on public.client_requests for update to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid())) with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+grant select, insert, update on public.client_requests to authenticated;
