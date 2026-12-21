@@ -676,17 +676,20 @@ function syncClientAuthUI(session){
  const accountText=document.getElementById("clientPortalAccountText");
  activeClientSession=session||null;
  if(session){
-  if(register)register.hidden=true;if(login)login.hidden=true;if(account)account.hidden=false;if(social)social.hidden=true;if(tabs)tabs.hidden=true;
+  if(register)register.hidden=true;
+  if(login)login.hidden=true;
+  if(account)account.hidden=false;
+  if(social)social.hidden=true;
+  if(tabs)tabs.hidden=true;
   if(accountText)accountText.textContent=session.user.email||session.user.user_metadata?.full_name||session.user.user_metadata?.name||"Signed in";
   window.setTimeout(()=>loadClientDashboard(session).catch(error=>portalStatus(error.message,true)),0);
  }else{
-  if(account)account.hidden=true;if(social)social.hidden=false;if(tabs)tabs.hidden=false;
-  if(register&&login){register.hidden=false;login.hidden=true;}
-  const dashboard=document.getElementById("clientDashboard");if(dashboard)dashboard.hidden=true;
- }
-}else{
   if(account)account.hidden=true;
+  if(social)social.hidden=false;
+  if(tabs)tabs.hidden=false;
   if(register&&login){register.hidden=false;login.hidden=true;}
+  const dashboard=document.getElementById("clientDashboard");
+  if(dashboard)dashboard.hidden=true;
  }
 }
 supabase?.auth.onAuthStateChange((event,session)=>{
