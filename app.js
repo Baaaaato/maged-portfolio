@@ -100,7 +100,7 @@ let featuredIndex = 0;
 let featuredTimer = null;
 async function sendRoyaEmailNotification(eventName, requestId, accessToken) {
   if (!requestId || !accessToken) return { success: false, skipped: true };
-  const response = await fetch("/api/email", {
+  const response = await fetch("https://roya.baaaaato.workers.dev/api/email", {
     method: "POST",
     headers: {
       "content-type": "application/json",
