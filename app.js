@@ -255,8 +255,8 @@ function applyWebsiteSettings() {
   renderPartners();
   renderTeam();
   renderReviews();
-  renderMarketingCatalog();
   applySiteName(websiteSettings.site_name || "MAGED");
+  renderMarketingCatalog();
 }
 
 
@@ -391,6 +391,7 @@ function applySiteLayout() {
   if(!layout||!Array.isArray(layout.sections))return;
   const defaults=["hero","work","services","products","about","partners","team","reviews","contact"];
   const sections=layout.sections.filter(item=>item&&defaults.includes(item.id));
+  ["services","products"].forEach(id=>{if(!sections.some(item=>item.id===id)){const aboutIndex=sections.findIndex(item=>item.id==="about");sections.splice(aboutIndex<0?sections.length:aboutIndex,0,{id,visible:true});}});
   const main=document.querySelector("main");
   if(main){
     sections.forEach(item=>{const node=document.getElementById(item.id)||(item.id==="hero"?document.querySelector(".hero"):null);if(node&&node.parentElement===main)main.appendChild(node);});
