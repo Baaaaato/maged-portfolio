@@ -3384,3 +3384,51 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
  html[data-theme="neon-next"] *:before,html[data-theme="texture"] *:before,html[data-theme="glass"] *:before,
  html[data-theme="neon-next"] *:after,html[data-theme="texture"] *:after,html[data-theme="glass"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* MAGED client portal dashboard */
+.client-account-heading{display:flex;align-items:center;gap:14px;padding:8px 0 20px}
+.client-avatar-wrap{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--gold),rgba(255,255,255,.1));color:#17130c;font-size:1.4rem;box-shadow:0 10px 28px #0006,inset 0 1px #fff8}
+.client-avatar-wrap img{width:100%;height:100%;object-fit:cover}
+.client-avatar-wrap img:not([hidden]) + span{display:none}
+.client-account-heading small{display:block;color:var(--gold-light);font-size:.72rem}
+.client-account-heading h3{margin:3px 0;font-size:1.12rem;color:var(--heading-text)}
+.client-account-heading p{margin:0;color:var(--muted);font-size:.76rem;overflow-wrap:anywhere}
+.client-dashboard{border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.client-dashboard-heading{display:flex;justify-content:space-between;align-items:center;color:var(--heading-text);font-weight:700;margin-bottom:14px}
+.client-dashboard-heading strong{font-size:.75rem;color:var(--gold-light);padding:5px 10px;border-radius:99px;background:rgba(198,164,106,.13)}
+.client-dashboard-nav{display:flex;gap:6px;overflow-x:auto;padding:3px 0 12px;margin-bottom:14px;scrollbar-width:thin}
+.client-dashboard-nav button{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.035);color:var(--muted);font:inherit;font-size:.75rem;cursor:pointer}
+.client-dashboard-nav button.active{background:rgba(198,164,106,.17);border-color:var(--gold);color:var(--gold-light);box-shadow:0 6px 20px #0004}
+.client-view-panel h3{font-size:1.08rem;margin:8px 0 16px;color:var(--heading-text)}
+.client-welcome-card{padding:19px;border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(198,164,106,.25),transparent 60%),linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:0 18px 36px #0005,inset 0 1px #fff2}
+.client-welcome-card span{font-size:.62rem;letter-spacing:.14em;color:var(--gold-light)}
+.client-welcome-card h3{font-size:1.4rem;margin:12px 0 4px}
+.client-welcome-card p{margin:0;color:var(--muted);font-size:.8rem}
+.client-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.client-stat-grid>div{min-width:0;padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+.client-stat-grid small{display:block;color:var(--muted);font-size:.68rem;margin-bottom:7px}
+.client-stat-grid strong{display:block;color:var(--heading-text);font-size:1.12rem;overflow-wrap:anywhere}
+.client-dashboard-primary{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid var(--gold);border-radius:13px;background:linear-gradient(120deg,var(--gold),var(--gold-light));color:#15120d;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 12px 28px #0005,inset 0 1px #fff9}
+.client-dashboard-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px #0007}
+.client-dashboard-form{display:grid;gap:12px}
+.client-dashboard-form label{display:grid;gap:6px;color:var(--muted);font-size:.78rem}
+.client-dashboard-form input,.client-dashboard-form select,.client-dashboard-form textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(0,0,0,.24);color:var(--text);font:inherit;font-size:.86rem}
+.client-dashboard-form select option{background:#17191d;color:#fff}
+.client-dashboard-form textarea{resize:vertical;line-height:1.7}
+.client-dashboard-form input:disabled{opacity:.65}
+.client-requests-list{display:grid;gap:10px}
+.client-request-item{padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 10px 24px #0003}
+.client-request-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.client-request-service{font-size:.68rem;color:var(--gold-light);text-transform:uppercase;letter-spacing:.08em}
+.client-request-status{font-size:.65rem;padding:4px 8px;border-radius:99px;background:rgba(198,164,106,.14);color:var(--gold-light)}
+.client-request-status.status-completed{background:rgba(55,190,130,.14);color:#8ee2b8}
+.client-request-status.status-cancelled{background:rgba(255,100,100,.12);color:#ffaaa4}
+.client-request-item h4{font-size:.95rem;margin:10px 0 5px;color:var(--heading-text)}
+.client-request-item p{font-size:.78rem;line-height:1.7;color:var(--muted);margin:0 0 8px;white-space:pre-wrap}
+.client-request-item small{font-size:.68rem;color:var(--muted)}
+.client-empty-state{text-align:center;padding:24px 12px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.client-empty-state span{font-size:1.5rem;color:var(--gold-light)}
+.client-empty-state p{font-size:.82rem;line-height:1.7}
+.client-account-footer{display:flex;justify-content:flex-end;padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+.client-portal-account{padding:18px!important}
+@media(max-width:520px){.client-dashboard-nav button{padding:8px 10px;font-size:.7rem}.client-account-heading h3{font-size:1rem}.client-stat-grid{gap:8px}}
