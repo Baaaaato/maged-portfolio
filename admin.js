@@ -1470,7 +1470,7 @@ function renderCatalogManager(value) {
     $(type==="services"?"catalogServicesEnabled":"catalogProductsEnabled").checked=config.enabled!==false;
     ["title_en","title_ar","intro_en","intro_ar","nav_en","nav_ar","eyebrow_en","eyebrow_ar"].forEach(key=>{
       const prefix=type==="services"?"catalogServices":"catalogProducts";
-      const suffix=key.split("_")[0].replace(/^./,c=>c.toUpperCase())+key.split("_")[1].toUpperCase();
+      const suffix=key.split("_").map(part=>part[0].toUpperCase()+part.slice(1)).join("");
       if($(prefix+suffix))$(prefix+suffix).value=config[key]||"";
     });
   });
