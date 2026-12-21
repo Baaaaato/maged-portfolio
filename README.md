@@ -76,3 +76,8 @@ The website already uses Supabase Auth for email/password. Social sign-in also u
 6. Save both providers and test each button in a private/incognito browser window.
 
 **Important:** Google Client Secret and Facebook App Secret belong only in the Supabase dashboard. Never put them in `config.js`, browser JavaScript, GitHub, or messages. The public website code cannot activate provider accounts by itself; valid provider credentials and matching callback/redirect allowlists are required.
+
+
+## Step 6 — Activate the client portal database
+The client area stores customer profiles and project requests in two additional tables: `client_profiles` and `client_requests`.
+After deploying the client portal update, open Supabase → SQL Editor and run the updated `supabase-schema.sql` file. This additive migration creates the new tables and row-level security policies without deleting existing projects, settings, or media.
