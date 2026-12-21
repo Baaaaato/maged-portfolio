@@ -667,7 +667,7 @@ async function loadClientDashboard(session){
  if(requestError){portalStatus(clientLabel("تعذر تحميل الطلبات. تأكد من تحديث قاعدة البيانات.","Could not load requests. Check the database migration."),true);return;}
  renderClientRequests(requests||[]);
  const total=document.getElementById("clientRequestCountOverview");if(total)total.textContent=String((requests||[]).length);
- const latest=document.getElementById("clientLatestRequest");if(latest)latest.textContent=requests?.[0]?.title||clientLabel("لا توجد طلبات بعد","No requests yet");
+ const latest=document.getElementById("clientLatestRequest");if(latest)latest.textContent=requests?.[0]?.title||clientLabel("لا توجد طلبات بعد","No requests yet");const latestStatus=document.getElementById("clientLatestStatus");if(latestStatus){const status=requests?.[0]?.status||"";latestStatus.textContent=status?clientStatusLabel(status):clientLabel("لا توجد حالة بعد","No status yet");latestStatus.className="client-request-status client-latest-status"+(status?" status-"+status:"");latestStatus.hidden=!status;}
  const welcome=document.getElementById("clientDashboardGreeting");if(welcome)welcome.textContent=clientLabel("مرحباً، ","Welcome, ")+((currentProfile.full_name||fallbackName).split(" ")[0]);
  const dashboard=document.getElementById("clientDashboard");if(dashboard)dashboard.hidden=false;
 }
