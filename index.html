@@ -337,7 +337,28 @@
         <label><span data-i18n="clientPassword">كلمة المرور</span><input id="clientLoginPassword" type="password" autocomplete="current-password" required></label>
         <button class="gold-button" type="submit" data-i18n="clientLogin">تسجيل الدخول</button>
       </form>
-      <div id="clientPortalAccount" class="client-portal-account" hidden><p id="clientPortalAccountText"></p><button type="button" id="clientLogoutButton" class="client-location-button" data-i18n="clientLogout">تسجيل الخروج</button></div>
+      <div id="clientPortalAccount" class="client-portal-account" hidden>
+        <div class="client-account-heading"><div class="client-avatar-wrap"><img id="clientDashboardAvatar" alt="" hidden><span>✦</span></div><div><small id="clientDashboardGreeting">مرحباً بعودتك</small><h3 id="clientDashboardName">عميل MAGED</h3><p id="clientDashboardEmail"></p></div></div>
+        <section id="clientDashboard" class="client-dashboard" hidden>
+          <div class="client-dashboard-heading"><span data-i18n="clientDashboard">مساحة العميل</span><strong id="clientRequestCountOverview">0</strong></div>
+          <nav class="client-dashboard-nav" aria-label="Client dashboard">
+            <button type="button" data-client-view="overview" class="active" data-i18n="clientOverview">نظرة عامة</button><button type="button" data-client-view="new" data-i18n="clientNewRequest">طلب جديد</button><button type="button" data-client-view="requests" data-i18n="clientMyRequests">طلباتي</button><button type="button" data-client-view="profile" data-i18n="clientProfile">ملفي الشخصي</button>
+          </nav>
+          <div class="client-view-panel" data-client-panel="overview"><div class="client-welcome-card"><span>✦ MAGED CLIENT SPACE</span><h3>مساحتك الإبداعية</h3><p data-i18n="clientDashboard">مساحة العميل</p></div><div class="client-stat-grid"><div><small data-i18n="clientRequestsCount">إجمالي الطلبات</small><strong id="clientRequestCount">0</strong></div><div><small data-i18n="clientMyRequests">آخر طلب</small><strong id="clientLatestRequest">لا توجد طلبات</strong></div></div><button type="button" class="client-dashboard-primary" data-client-view="new"><span data-i18n="clientNewRequest">طلب جديد</span><span>↗</span></button></div>
+          <div class="client-view-panel" data-client-panel="new" hidden><h3 data-i18n="clientNewRequest">طلب جديد</h3><form id="clientRequestForm" class="client-dashboard-form">
+            <label><span data-i18n="clientRequestTitle">اسم المشروع</span><input id="clientRequestTitle" required maxlength="140"></label>
+            <label><span data-i18n="clientService">نوع الخدمة</span><select id="clientRequestService" required><option value="video">إنتاج فيديو</option><option value="motion">موشن جرافيك</option><option value="design">تصميم جرافيك</option><option value="photo">تصوير</option><option value="marketing">تسويق</option><option value="other">خدمة أخرى</option></select></label>
+            <label><span data-i18n="clientDetails">وصف المشروع</span><textarea id="clientRequestDetails" rows="4" required maxlength="4000"></textarea></label>
+            <label><span data-i18n="clientBudget">الميزانية التقريبية</span><select id="clientRequestBudget"><option value="flexible">مفتوحة / غير محددة</option><option value="under-1000">أقل من 1,000</option><option value="1000-5000">1,000 – 5,000</option><option value="5000-15000">5,000 – 15,000</option><option value="15000-plus">أكثر من 15,000</option></select></label>
+            <button class="client-dashboard-primary" type="submit" data-i18n="clientSubmitRequest">إرسال الطلب</button>
+          </form></div>
+          <div class="client-view-panel" data-client-panel="requests" hidden><h3 data-i18n="clientMyRequests">طلباتي</h3><div id="clientRequestsList" class="client-requests-list"></div></div>
+          <div class="client-view-panel" data-client-panel="profile" hidden><h3 data-i18n="clientProfile">ملفي الشخصي</h3><form id="clientProfileForm" class="client-dashboard-form">
+            <label><span data-i18n="clientName">الاسم الكامل</span><input id="clientProfileName" required maxlength="100"></label><label><span data-i18n="clientAccountEmail">البريد الإلكتروني</span><input id="clientProfileEmail" type="email" disabled></label><label><span data-i18n="clientPhoneLabel">رقم الهاتف</span><input id="clientProfilePhone" type="tel"></label><label><span data-i18n="clientCompany">الشركة (اختياري)</span><input id="clientProfileCompany" maxlength="140"></label><button class="client-dashboard-primary" type="submit" data-i18n="clientProfileSave">حفظ بياناتي</button>
+          </form></div>
+        </section>
+        <div class="client-account-footer"><button type="button" id="clientLogoutButton" class="client-location-button" data-i18n="clientLogout">تسجيل الخروج</button></div>
+      </div>
       <div class="client-social-auth" aria-label="Social sign in">
         <div class="client-social-divider"><span data-i18n="clientOrContinue">أو تابع باستخدام</span></div>
         <button type="button" class="client-social-button google" data-auth-provider="google"><span aria-hidden="true">G</span><span data-i18n="clientContinueGoogle">المتابعة باستخدام Google</span></button>
