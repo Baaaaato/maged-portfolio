@@ -3546,3 +3546,33 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
 :root[data-preview-theme] .project-card,.project-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 :root[data-preview-theme="neon"] .project-card:hover,:root[data-preview-theme="tech"] .project-card:hover{box-shadow:0 18px 48px #0008,0 0 28px color-mix(in srgb,var(--gold) 18%,transparent);transform:translateY(-5px)}
 :root[data-preview-theme="gold"] .project-card:hover,:root[data-preview-theme="editorial"] .project-card:hover{transform:translateY(-4px)}
+
+
+/* Neon Afterdark — strengthen text contrast and readability */
+:root[data-preview-theme="neon"]{
+  --text:#f7f5ff;
+  --muted:#d2c9e8;
+  --muted-2:#b9afd2;
+  --heading-text:#ffffff;
+}
+:root[data-preview-theme="neon"] .main-nav{color:#eee8ff}
+:root[data-preview-theme="neon"] .hero-description,
+:root[data-preview-theme="neon"] .section-note,
+:root[data-preview-theme="neon"] .about-copy>p:not(.eyebrow),
+:root[data-preview-theme="neon"] .contact-note,
+:root[data-preview-theme="neon"] .team-bio,
+:root[data-preview-theme="neon"] .dialog-copy p{color:#ded6f2}
+:root[data-preview-theme="neon"] .project-info h3,
+:root[data-preview-theme="neon"] .team-copy h3,
+:root[data-preview-theme="neon"] .review-card blockquote,
+:root[data-preview-theme="neon"] .review-client strong{color:#fbf9ff}
+:root[data-preview-theme="neon"] .project-category,
+:root[data-preview-theme="neon"] .eyebrow,
+:root[data-preview-theme="neon"] .team-role{color:#e2a6ff}
+:root[data-preview-theme="neon"] .filter-button{color:#e5ddf5}
+:root[data-preview-theme="neon"] .site-footer,
+:root[data-preview-theme="neon"] .site-footer a:not(.wordmark){color:#c9bfdf}
+:root[data-preview-theme="neon"] .hero-side-note,
+:root[data-preview-theme="neon"] .hero-footer{color:#c2b8dc}
+:root[data-preview-theme="neon"] .project-results-line,
+:root[data-preview-theme="neon"] .project-open-hint{color:#e9e1fb}
