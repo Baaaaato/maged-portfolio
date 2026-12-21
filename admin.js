@@ -1230,17 +1230,10 @@ const clientRequestStatusLabels = {
 };
 function clientRequestStatusLabel(value){return clientRequestStatusLabels[adminLanguage]?.[value]||clientRequestStatusLabels.en[value]||value||"—";}
 function renderAdminClientRequests(requests,profiles=[]){
- const host=$("clientRequestsList");if(!host)return;
- const profileMap=new Map(profiles.map(profile=>[profile.user_id,profile]));
- const total=requests.length,review=requests.filter(item=>["new","reviewing"].includes(item.status)).length,progress=requests.filter(item=>item.status==="in_progress").length;
- const metrics=$("clientRequestMetrics");
- if(metrics)metrics.innerHTML='<div class="admin-stat"><strong>'+total+'</strong><span>'+(adminLanguage==="ar"?"كل الطلبات":"All requests")+'</span></div><div class="admin-stat"><strong>'+review+'</strong><span>'+(adminLanguage==="ar"?"بانتظار المراجعة":"Awaiting review")+'</span></div><div class="admin-stat"><strong>'+progress+'</strong><span>'+(adminLanguage==="ar"?"قيد التنفيذ":"In progress")+'</span></div>';
- if(!requests.length){host.innerHTML='<p class="hint">'+(adminLanguage==="ar"?"لا توجد طلبات مشاريع حتى الآن.":"No project requests have been submitted yet.")+'</p>';return;}
- const serviceNames={video:adminLanguage==="ar"?"إنتاج ومونتاج فيديو":"Video production / editing",motion:adminLanguage==="ar"?"موشن جرافيك":"Motion graphics",graphic:adminLanguage==="ar"?"تصميم جرافيك":"Graphic design",photography:adminLanguage==="ar"?"تصوير فوتوغرافي":"Photography",other:adminLanguage==="ar"?"أخرى":"Other"};
- host.innerHTML=requests.map(item=>{
-  const profile=profileMap.get(item.user_id)||{},statusValue=item.status||"new";
-  const options=["new","reviewing","in_progress","completed","cancelled"].map(value=>'<option value="'+value+'" '+(statusValue===value?"selected":"")+'>'+clientRequestStatusLabel(value)+'</option>').join("");
-  return '<article class="client-request-admin-card" data-request-id="'+safe(item.id)+'"><div class="client-request-admin-head"><div><strong>'+safe(item.title||"Project request")+'</strong><div class="client-request-admin-meta"><span>'+safe(profile.full_name||"Client")+'</span><span>'+""+'</span><span>'+safe(profile.phone||"")+'</span><span>'+new Date(item.created_at).toLocaleString()+'</span></div></div><span class="client-request-status status-'+safe(statusValue)+'">'+clientRequestStatusLabel(statusValue)+'</span></div><div class="client-request-admin-meta"><span>'+safe(serviceNames[item.service]||item.service||"—")+'</span><span>'+safe(item.budget||"—")+'</span></div><div class="client-request-admin-details">'+safe(item.details||"")+'</div><div class="client-request-admin-note"><label>'+(adminLanguage==="ar"?"ملاحظة للعميل":"Note to client")+'<textarea data-request-note="'+safe(item.id)+'" rows="3" placeholder="'+(adminLanguage==="ar"?"اكتب تحديثاً يراه العميل…":"Write an update visible to the client…")+'">'+safe(item.admin_note||"")+'</textarea></label><button type="button" class="admin-button secondary" data-request-note-save="'+safe(item.id)+'">'+(adminLanguage==="ar"?"حفظ الملاحظة":"Save note")+'</button><span class="hint" data-request-note-state="'+safe(item.id)+'"></span></div><div class="client-request-admin-controls"><label>'+(adminLanguage==="ar"?"حالة الطلب":"Request status")+' <select data-request-status="'+safe(item.id)+'">'+options+'</select></label><span class="hint" data-request-save-state="'+safe(item.id)+'"></span></div></article>';
+ const host=$("clientRequestsList");if(!host)return;const pm=new Map(profiles.map(v=>[v.user_id,v]));
+ if(!requests.length){host.innerHTML='<p class="hint">No project requests yet.</p>';return;}
+ host.innerHTML=requests.map(item=>{const profile=pm.get(item.user_id)||{},st=item.status||"new",opts=["new","reviewing","in_progress","completed","cancelled"].map(v=>'<option value="'+v+'" '+(st===v?"selected":"")+'>'+clientRequestStatusLabel(v)+'</option>').join(""),files=Array.isArray(item.delivery_files)?item.delivery_files:[],links=Array.isArray(item.delivery_links)?item.delivery_links:[];
+ return '<article class="client-request-admin-card" data-request-id="'+safe(item.id)+'"><strong>'+safe(item.title)+'</strong><p>'+safe(profile.full_name||"Client")+' · '+safe(profile.phone||"")+'</p><p>'+safe(item.details||"")+'</p><label>Note to client<textarea data-request-note rows="2">'+safe(item.admin_note||"")+'</textarea></label><button class="admin-button secondary" data-request-note-save="'+safe(item.id)+'" type="button">Save note</button><span data-request-note-state></span><section class="client-request-delivery"><h3>Project delivery</h3><label>Message<textarea data-delivery-message rows="2">'+safe(item.delivery_message||"")+'</textarea></label><label>Attach any file type<input type="file" data-delivery-files multiple></label><label>External links, one https URL per line<textarea data-delivery-links rows="2">'+safe(links.join("\n"))+'</textarea></label><p class="hint">'+files.map(v=>safe(v.name)).join(" · ")+'</p><button class="admin-button" type="button" data-request-deliver="'+safe(item.id)+'">Save & deliver project</button><span data-delivery-state></span></section><label>Status <select data-request-status="'+safe(item.id)+'">'+opts+'</select></label></article>';
  }).join("");
 }
 async function loadClientRequests(){
@@ -1248,7 +1241,7 @@ async function loadClientRequests(){
  host.textContent=adminLanguage==="ar"?"جارٍ تحميل طلبات العملاء…":"Loading client requests…";
  status("clientRequestsStatus","");
  try{
-  const {data:requests,error}=await supabase.from("client_requests").select("id,user_id,title,service,details,budget,status,admin_note,created_at,updated_at").order("created_at",{ascending:false});
+  const {data:requests,error}=await supabase.from("client_requests").select("id,user_id,title,service,details,budget,status,admin_note,delivery_message,delivery_files,delivery_links,created_at,updated_at").order("created_at",{ascending:false});
   if(error)throw error;
   const userIds=[...new Set((requests||[]).map(item=>item.user_id).filter(Boolean))];
   let profiles=[];
@@ -1263,17 +1256,18 @@ async function loadClientRequests(){
   status("clientRequestsStatus",error.message||"Could not load client requests.",true);
  }
 }
-$("clientRequestsList")?.addEventListener("click",async event=>{
- const button=event.target.closest("[data-request-note-save]");if(!button)return;
- const id=button.dataset.requestNoteSave,card=button.closest("[data-request-id]"),field=card?.querySelector("[data-request-note]"),state=card?.querySelector("[data-request-note-state]");
- if(!field)return;
- button.disabled=true;if(state)state.textContent=adminLanguage==="ar"?"جارٍ الحفظ…":"Saving…";
- try{
-  const {error}=await supabase.from("client_requests").update({admin_note:field.value.trim(),updated_at:new Date().toISOString()}).eq("id",id);
-  if(error)throw error;
-  if(state)state.textContent=adminLanguage==="ar"?"تم حفظ الملاحظة":"Note saved";
- }catch(error){if(state)state.textContent=error.message||"Could not save note.";}
- finally{button.disabled=false;}
+$("clientRequestsList")?.addEventListener("click",async e=>{
+ const d=e.target.closest("[data-request-deliver]");
+ if(d){const id=d.dataset.requestDeliver,c=d.closest("[data-request-id]"),state=c.querySelector("[data-delivery-state]"),files=Array.from(c.querySelector("[data-delivery-files]").files||[]),message=c.querySelector("[data-delivery-message]").value.trim(),links=c.querySelector("[data-delivery-links]").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+ if(links.some(v=>{try{return new URL(v).protocol!=="https:"}catch{return true}})){state.textContent="Links must be valid https URLs.";return}
+ if(files.some(v=>v.size>52428800)){state.textContent="Maximum 50 MB per file.";return}
+ d.disabled=true;state.textContent="Uploading…";
+ try{const {data:old,error:re}=await supabase.from("client_requests").select("delivery_files").eq("id",id).single();if(re)throw re;const stored=Array.isArray(old.delivery_files)?old.delivery_files:[],added=[];
+ for(const file of files){const path=id+"/"+crypto.randomUUID()+"-"+file.name.replace(/[\\/]/g,"_").slice(0,180),{error}=await supabase.storage.from("client-deliveries").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(error)throw error;added.push({path,name:file.name,mime:file.type||"application/octet-stream",size:file.size});}
+ const {error}=await supabase.from("client_requests").update({delivery_message:message,delivery_files:[...stored,...added],delivery_links:links,status:"completed",updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;state.textContent="Delivered — status completed.";await loadClientRequests();
+ }catch(err){state.textContent=err.message}finally{d.disabled=false}return;}
+ const b=e.target.closest("[data-request-note-save]");if(!b)return;const c=b.closest("[data-request-id]"),field=c.querySelector("[data-request-note]"),state=c.querySelector("[data-request-note-state]");b.disabled=true;
+ try{const {error}=await supabase.from("client_requests").update({admin_note:field.value.trim(),updated_at:new Date().toISOString()}).eq("id",b.dataset.requestNoteSave);if(error)throw error;state.textContent="Saved."}catch(err){state.textContent=err.message}finally{b.disabled=false}
 });
 $("clientRequestsList")?.addEventListener("change",async event=>{
  const select=event.target.closest("[data-request-status]");if(!select)return;
