@@ -203,7 +203,7 @@ function status(id, message, isError = false) {
 async function sendRoyaAdminEmailNotification(eventName, requestId) {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.access_token) throw new Error("Administrator session expired.");
-  const response = await fetch("/api/email", {
+  const response = await fetch("https://roya.baaaaato.workers.dev/api/email", {
     method: "POST",
     headers: {
       "content-type": "application/json",

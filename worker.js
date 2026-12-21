@@ -2,6 +2,7 @@ const SUPABASE_URL = "https://mttvwlsnoukhxeqwzqms.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_SSnWiOTVmQfltdQ6esu_rg_cx1r6h6m";
 const EMAIL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGMIcQoGhRIzkwWGpivVco15d0RCAlo0MYzbFQx7ftwY4Vyc84J5o6zmpoETvH83BDXg/exec";
 const SITE_ORIGIN = "https://roya.baaaaato.workers.dev";
+const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, "https://maged-portfolio.baaaaato.workers.dev"]);
 
 function json(data, status = 200, origin = SITE_ORIGIN) {
   return new Response(JSON.stringify(data), {
@@ -36,7 +37,7 @@ export default {
     const origin = request.headers.get("Origin") || SITE_ORIGIN;
 
     if (url.pathname !== "/api/email") return env.ASSETS.fetch(request);
-    if (origin !== SITE_ORIGIN) return json({ success: false, error: "Origin not allowed." }, 403);
+    if (!ALLOWED_ORIGINS.has(origin)) return json({ success: false, error: "Origin not allowed." }, 403, origin);
     if (request.method === "OPTIONS") return json({ success: true });
     if (request.method !== "POST") return json({ success: false, error: "Method not allowed." }, 405);
     if (!env.ROYA_WEBHOOK_SECRET) return json({ success: false, error: "Email service is not configured." }, 503);
