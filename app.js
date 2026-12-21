@@ -14,7 +14,7 @@ import {
 
 const translations = {
   en: {
-    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"YOUR ACCOUNT & PROJECTS", clientPortalTitle:"My Profile", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.", clientWelcome:"Welcome back", clientDashboard:"Client space", clientOverview:"Overview", clientNewRequest:"New request", clientMyRequests:"My requests", clientProfile:"My profile", clientNoRequests:"No requests yet. Start by submitting your first project.", clientRequestTitle:"Project name", clientService:"Service type", clientDetails:"Project details", clientBudget:"Estimated budget", clientSubmitRequest:"Submit request", clientRequestSuccess:"Your request was submitted successfully.", clientRequestError:"Could not submit your request. Please try again.", clientProfileSave:"Save my details", clientProfileSaved:"Your profile has been updated.", clientStatusNew:"New", clientStatusReviewing:"Under review", clientStatusProgress:"In progress", clientStatusCompleted:"Completed", clientStatusCancelled:"Cancelled", clientRequestsCount:"Total requests", clientAccountEmail:"Email address", clientCompany:"Company (optional)", clientPhoneLabel:"Phone number", clientDashboardSetup:"To enable saved requests, apply the database update from supabase-schema.sql.",
+    navWork:"Work", navServices:"Services", navProducts:"Products", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"YOUR ACCOUNT & PROJECTS", clientPortalTitle:"My Profile", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.", clientWelcome:"Welcome back", clientDashboard:"Client space", clientOverview:"Overview", clientNewRequest:"New request", clientMyRequests:"My requests", clientProfile:"My profile", clientNoRequests:"No requests yet. Start by submitting your first project.", clientRequestTitle:"Project name", clientService:"Service type", clientDetails:"Project details", clientBudget:"Estimated budget", clientSubmitRequest:"Submit request", clientRequestSuccess:"Your request was submitted successfully.", clientRequestError:"Could not submit your request. Please try again.", clientProfileSave:"Save my details", clientProfileSaved:"Your profile has been updated.", clientStatusNew:"New", clientStatusReviewing:"Under review", clientStatusProgress:"In progress", clientStatusCompleted:"Completed", clientStatusCancelled:"Cancelled", clientRequestsCount:"Total requests", clientAccountEmail:"Email address", clientCompany:"Company (optional)", clientPhoneLabel:"Phone number", clientDashboardSetup:"To enable saved requests, apply the database update from supabase-schema.sql.",
     cookieSettings:"Cookie settings", cookieTitle:"Your privacy matters", cookieDescription:"We use essential storage to run this site. With your permission, optional analytics and marketing technologies help us improve your experience.", cookiePrivacy:"Read our privacy policy", cookieAcceptAll:"Accept all", cookieReject:"Reject optional", cookieCustomize:"Customize", cookieEssential:"Essential", cookieEssentialDesc:"Required for security and core site functions.", cookieAlwaysOn:"Always on", cookieAnalytics:"Analytics", cookieAnalyticsDesc:"Help us understand visits and popular content.", cookieMarketing:"Marketing", cookieMarketingDesc:"Allow measurement of marketing campaigns.", cookieSave:"Save my choices",
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
@@ -49,7 +49,7 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"حسابك ومشاريعك", clientPortalTitle:"الملف الشخصي", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.", clientWelcome:"مرحباً بعودتك", clientDashboard:"مساحة العميل", clientOverview:"نظرة عامة", clientNewRequest:"طلب جديد", clientMyRequests:"طلباتي", clientProfile:"ملفي الشخصي", clientNoRequests:"لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.", clientRequestTitle:"اسم المشروع", clientService:"نوع الخدمة", clientDetails:"وصف المشروع", clientBudget:"الميزانية التقريبية", clientSubmitRequest:"إرسال الطلب", clientRequestSuccess:"تم إرسال طلبك بنجاح.", clientRequestError:"تعذر إرسال الطلب. حاول مرة أخرى.", clientProfileSave:"حفظ بياناتي", clientProfileSaved:"تم تحديث بياناتك.", clientStatusNew:"جديد", clientStatusReviewing:"قيد المراجعة", clientStatusProgress:"قيد التنفيذ", clientStatusCompleted:"مكتمل", clientStatusCancelled:"ملغي", clientRequestsCount:"إجمالي الطلبات", clientAccountEmail:"البريد الإلكتروني", clientCompany:"الشركة (اختياري)", clientPhoneLabel:"رقم الهاتف", clientDashboardSetup:"لتفعيل حفظ الطلبات، يلزم تطبيق تحديث قاعدة البيانات من ملف supabase-schema.sql.",
+    navWork:"الأعمال", navServices:"الخدمات", navProducts:"المنتجات", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"حسابك ومشاريعك", clientPortalTitle:"الملف الشخصي", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.", clientWelcome:"مرحباً بعودتك", clientDashboard:"مساحة العميل", clientOverview:"نظرة عامة", clientNewRequest:"طلب جديد", clientMyRequests:"طلباتي", clientProfile:"ملفي الشخصي", clientNoRequests:"لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.", clientRequestTitle:"اسم المشروع", clientService:"نوع الخدمة", clientDetails:"وصف المشروع", clientBudget:"الميزانية التقريبية", clientSubmitRequest:"إرسال الطلب", clientRequestSuccess:"تم إرسال طلبك بنجاح.", clientRequestError:"تعذر إرسال الطلب. حاول مرة أخرى.", clientProfileSave:"حفظ بياناتي", clientProfileSaved:"تم تحديث بياناتك.", clientStatusNew:"جديد", clientStatusReviewing:"قيد المراجعة", clientStatusProgress:"قيد التنفيذ", clientStatusCompleted:"مكتمل", clientStatusCancelled:"ملغي", clientRequestsCount:"إجمالي الطلبات", clientAccountEmail:"البريد الإلكتروني", clientCompany:"الشركة (اختياري)", clientPhoneLabel:"رقم الهاتف", clientDashboardSetup:"لتفعيل حفظ الطلبات، يلزم تطبيق تحديث قاعدة البيانات من ملف supabase-schema.sql.",
     cookieSettings:"إعدادات ملفات الارتباط", cookieTitle:"خصوصيتك تهمنا", cookieDescription:"نستخدم التخزين الضروري لتشغيل الموقع. وبموافقتك، تساعدنا تقنيات التحليلات والتسويق الاختيارية على تحسين تجربتك.", cookiePrivacy:"اطّلع على سياسة الخصوصية", cookieAcceptAll:"قبول الكل", cookieReject:"رفض الاختياري", cookieCustomize:"تخصيص الاختيارات", cookieEssential:"ضرورية", cookieEssentialDesc:"مطلوبة للأمان وتشغيل الوظائف الأساسية للموقع.", cookieAlwaysOn:"مفعّلة دائماً", cookieAnalytics:"التحليلات", cookieAnalyticsDesc:"تساعدنا على فهم الزيارات والمحتوى الأكثر مشاهدة.", cookieMarketing:"التسويق", cookieMarketingDesc:"تسمح بقياس أداء الحملات التسويقية.", cookieSave:"حفظ اختياراتي",
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
@@ -255,9 +255,121 @@ function applyWebsiteSettings() {
   renderPartners();
   renderTeam();
   renderReviews();
+  renderMarketingCatalog();
   applySiteName(websiteSettings.site_name || "MAGED");
 }
 
+
+
+/* Managed services and products catalog — content is stored in site_settings.site_content. */
+function catalogText(item, key) {
+  const lang = language === "ar" ? "ar" : "en";
+  return String(item?.[key + "_" + lang] || item?.[key + "_en"] || item?.[key + "_ar"] || "").trim();
+}
+function catalogVisible(item) {
+  return item && item.visible !== false && item.published !== false;
+}
+function catalogFeatures(value) {
+  return String(value || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+}
+function renderMarketingCatalog() {
+  const root = websiteSettings?.site_content?.marketing_catalog || {};
+  const sections = root.sections || {};
+  const items = {
+    services: (Array.isArray(root.services) ? root.services : []).filter(catalogVisible).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),
+    products: (Array.isArray(root.products) ? root.products : []).filter(catalogVisible).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0))
+  };
+  ["services","products"].forEach(type => {
+    const section = document.getElementById(type);
+    const host = document.getElementById(type + "Grid");
+    const nav = document.querySelector('[data-catalog-nav="' + type + '"]');
+    const config = sections[type] || {};
+    const list = items[type];
+    const enabled = config.enabled !== false && list.length > 0;
+    if (section) section.hidden = !enabled;
+    if (nav) nav.hidden = !enabled;
+    const title = catalogText(config,"title") || (type === "services" ? (language === "ar" ? "خدماتنا" : "Our services") : (language === "ar" ? "منتجاتنا" : "Our products"));
+    const intro = catalogText(config,"intro");
+    const titleNode = document.getElementById(type + "Title");
+    const introNode = document.getElementById(type + "Intro");
+    if (titleNode) titleNode.textContent = title;
+    if (introNode) introNode.textContent = intro;
+    if (!host) return;
+    host.innerHTML = list.map(item => {
+      const name = catalogText(item,"title");
+      const summary = catalogText(item,"summary");
+      const price = catalogText(item,"price");
+      const image = safeHttpsUrl(item.cover_url || "");
+      const slug = encodeURIComponent(item.slug || item.id);
+      const detailUrl = "/?" + (type === "services" ? "service=" : "product=") + slug;
+      const kind = type === "services" ? (language === "ar" ? "خدمة" : "SERVICE") : (language === "ar" ? "منتج" : "PRODUCT");
+      return '<article class="catalog-card">' +
+        '<a class="catalog-card-media" href="' + detailUrl + '" aria-label="' + escapeAttr(name) + '">' +
+          (image ? '<img src="' + escapeAttr(image) + '" alt="' + escapeAttr(name) + '" loading="lazy">' : '<span class="catalog-media-placeholder">M.</span>') +
+          '<span class="catalog-card-kind">' + kind + '</span><span class="catalog-card-arrow">↗</span>' +
+        '</a><div class="catalog-card-copy"><div class="catalog-card-meta"><span>' + kind + '</span>' + (price ? '<strong>' + escapeHtml(price) + '</strong>' : '') + '</div>' +
+        '<h3>' + escapeHtml(name) + '</h3><p>' + escapeHtml(summary) + '</p>' +
+        '<a class="catalog-detail-link" href="' + detailUrl + '">' + (language === "ar" ? "اكتشف التفاصيل" : "Explore details") + ' <span>↗</span></a></div></article>';
+    }).join("");
+  });
+  const detailView = document.getElementById("catalogDetailView");
+  if (!detailView) return;
+  const params = new URLSearchParams(window.location.search);
+  const type = params.has("service") ? "services" : params.has("product") ? "products" : "";
+  if (!type) {
+    detailView.hidden = true;
+    document.querySelectorAll("main > section").forEach(node => { if (node !== detailView) node.hidden = false; });
+    applySiteLayout();
+    return;
+  }
+  const slug = params.get(type === "services" ? "service" : "product");
+  const item = items[type].find(entry => String(entry.slug || entry.id) === String(slug));
+  const isService = type === "services";
+  const title = item ? catalogText(item,"title") : (language === "ar" ? "العنصر غير متاح" : "Item unavailable");
+  const summary = item ? catalogText(item,"summary") : "";
+  const description = item ? catalogText(item,"description") : "";
+  const price = item ? catalogText(item,"price") : "";
+  const image = item ? safeHttpsUrl(item.cover_url || "") : "";
+  const features = item ? catalogFeatures(item["features_" + (language === "ar" ? "ar" : "en")] || item.features_en || item.features_ar) : [];
+  const back = language === "ar" ? "العودة للموقع" : "Back to website";
+  const action = catalogText(item,"cta") || (language === "ar" ? (isService ? "اطلب الخدمة" : "استفسر عن المنتج") : (isService ? "Request this service" : "Enquire about this product"));
+  detailView.innerHTML = '<a class="catalog-back-link" href="/">' + back + ' ←</a>' +
+    '<div class="catalog-detail-layout"><div class="catalog-detail-visual">' + (image ? '<img src="' + escapeAttr(image) + '" alt="' + escapeAttr(title) + '">' : '<span>M.</span>') + '</div>' +
+    '<div class="catalog-detail-copy"><p class="eyebrow">' + (isService ? (language === "ar" ? "تفاصيل الخدمة" : "SERVICE DETAILS") : (language === "ar" ? "تفاصيل المنتج" : "PRODUCT DETAILS")) + '</p>' +
+    '<h1>' + escapeHtml(title) + '</h1>' + (summary ? '<p class="catalog-detail-summary">' + escapeHtml(summary) + '</p>' : '') +
+    (price ? '<p class="catalog-detail-price">' + escapeHtml(price) + '</p>' : '') +
+    (description ? '<div class="catalog-detail-description">' + escapeHtml(description).replace(/\n/g,"<br>") + '</div>' : '') +
+    (features.length ? '<div class="catalog-detail-features"><h2>' + (language === "ar" ? "المميزات والتفاصيل" : "Highlights & features") + '</h2><ul>' + features.map(feature => '<li>' + escapeHtml(feature) + '</li>').join("") + '</ul></div>' : '') +
+    '<button class="gold-button catalog-inquiry-button" type="button" data-catalog-inquiry="' + escapeAttr(item?.slug || "") + '" data-catalog-type="' + type + '">' + escapeHtml(action) + ' ↗</button></div></div>';
+  detailView.hidden = false;
+  document.querySelectorAll("main > section").forEach(node => { if (node !== detailView) node.hidden = true; });
+  document.title = title + " — " + (websiteSettings.site_name || "MAGED");
+  detailView.querySelector("[data-catalog-inquiry]")?.addEventListener("click", () => openCatalogInquiry(item,type));
+  const navLinks = document.querySelectorAll(".main-nav a");
+  navLinks.forEach(link => link.classList.remove("is-current"));
+}
+function openCatalogInquiry(item,type) {
+  if (!item) return;
+  openClientDrawer();
+  const titleField = document.getElementById("clientRequestTitle");
+  const detailsField = document.getElementById("clientRequestDetails");
+  const serviceField = document.getElementById("clientRequestService");
+  const name = catalogText(item,"title");
+  const summary = catalogText(item,"summary");
+  const description = catalogText(item,"description");
+  if (titleField) titleField.value = name;
+  if (detailsField) detailsField.value = [summary,description].filter(Boolean).join("\n\n");
+  if (serviceField) serviceField.value = type === "services" ? "other" : "other";
+  if (activeClientSession) setClientView("new");
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-catalog-inquiry]");
+  if (!button || button.closest("#catalogDetailView")) return;
+  const type = button.dataset.catalogType;
+  const root = websiteSettings?.site_content?.marketing_catalog || {};
+  const item = (root[type] || []).find(entry => String(entry.slug || entry.id) === button.dataset.catalogInquiry);
+  if (item) openCatalogInquiry(item,type);
+});
 
 function applySiteExperience(experienceOverride) {
   const experience=experienceOverride||websiteSettings?.site_content?.layout?.experience||"classic";
@@ -277,7 +389,7 @@ function applySiteLayout() {
   }
   applySiteExperience(layout?.experience);
   if(!layout||!Array.isArray(layout.sections))return;
-  const defaults=["hero","work","about","partners","team","reviews","contact"];
+  const defaults=["hero","work","services","products","about","partners","team","reviews","contact"];
   const sections=layout.sections.filter(item=>item&&defaults.includes(item.id));
   const main=document.querySelector("main");
   if(main){
