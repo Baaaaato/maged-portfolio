@@ -1294,7 +1294,7 @@ $("clientRequestsList")?.addEventListener("change",async event=>{
  try{
   const {error}=await supabase.from("client_requests").update({status:nextStatus,updated_at:new Date().toISOString()}).eq("id",id);
   if(error)throw error;
-  if(nextStatus==="in_progress") { try { await sendRoyaAdminEmailNotification("processing",id); } catch(emailError) { console.warn("RO'YA processing email:",emailError.message); if(state)state.textContent="Status updated, but email failed: "+emailError.message; } }
+  if(nextStatus==="in_progress" || nextStatus==="completed") { try { await sendRoyaAdminEmailNotification(nextStatus==="in_progress"?"processing":"completed",id); } catch(emailError) { console.warn("RO'YA status email:",emailError.message); if(state)state.textContent="Status updated, but email failed: "+emailError.message; } }
   if(state && !state.textContent.includes("email failed"))state.textContent=adminLanguage==="ar"?"تم تحديث الحالة":"Status updated";
   await loadClientRequests();
  }catch(error){if(state)state.textContent=error.message||"Could not update status.";select.disabled=false;}
