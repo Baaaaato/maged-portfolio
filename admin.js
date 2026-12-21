@@ -1240,7 +1240,7 @@ function renderAdminClientRequests(requests,profiles=[]){
  host.innerHTML=requests.map(item=>{
   const profile=profileMap.get(item.user_id)||{},statusValue=item.status||"new";
   const options=["new","reviewing","in_progress","completed","cancelled"].map(value=>'<option value="'+value+'" '+(statusValue===value?"selected":"")+'>'+clientRequestStatusLabel(value)+'</option>').join("");
-  return '<article class="client-request-admin-card" data-request-id="'+safe(item.id)+'"><div class="client-request-admin-head"><div><strong>'+safe(item.title||"Project request")+'</strong><div class="client-request-admin-meta"><span>'+safe(profile.full_name||"Client")+'</span><span>'+safe(profile.email||"")+'</span><span>'+safe(profile.phone||"")+'</span><span>'+new Date(item.created_at).toLocaleString()+'</span></div></div><span class="client-request-status status-'+safe(statusValue)+'">'+clientRequestStatusLabel(statusValue)+'</span></div><div class="client-request-admin-meta"><span>'+safe(serviceNames[item.service]||item.service||"—")+'</span><span>'+safe(item.budget||"—")+'</span></div><div class="client-request-admin-details">'+safe(item.details||"")+'</div><div class="client-request-admin-controls"><label>'+(adminLanguage==="ar"?"حالة الطلب":"Request status")+' <select data-request-status="'+safe(item.id)+'">'+options+'</select></label><span class="hint" data-request-save-state="'+safe(item.id)+'"></span></div></article>';
+  return '<article class="client-request-admin-card" data-request-id="'+safe(item.id)+'"><div class="client-request-admin-head"><div><strong>'+safe(item.title||"Project request")+'</strong><div class="client-request-admin-meta"><span>'+safe(profile.full_name||"Client")+'</span><span>'+""+'</span><span>'+safe(profile.phone||"")+'</span><span>'+new Date(item.created_at).toLocaleString()+'</span></div></div><span class="client-request-status status-'+safe(statusValue)+'">'+clientRequestStatusLabel(statusValue)+'</span></div><div class="client-request-admin-meta"><span>'+safe(serviceNames[item.service]||item.service||"—")+'</span><span>'+safe(item.budget||"—")+'</span></div><div class="client-request-admin-details">'+safe(item.details||"")+'</div><div class="client-request-admin-controls"><label>'+(adminLanguage==="ar"?"حالة الطلب":"Request status")+' <select data-request-status="'+safe(item.id)+'">'+options+'</select></label><span class="hint" data-request-save-state="'+safe(item.id)+'"></span></div></article>';
  }).join("");
 }
 async function loadClientRequests(){
@@ -1253,7 +1253,7 @@ async function loadClientRequests(){
   const userIds=[...new Set((requests||[]).map(item=>item.user_id).filter(Boolean))];
   let profiles=[];
   if(userIds.length){
-   const {data,error:profileError}=await supabase.from("client_profiles").select("user_id,full_name,email,phone").in("user_id",userIds);
+   const {data,error:profileError}=await supabase.from("client_profiles").select("user_id,full_name,phone,company").in("user_id",userIds);
    if(profileError)throw profileError;profiles=data||[];
   }
   renderAdminClientRequests(requests||[],profiles);
@@ -1280,10 +1280,10 @@ async function loadClientDirectory(){
  host.textContent="Loading client accounts…";status("clientsStatus","");
  try{
   const {data:{session}}=await supabase.auth.getSession();if(!session){host.textContent="Please sign in.";return;}
-  const {data,error}=await supabase.from("client_profiles").select("full_name,email,phone,location_lat,location_lng,marketing_consent,created_at").order("created_at",{ascending:false});
+  const {data,error}=await supabase.from("client_profiles").select("user_id,full_name,phone,company,created_at").order("created_at",{ascending:false});
   if(error)throw error;
   window.magedClientDirectory=data||[];
-  host.innerHTML=window.magedClientDirectory.length?window.magedClientDirectory.map(c=>'<article class="admin-row"><div><strong>'+safe(c.full_name||"Client")+'</strong><small>'+safe(c.email)+' · '+safe(c.phone||"No phone")+'</small><small>'+(c.marketing_consent?'✓ Marketing consent granted':'No marketing consent')+' · '+new Date(c.created_at).toLocaleDateString()+'</small></div>'+(c.location_lat!=null&&c.location_lng!=null?'<a class="admin-button secondary" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(c.location_lat+","+c.location_lng)+'">View shared location</a>':'')+'</article>').join(""):'<p class="hint">No client accounts yet.</p>';
+  host.innerHTML=window.magedClientDirectory.length?window.magedClientDirectory.map(c=>'<article class="admin-row"><div><strong>'+safe(c.full_name||"Client")+'</strong><small>'+safe(c.phone||"No phone")+' · '+safe(c.company||"")+'</small><small>'+(c.marketing_consent?'✓ Marketing consent granted':'No marketing consent')+' · '+new Date(c.created_at).toLocaleDateString()+'</small></div>'+(c.location_lat!=null&&c.location_lng!=null?'<a class="admin-button secondary" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(c.location_lat+","+c.location_lng)+'">View shared location</a>':'')+'</article>').join(""):'<p class="hint">No client accounts yet.</p>';
   const allowed=window.magedClientDirectory.filter(c=>c.marketing_consent);
   status("clientsStatus",window.magedClientDirectory.length+" accounts · "+allowed.length+" opted in to marketing.");
  }catch(error){host.textContent=error.message||"Could not load clients.";status("clientsStatus",error.message||"Could not load clients.",true);}
