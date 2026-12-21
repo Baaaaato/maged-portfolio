@@ -1491,7 +1491,7 @@ function fillCatalogItemForm(type,item={}) {
   $("catalogDescriptionEn").value=item.description_en||"";$("catalogDescriptionAr").value=item.description_ar||"";
   $("catalogPriceEn").value=item.price_en||"";$("catalogPriceAr").value=item.price_ar||"";
   $("catalogCoverUrl").value=item.cover_url||"";$("catalogFeaturesEn").value=item.features_en||"";$("catalogFeaturesAr").value=item.features_ar||"";
-  $("catalogCtaEn").value=item.cta_en||"";$("catalogCtaAr").value=item.cta_ar||"";
+  $("catalogCtaEn").value=item.cta_en||"";$("catalogCtaAr").value=item.cta_ar||"";$("catalogCtaUrl").value=item.cta_url||"";
   $("catalogOrder").value=Number(item.order)||0;$("catalogVisible").checked=item.visible!==false;$("catalogPublished").checked=item.published!==false;
   $("catalogItemStatus").textContent=item.id?"Editing saved item.":"Creating a new item.";
   $("catalogItemForm").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1540,7 +1540,8 @@ $("catalogItemForm")?.addEventListener("submit",async event=>{
     const slug=catalogSlug($("catalogSlug").value.trim()||titleEn||titleAr)||id.replace(/[^a-z0-9-]/gi,"").slice(-24);
     if(marketingCatalogState[type].some(entry=>String(entry.id)!==String(id)&&String(entry.slug||"")===slug))throw new Error("This URL slug is already used by another item in this catalog.");
     if(coverUrl&&!/^https:\/\//i.test(coverUrl))throw new Error("Use a secure HTTPS cover image URL.");
-    const item={id,slug,title_en:titleEn,title_ar:titleAr,summary_en:$("catalogSummaryEn").value.trim(),summary_ar:$("catalogSummaryAr").value.trim(),description_en:$("catalogDescriptionEn").value.trim(),description_ar:$("catalogDescriptionAr").value.trim(),price_en:$("catalogPriceEn").value.trim(),price_ar:$("catalogPriceAr").value.trim(),cover_url:coverUrl,features_en:$("catalogFeaturesEn").value.trim(),features_ar:$("catalogFeaturesAr").value.trim(),cta_en:$("catalogCtaEn").value.trim(),cta_ar:$("catalogCtaAr").value.trim(),order:Number($("catalogOrder").value)||0,visible:$("catalogVisible").checked,published:$("catalogPublished").checked};
+    const ctaUrl=$("catalogCtaUrl").value.trim();if(ctaUrl&&!/^https:\/\//i.test(ctaUrl))throw new Error("Use a secure HTTPS URL for the call-to-action destination.");
+    const item={id,slug,title_en:titleEn,title_ar:titleAr,summary_en:$("catalogSummaryEn").value.trim(),summary_ar:$("catalogSummaryAr").value.trim(),description_en:$("catalogDescriptionEn").value.trim(),description_ar:$("catalogDescriptionAr").value.trim(),price_en:$("catalogPriceEn").value.trim(),price_ar:$("catalogPriceAr").value.trim(),cover_url:coverUrl,features_en:$("catalogFeaturesEn").value.trim(),features_ar:$("catalogFeaturesAr").value.trim(),cta_en:$("catalogCtaEn").value.trim(),cta_ar:$("catalogCtaAr").value.trim(),cta_url:ctaUrl,order:Number($("catalogOrder").value)||0,visible:$("catalogVisible").checked,published:$("catalogPublished").checked};
     const existing=marketingCatalogState[type].findIndex(x=>String(x.id)===String(id));
     if(existing>=0)marketingCatalogState[type][existing]=item;else marketingCatalogState[type].push(item);
     await persistMarketingCatalog(type==="services"?"Service saved.":"Product saved.");
