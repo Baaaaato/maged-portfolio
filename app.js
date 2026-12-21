@@ -287,9 +287,11 @@ function renderMarketingCatalog() {
     const list = items[type];
     const enabled = config.enabled !== false && list.length > 0;
     if (section) section.hidden = !enabled;
-    if (nav) nav.hidden = !enabled;
+    if (nav) { nav.hidden = !enabled; nav.textContent = catalogText(config,"nav") || (type === "services" ? (language === "ar" ? "الخدمات" : "Services") : (language === "ar" ? "المنتجات" : "Products")); }
     const title = catalogText(config,"title") || (type === "services" ? (language === "ar" ? "خدماتنا" : "Our services") : (language === "ar" ? "منتجاتنا" : "Our products"));
     const intro = catalogText(config,"intro");
+    const eyebrowNode = document.getElementById(type + "Eyebrow");
+    if (eyebrowNode) eyebrowNode.textContent = catalogText(config,"eyebrow") || (type === "services" ? (language === "ar" ? "ماذا نقدم" : "WHAT WE DO") : (language === "ar" ? "المنتجات والحلول" : "PRODUCTS & SOLUTIONS"));
     const titleNode = document.getElementById(type + "Title");
     const introNode = document.getElementById(type + "Intro");
     if (titleNode) titleNode.textContent = title;
