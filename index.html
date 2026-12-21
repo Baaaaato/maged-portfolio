@@ -54,6 +54,8 @@
 
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#work" data-i18n="navWork">Work</a>
+      <a href="#services" data-catalog-nav="services">Services</a>
+      <a href="#products" data-catalog-nav="products">Products</a>
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
@@ -65,6 +67,7 @@
   </header>
 
   <main>
+    <section class="catalog-detail-view section-shell" id="catalogDetailView" hidden aria-live="polite"></section>
 
     <!-- HERO -->
     <section class="hero section-shell" id="home">
@@ -186,6 +189,19 @@
         </div>
       </div>
 
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="catalog-section services-section section-shell" id="services" hidden>
+      <div class="section-heading"><div><p class="eyebrow" id="servicesEyebrow">WHAT WE DO</p><h2 id="servicesTitle">Services <em>built around you.</em></h2></div><p class="section-note" id="servicesIntro"></p></div>
+      <div class="catalog-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="catalog-section products-section section-shell" id="products" hidden>
+      <div class="section-heading"><div><p class="eyebrow" id="productsEyebrow">PRODUCTS & SOLUTIONS</p><h2 id="productsTitle">Explore our <em>products.</em></h2></div><p class="section-note" id="productsIntro"></p></div>
+      <div class="catalog-grid" id="productsGrid"></div>
     </section>
 
     <!-- ABOUT -->
