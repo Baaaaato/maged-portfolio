@@ -1456,8 +1456,8 @@ function normalizeMarketingCatalog(value={}) {
   const sections=value.sections||{};
   return {
     sections:{
-      services:{enabled:sections.services?.enabled!==false,title_en:sections.services?.title_en||"Our services",title_ar:sections.services?.title_ar||"خدماتنا",intro_en:sections.services?.intro_en||"",intro_ar:sections.services?.intro_ar||""},
-      products:{enabled:sections.products?.enabled!==false,title_en:sections.products?.title_en||"Our products",title_ar:sections.products?.title_ar||"منتجاتنا",intro_en:sections.products?.intro_en||"",intro_ar:sections.products?.intro_ar||""}
+      services:{enabled:sections.services?.enabled!==false,title_en:sections.services?.title_en||"Our services",title_ar:sections.services?.title_ar||"خدماتنا",intro_en:sections.services?.intro_en||"",intro_ar:sections.services?.intro_ar||"",nav_en:sections.services?.nav_en||"Services",nav_ar:sections.services?.nav_ar||"الخدمات",eyebrow_en:sections.services?.eyebrow_en||"WHAT WE DO",eyebrow_ar:sections.services?.eyebrow_ar||"ماذا نقدم"},
+      products:{enabled:sections.products?.enabled!==false,title_en:sections.products?.title_en||"Our products",title_ar:sections.products?.title_ar||"منتجاتنا",intro_en:sections.products?.intro_en||"",intro_ar:sections.products?.intro_ar||"",nav_en:sections.products?.nav_en||"Products",nav_ar:sections.products?.nav_ar||"المنتجات",eyebrow_en:sections.products?.eyebrow_en||"PRODUCTS & SOLUTIONS",eyebrow_ar:sections.products?.eyebrow_ar||"المنتجات والحلول"}
     },
     services:Array.isArray(value.services)?value.services:[],
     products:Array.isArray(value.products)?value.products:[]
@@ -1468,9 +1468,9 @@ function renderCatalogManager(value) {
   ["services","products"].forEach(type=>{
     const config=marketingCatalogState.sections[type];
     $(type==="services"?"catalogServicesEnabled":"catalogProductsEnabled").checked=config.enabled!==false;
-    ["title_en","title_ar","intro_en","intro_ar"].forEach(key=>{
+    ["title_en","title_ar","intro_en","intro_ar","nav_en","nav_ar","eyebrow_en","eyebrow_ar"].forEach(key=>{
       const prefix=type==="services"?"catalogServices":"catalogProducts";
-      const suffix=key==="title_en"?"TitleEn":key==="title_ar"?"TitleAr":key==="intro_en"?"IntroEn":"IntroAr";
+      const suffix=key.split("_")[0].replace(/^./,c=>c.toUpperCase())+key.split("_")[1].toUpperCase();
       if($(prefix+suffix))$(prefix+suffix).value=config[key]||"";
     });
   });
@@ -1520,6 +1520,8 @@ $("catalogSettingsForm")?.addEventListener("submit",async event=>{
     config.enabled=$(type==="services"?"catalogServicesEnabled":"catalogProductsEnabled").checked;
     config.title_en=$(prefix+"TitleEn").value.trim();config.title_ar=$(prefix+"TitleAr").value.trim();
     config.intro_en=$(prefix+"IntroEn").value.trim();config.intro_ar=$(prefix+"IntroAr").value.trim();
+    config.nav_en=$(prefix+"NavEn").value.trim();config.nav_ar=$(prefix+"NavAr").value.trim();
+    config.eyebrow_en=$(prefix+"EyebrowEn").value.trim();config.eyebrow_ar=$(prefix+"EyebrowAr").value.trim();
   });
   await persistMarketingCatalog("Section settings saved.");
 });
