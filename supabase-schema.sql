@@ -212,7 +212,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $roya$
 begin
   insert into public.client_profiles (user_id, email, full_name)
   values (
@@ -228,7 +228,7 @@ begin
         end;
   return new;
 end;
-$;
+$roya$;
 
 drop trigger if exists roya_sync_client_profile_from_auth on auth.users;
 create trigger roya_sync_client_profile_from_auth
