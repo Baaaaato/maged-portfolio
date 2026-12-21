@@ -201,8 +201,45 @@ create table if not exists public.client_profiles (
   phone text not null default '',
   company text not null default '',
   created_at timestamptz not null default now(),
+  email text not null default '',
   updated_at timestamptz not null default now()
 );
+alter table public.client_profiles add column if not exists email text not null default '';
+
+-- Keep the verified Auth email available to the admin notification workflow.
+create or replace function public.sync_roya_client_profile_from_auth()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $roya$
+begin
+  insert into public.client_profiles (user_id, email, full_name)
+  values (
+    new.id,
+    coalesce(new.email, ''),
+    coalesce(new.raw_user_meta_data->>'full_name', '')
+  )
+  on conflict (user_id) do update
+    set email = excluded.email,
+        full_name = case
+          when public.client_profiles.full_name = '' then excluded.full_name
+          else public.client_profiles.full_name
+        end;
+  return new;
+end;
+$roya$;
+
+drop trigger if exists roya_sync_client_profile_from_auth on auth.users;
+create trigger roya_sync_client_profile_from_auth
+  after insert or update of email on auth.users
+  for each row execute function public.sync_roya_client_profile_from_auth();
+
+insert into public.client_profiles (user_id, email, full_name)
+select id, coalesce(email, ''), coalesce(raw_user_meta_data->>'full_name', '')
+from auth.users
+on conflict (user_id) do update set email = excluded.email;
+
 alter table public.client_profiles enable row level security;
 drop policy if exists "Clients can read own profile" on public.client_profiles;
 create policy "Clients can read own profile" on public.client_profiles for select to authenticated using (user_id = auth.uid());
