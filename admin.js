@@ -588,6 +588,7 @@ async function loadWebsiteSettings() {
   renderSocialEditor(content.socials || []);
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
+  renderCatalogManager(content.marketing_catalog || {});
   renderCustomTextFields(data.site_content || {});
   renderCompanyIdentityFields(content.company || {});
   renderIdentitySettings(content);
@@ -1448,10 +1449,106 @@ setAdminLanguage(adminLanguage);
 document.querySelectorAll(".admin-nav[data-page-target]").forEach(button => button.addEventListener("click", () => { if (button.dataset.pageTarget === "marketing") loadMarketingInsights(); }));
 
 
+
+/* Services and products manager — persisted inside site_content without a schema change. */
+let marketingCatalogState = {sections:{services:{enabled:true},products:{enabled:true}},services:[],products:[]};
+function normalizeMarketingCatalog(value={}) {
+  const sections=value.sections||{};
+  return {
+    sections:{
+      services:{enabled:sections.services?.enabled!==false,title_en:sections.services?.title_en||"Our services",title_ar:sections.services?.title_ar||"خدماتنا",intro_en:sections.services?.intro_en||"",intro_ar:sections.services?.intro_ar||""},
+      products:{enabled:sections.products?.enabled!==false,title_en:sections.products?.title_en||"Our products",title_ar:sections.products?.title_ar||"منتجاتنا",intro_en:sections.products?.intro_en||"",intro_ar:sections.products?.intro_ar||""}
+    },
+    services:Array.isArray(value.services)?value.services:[],
+    products:Array.isArray(value.products)?value.products:[]
+  };
+}
+function renderCatalogManager(value) {
+  marketingCatalogState=normalizeMarketingCatalog(value);
+  ["services","products"].forEach(type=>{
+    const config=marketingCatalogState.sections[type];
+    $(type==="services"?"catalogServicesEnabled":"catalogProductsEnabled").checked=config.enabled!==false;
+    ["title_en","title_ar","intro_en","intro_ar"].forEach(key=>{
+      const field=$(type==="services"?"catalogServices":"catalogProducts");
+      const suffix=key==="title_en"?"TitleEn":key==="title_ar"?"TitleAr":key==="intro_en"?"IntroEn":"IntroAr";
+      if(field&&$(field.id+suffix))$(field.id+suffix).value=config[key]||"";
+    });
+  });
+  renderCatalogItems();
+}
+function renderCatalogItems() {
+  const host=$("catalogItemsList");if(!host)return;
+  const all=[...marketingCatalogState.services.map(x=>({...x,_type:"services"})),...marketingCatalogState.products.map(x=>({...x,_type:"products"}))].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  host.innerHTML=all.length?all.map(item=>'<article class="catalog-admin-item"><div><strong>'+safe(item.title_en||item.title_ar||"Untitled")+'</strong><p>'+ (item._type==="services"?"Service":"Product") +' · '+safe(item.slug||"")+' · '+(item.published===false?"Draft":"Published")+' · '+(item.visible===false?"Hidden":"Visible")+'</p></div><div class="catalog-admin-actions"><button class="admin-button secondary" type="button" data-catalog-edit="'+item._type+':'+safe(item.id)+'">Edit</button><button class="admin-button secondary" type="button" data-catalog-toggle="'+item._type+':'+safe(item.id)+'">'+(item.visible===false?"Show":"Hide")+'</button><button class="admin-button danger" type="button" data-catalog-delete="'+item._type+':'+safe(item.id)+'">Delete</button></div></article>').join(""):'<p class="hint">No services or products yet. Add your first item above.</p>';
+  host.querySelectorAll("[data-catalog-edit]").forEach(button=>button.addEventListener("click",()=>{const [type,id]=button.dataset.catalogEdit.split(":");const item=marketingCatalogState[type].find(x=>String(x.id)===id);if(item)fillCatalogItemForm(type,item);}));
+  host.querySelectorAll("[data-catalog-toggle]").forEach(button=>button.addEventListener("click",async()=>{const [type,id]=button.dataset.catalogToggle.split(":");const item=marketingCatalogState[type].find(x=>String(x.id)===id);if(!item)return;item.visible=item.visible===false;await persistMarketingCatalog("Visibility updated.");}));
+  host.querySelectorAll("[data-catalog-delete]").forEach(button=>button.addEventListener("click",async()=>{const [type,id]=button.dataset.catalogDelete.split(":");if(!window.confirm("Delete this "+(type==="services"?"service":"product")+"?"))return;marketingCatalogState[type]=marketingCatalogState[type].filter(x=>String(x.id)!==id);await persistMarketingCatalog("Item deleted.");}));
+}
+function fillCatalogItemForm(type,item={}) {
+  $("catalogItemType").value=type;$("catalogItemId").value=item.id||"";
+  $("catalogSlug").value=item.slug||"";$("catalogTitleEn").value=item.title_en||"";$("catalogTitleAr").value=item.title_ar||"";
+  $("catalogSummaryEn").value=item.summary_en||"";$("catalogSummaryAr").value=item.summary_ar||"";
+  $("catalogDescriptionEn").value=item.description_en||"";$("catalogDescriptionAr").value=item.description_ar||"";
+  $("catalogPriceEn").value=item.price_en||"";$("catalogPriceAr").value=item.price_ar||"";
+  $("catalogCoverUrl").value=item.cover_url||"";$("catalogFeaturesEn").value=item.features_en||"";$("catalogFeaturesAr").value=item.features_ar||"";
+  $("catalogCtaEn").value=item.cta_en||"";$("catalogCtaAr").value=item.cta_ar||"";
+  $("catalogOrder").value=Number(item.order)||0;$("catalogVisible").checked=item.visible!==false;$("catalogPublished").checked=item.published!==false;
+  $("catalogItemStatus").textContent=item.id?"Editing saved item.":"Creating a new item.";
+  $("catalogItemForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetCatalogItemForm() {
+  $("catalogItemForm")?.reset();$("catalogItemId").value="";$("catalogOrder").value=0;$("catalogVisible").checked=true;$("catalogPublished").checked=true;$("catalogCoverUrl").value="";$("catalogItemStatus").textContent="";
+}
+function catalogSlug(value) {
+  return String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
+}
+async function persistMarketingCatalog(message) {
+  const statusNode=$("catalogManagerStatus");if(statusNode)statusNode.textContent="Saving…";
+  try{
+    const {data,error}=await supabase.from("site_settings").select("site_content").eq("id",1).maybeSingle();if(error)throw error;
+    const siteContent={...(data?.site_content||{}),marketing_catalog:marketingCatalogState};
+    const {error:saveError}=await supabase.from("site_settings").upsert({id:1,site_content:siteContent},{onConflict:"id"});if(saveError)throw saveError;
+    settingsData={...(settingsData||{}),site_content:siteContent};
+    if(statusNode)statusNode.textContent=message+" Refresh the public site to see the update.";
+    renderCatalogItems();
+  }catch(error){if(statusNode)statusNode.textContent="Could not save: "+(error.message||"Unknown error");}
+}
+$("catalogSettingsForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  ["services","products"].forEach(type=>{
+    const config=marketingCatalogState.sections[type],prefix=type==="services"?"catalogServices":"catalogProducts";
+    config.enabled=$(type==="services"?"catalogServicesEnabled":"catalogProductsEnabled").checked;
+    config.title_en=$(prefix+"TitleEn").value.trim();config.title_ar=$(prefix+"TitleAr").value.trim();
+    config.intro_en=$(prefix+"IntroEn").value.trim();config.intro_ar=$(prefix+"IntroAr").value.trim();
+  });
+  await persistMarketingCatalog("Section settings saved.");
+});
+$("addCatalogService")?.addEventListener("click",()=>{resetCatalogItemForm();fillCatalogItemForm("services");});
+$("addCatalogProduct")?.addEventListener("click",()=>{resetCatalogItemForm();fillCatalogItemForm("products");});
+$("catalogResetButton")?.addEventListener("click",resetCatalogItemForm);
+$("catalogItemForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const type=$("catalogItemType").value==="products"?"products":"services";
+  const id=$("catalogItemId").value||("catalog-"+(window.crypto?.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2,8)));
+  let coverUrl=$("catalogCoverUrl").value.trim();const file=$("catalogCoverFile").files[0];
+  try{
+    if(file){if(!file.type.startsWith("image/"))throw new Error("Cover image must be an image file.");coverUrl=await uploadFile(file,"catalogCoverProgress","catalogCoverStatus");}
+    const titleEn=$("catalogTitleEn").value.trim(),titleAr=$("catalogTitleAr").value.trim();
+    if(!titleEn&&!titleAr)throw new Error("Enter the item title in at least one language.");
+    const slug=catalogSlug($("catalogSlug").value.trim()||titleEn||titleAr)||id.replace(/[^a-z0-9-]/gi,"").slice(-24);
+    const item={id,slug,title_en:titleEn,title_ar:titleAr,summary_en:$("catalogSummaryEn").value.trim(),summary_ar:$("catalogSummaryAr").value.trim(),description_en:$("catalogDescriptionEn").value.trim(),description_ar:$("catalogDescriptionAr").value.trim(),price_en:$("catalogPriceEn").value.trim(),price_ar:$("catalogPriceAr").value.trim(),cover_url:coverUrl,features_en:$("catalogFeaturesEn").value.trim(),features_ar:$("catalogFeaturesAr").value.trim(),cta_en:$("catalogCtaEn").value.trim(),cta_ar:$("catalogCtaAr").value.trim(),order:Number($("catalogOrder").value)||0,visible:$("catalogVisible").checked,published:$("catalogPublished").checked};
+    const existing=marketingCatalogState[type].findIndex(x=>String(x.id)===String(id));
+    if(existing>=0)marketingCatalogState[type][existing]=item;else marketingCatalogState[type].push(item);
+    await persistMarketingCatalog(type==="services"?"Service saved.":"Product saved.");
+    resetCatalogItemForm();$("catalogCoverFile").value="";
+  }catch(error){$("catalogItemStatus").textContent=error.message||"Could not save item.";}
+});
+
 /* MAGED site editor: layout controls and browser-local drafts. */
 const SITE_LAYOUT_DEFAULT = {
   sections: [
     {id:"hero",label:"Hero",visible:true},{id:"work",label:"Work / Projects",visible:true},
+    {id:"services",label:"Services",visible:true},{id:"products",label:"Products",visible:true},
     {id:"about",label:"About",visible:true},{id:"partners",label:"Collaborations",visible:true},
     {id:"team",label:"Team",visible:true},{id:"reviews",label:"Client reviews",visible:true},
     {id:"contact",label:"Contact",visible:true}
