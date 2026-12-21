@@ -90,6 +90,12 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || SITE_ORIGIN;
 
+    // Keep the legacy hostname available, but send normal browser navigation to RO'YA.
+    if (url.hostname === "maged-portfolio.baaaaato.workers.dev" &&
+        (request.method === "GET" || request.method === "HEAD")) {
+      return Response.redirect("https://roya.baaaaato.workers.dev" + url.pathname + url.search, 302);
+    }
+
     if (url.pathname !== "/api/email") return env.ASSETS.fetch(request);
     if (!ALLOWED_ORIGINS.has(origin)) return json({ success: false, error: "Origin not allowed." }, 403, origin);
     if (request.method === "OPTIONS") return json({ success: true });
