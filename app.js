@@ -14,7 +14,7 @@ import {
 
 const translations = {
   en: {
-    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.",
+    navWork:"Work", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"LET’S WORK TOGETHER", clientPortalTitle:"Become a client", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.", clientWelcome:"Welcome back", clientDashboard:"Client space", clientOverview:"Overview", clientNewRequest:"New request", clientMyRequests:"My requests", clientProfile:"My profile", clientNoRequests:"No requests yet. Start by submitting your first project.", clientRequestTitle:"Project name", clientService:"Service type", clientDetails:"Project details", clientBudget:"Estimated budget", clientSubmitRequest:"Submit request", clientRequestSuccess:"Your request was submitted successfully.", clientRequestError:"Could not submit your request. Please try again.", clientProfileSave:"Save my details", clientProfileSaved:"Your profile has been updated.", clientStatusNew:"New", clientStatusReviewing:"Under review", clientStatusProgress:"In progress", clientStatusCompleted:"Completed", clientStatusCancelled:"Cancelled", clientRequestsCount:"Total requests", clientAccountEmail:"Email address", clientCompany:"Company (optional)", clientPhoneLabel:"Phone number", clientDashboardSetup:"To enable saved requests, apply the database update from supabase-schema.sql.",
     cookieSettings:"Cookie settings", cookieTitle:"Your privacy matters", cookieDescription:"We use essential storage to run this site. With your permission, optional analytics and marketing technologies help us improve your experience.", cookiePrivacy:"Read our privacy policy", cookieAcceptAll:"Accept all", cookieReject:"Reject optional", cookieCustomize:"Customize", cookieEssential:"Essential", cookieEssentialDesc:"Required for security and core site functions.", cookieAlwaysOn:"Always on", cookieAnalytics:"Analytics", cookieAnalyticsDesc:"Help us understand visits and popular content.", cookieMarketing:"Marketing", cookieMarketingDesc:"Allow measurement of marketing campaigns.", cookieSave:"Save my choices",
     eyebrow:"CREATIVE VISUAL ARTIST",
     heroTitle:'Visual stories.<br><em>Lasting impact.</em>',
@@ -49,7 +49,7 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.",
+    navWork:"الأعمال", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"خلينا نشتغل مع بعض", clientPortalTitle:"كن عميلاً", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.", clientWelcome:"مرحباً بعودتك", clientDashboard:"مساحة العميل", clientOverview:"نظرة عامة", clientNewRequest:"طلب جديد", clientMyRequests:"طلباتي", clientProfile:"ملفي الشخصي", clientNoRequests:"لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.", clientRequestTitle:"اسم المشروع", clientService:"نوع الخدمة", clientDetails:"وصف المشروع", clientBudget:"الميزانية التقريبية", clientSubmitRequest:"إرسال الطلب", clientRequestSuccess:"تم إرسال طلبك بنجاح.", clientRequestError:"تعذر إرسال الطلب. حاول مرة أخرى.", clientProfileSave:"حفظ بياناتي", clientProfileSaved:"تم تحديث بياناتك.", clientStatusNew:"جديد", clientStatusReviewing:"قيد المراجعة", clientStatusProgress:"قيد التنفيذ", clientStatusCompleted:"مكتمل", clientStatusCancelled:"ملغي", clientRequestsCount:"إجمالي الطلبات", clientAccountEmail:"البريد الإلكتروني", clientCompany:"الشركة (اختياري)", clientPhoneLabel:"رقم الهاتف", clientDashboardSetup:"لتفعيل حفظ الطلبات، يلزم تطبيق تحديث قاعدة البيانات من ملف supabase-schema.sql.",
     cookieSettings:"إعدادات ملفات الارتباط", cookieTitle:"خصوصيتك تهمنا", cookieDescription:"نستخدم التخزين الضروري لتشغيل الموقع. وبموافقتك، تساعدنا تقنيات التحليلات والتسويق الاختيارية على تحسين تجربتك.", cookiePrivacy:"اطّلع على سياسة الخصوصية", cookieAcceptAll:"قبول الكل", cookieReject:"رفض الاختياري", cookieCustomize:"تخصيص الاختيارات", cookieEssential:"ضرورية", cookieEssentialDesc:"مطلوبة للأمان وتشغيل الوظائف الأساسية للموقع.", cookieAlwaysOn:"مفعّلة دائماً", cookieAnalytics:"التحليلات", cookieAnalyticsDesc:"تساعدنا على فهم الزيارات والمحتوى الأكثر مشاهدة.", cookieMarketing:"التسويق", cookieMarketingDesc:"تسمح بقياس أداء الحملات التسويقية.", cookieSave:"حفظ اختياراتي",
     eyebrow:"مبدع بصري",
     heroTitle:'حكايات بصرية.<br><em>تأثير يدوم.</em>',
@@ -505,6 +505,7 @@ function updateFooterClock(){
  clockEl.textContent=new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hour12:true}).format(now);
 }
 let clientCoordinates=null;
+let activeClientSession=null;
 const portal=document.getElementById("clientPortalDialog");
 const drawerBackdrop=document.getElementById("clientDrawerBackdrop");
 function portalStatus(message,isError=false){const el=document.getElementById("clientPortalStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9c91":"var(--gold-light)";}}
@@ -516,7 +517,7 @@ function openClientDrawer(){
  if(!supabase){portalStatus(language==="ar"?"خدمة الحسابات غير مهيأة حالياً. يمكنك التواصل معنا مباشرة.":"Account service is not configured yet. You can contact us directly.",true);return;}
  supabase.auth.getSession().then(({data:{session}})=>{
   const account=document.getElementById("clientPortalAccount");
-  if(session){document.getElementById("clientRegisterForm").hidden=true;document.getElementById("clientLoginForm").hidden=true;account.hidden=false;document.getElementById("clientPortalAccountText").textContent=session.user.email||"";}
+  if(session){syncClientAuthUI(session);}
   else{account.hidden=true;setClientTab("register");}
  });
 }
@@ -620,13 +621,70 @@ document.querySelectorAll("[data-auth-provider]").forEach(button=>button.addEven
   if(error)throw error;
  }catch(error){portalStatus(error.message||"Social sign-in failed.",true);button.disabled=false;}
 }));
+function clientLabel(ar,en){return language==="ar"?ar:en;}
+function clientStatusLabel(status){
+ const labels={new:clientLabel("جديد","New"),reviewing:clientLabel("قيد المراجعة","Under review"),in_progress:clientLabel("قيد التنفيذ","In progress"),completed:clientLabel("مكتمل","Completed"),cancelled:clientLabel("ملغي","Cancelled")};
+ return labels[status]||labels.new;
+}
+function setClientView(view){
+ document.querySelectorAll("[data-client-view]").forEach(button=>button.classList.toggle("active",button.dataset.clientView===view));
+ document.querySelectorAll(".client-view-panel").forEach(panel=>panel.hidden=panel.dataset.clientPanel!==view);
+}
+function renderClientRequests(requests){
+ const list=document.getElementById("clientRequestsList"),count=document.getElementById("clientRequestCount");
+ if(!list)return;
+ if(count)count.textContent=String(requests.length);
+ if(!requests.length){list.innerHTML='<div class="client-empty-state"><span>✦</span><p>'+clientLabel("لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.","No requests yet. Start by submitting your first project.")+'</p></div>';return;}
+ list.innerHTML=requests.map(item=>{
+  const date=item.created_at?new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{dateStyle:"medium"}).format(new Date(item.created_at)):"";
+  return '<article class="client-request-item"><div class="client-request-top"><span class="client-request-service">'+escapeHtml(item.service||"")+'</span><span class="client-request-status status-'+escapeAttr(item.status||"new")+'">'+escapeHtml(clientStatusLabel(item.status))+'</span></div><h4>'+escapeHtml(item.title||"")+'</h4><p>'+escapeHtml(item.details||"")+'</p><small>'+escapeHtml(date)+'</small></article>';
+ }).join("");
+}
+async function loadClientDashboard(session){
+ if(!session||!supabase)return;
+ activeClientSession=session;
+ const user=session.user||{},meta=user.user_metadata||{};
+ const fallbackName=meta.full_name||meta.name||user.email?.split("@")[0]||clientLabel("عميل MAGED","MAGED Client");
+ const avatar=meta.avatar_url||meta.picture||"";
+ const nameNode=document.getElementById("clientDashboardName"),emailNode=document.getElementById("clientDashboardEmail"),avatarNode=document.getElementById("clientDashboardAvatar");
+ if(nameNode)nameNode.textContent=fallbackName;
+ if(emailNode)emailNode.textContent=user.email||"";
+ const profileEmail=document.getElementById("clientProfileEmail");if(profileEmail)profileEmail.value=user.email||"";
+ if(avatarNode){if(avatar){avatarNode.src=avatar;avatarNode.hidden=false;}else{avatarNode.removeAttribute("src");avatarNode.hidden=true;}}
+ const accountText=document.getElementById("clientPortalAccountText");if(accountText)accountText.textContent=user.email||fallbackName;
+ const {data:profile,error:profileError}=await supabase.from("client_profiles").select("*").eq("user_id",user.id).maybeSingle();
+ if(profileError){portalStatus(clientLabel("لتفعيل مساحة العميل، طبّق تحديث قاعدة البيانات من ملف supabase-schema.sql.","Apply the database update from supabase-schema.sql to activate the client space."),true);return;}
+ let currentProfile=profile;
+ if(!currentProfile){
+  const {data:created,error}=await supabase.from("client_profiles").upsert({user_id:user.id,full_name:fallbackName,phone:meta.phone||""},{onConflict:"user_id"}).select().single();
+  if(error){portalStatus(error.message,true);return;}currentProfile=created;
+ }
+ const nameInput=document.getElementById("clientProfileName"),phoneInput=document.getElementById("clientProfilePhone"),companyInput=document.getElementById("clientProfileCompany");
+ if(nameInput)nameInput.value=currentProfile.full_name||fallbackName;
+ if(phoneInput)phoneInput.value=currentProfile.phone||meta.phone||"";
+ if(companyInput)companyInput.value=currentProfile.company||"";
+ const {data:requests,error:requestError}=await supabase.from("client_requests").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
+ if(requestError){portalStatus(clientLabel("تعذر تحميل الطلبات. تأكد من تحديث قاعدة البيانات.","Could not load requests. Check the database migration."),true);return;}
+ renderClientRequests(requests||[]);
+ const total=document.getElementById("clientRequestCountOverview");if(total)total.textContent=String((requests||[]).length);
+ const latest=document.getElementById("clientLatestRequest");if(latest)latest.textContent=requests?.[0]?.title||clientLabel("لا توجد طلبات بعد","No requests yet");
+ const welcome=document.getElementById("clientDashboardGreeting");if(welcome)welcome.textContent=clientLabel("مرحباً، ","Welcome, ")+((currentProfile.full_name||fallbackName).split(" ")[0]);
+ const dashboard=document.getElementById("clientDashboard");if(dashboard)dashboard.hidden=false;
+}
 function syncClientAuthUI(session){
- const register=document.getElementById("clientRegisterForm"),login=document.getElementById("clientLoginForm"),account=document.getElementById("clientPortalAccount");
+ const register=document.getElementById("clientRegisterForm"),login=document.getElementById("clientLoginForm"),account=document.getElementById("clientPortalAccount"),social=document.querySelector(".client-social-auth"),tabs=document.querySelector(".client-portal-tabs");
  const accountText=document.getElementById("clientPortalAccountText");
+ activeClientSession=session||null;
  if(session){
-  if(register)register.hidden=true;if(login)login.hidden=true;if(account)account.hidden=false;
+  if(register)register.hidden=true;if(login)login.hidden=true;if(account)account.hidden=false;if(social)social.hidden=true;if(tabs)tabs.hidden=true;
   if(accountText)accountText.textContent=session.user.email||session.user.user_metadata?.full_name||session.user.user_metadata?.name||"Signed in";
+  window.setTimeout(()=>loadClientDashboard(session).catch(error=>portalStatus(error.message,true)),0);
  }else{
+  if(account)account.hidden=true;if(social)social.hidden=false;if(tabs)tabs.hidden=false;
+  if(register&&login){register.hidden=false;login.hidden=true;}
+  const dashboard=document.getElementById("clientDashboard");if(dashboard)dashboard.hidden=true;
+ }
+}else{
   if(account)account.hidden=true;
   if(register&&login){register.hidden=false;login.hidden=true;}
  }
@@ -659,6 +717,23 @@ supabase?.auth.onAuthStateChange((event,session)=>{
 supabase?.auth.getSession().then(({data,error})=>{
  if(error){portalStatus(error.message,true);return;}
  syncClientAuthUI(data.session);
+});
+document.querySelectorAll("[data-client-view]").forEach(button=>button.addEventListener("click",()=>setClientView(button.dataset.clientView)));
+document.getElementById("clientRequestForm")?.addEventListener("submit",async event=>{
+ event.preventDefault();if(!supabase||!activeClientSession)return;
+ const form=event.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;
+ const payload={user_id:activeClientSession.user.id,title:document.getElementById("clientRequestTitle").value.trim(),service:document.getElementById("clientRequestService").value,details:document.getElementById("clientRequestDetails").value.trim(),budget:document.getElementById("clientRequestBudget").value,status:"new"};
+ try{const {error}=await supabase.from("client_requests").insert(payload);if(error)throw error;form.reset();await loadClientDashboard(activeClientSession);setClientView("requests");portalStatus(clientLabel("تم إرسال طلبك بنجاح. حنتواصل معاك قريب.","Your request was submitted. We'll be in touch soon."));}
+ catch(error){portalStatus(error.message||clientLabel("تعذر إرسال الطلب.","Could not submit request."),true);}
+ finally{button.disabled=false;}
+});
+document.getElementById("clientProfileForm")?.addEventListener("submit",async event=>{
+ event.preventDefault();if(!supabase||!activeClientSession)return;
+ const form=event.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;
+ const payload={user_id:activeClientSession.user.id,full_name:document.getElementById("clientProfileName").value.trim(),phone:document.getElementById("clientProfilePhone").value.trim(),company:document.getElementById("clientProfileCompany").value.trim(),updated_at:new Date().toISOString()};
+ try{const {error}=await supabase.from("client_profiles").upsert(payload,{onConflict:"user_id"});if(error)throw error;await loadClientDashboard(activeClientSession);portalStatus(clientLabel("تم تحديث بياناتك.","Your profile was updated."));}
+ catch(error){portalStatus(error.message,true);}
+ finally{button.disabled=false;}
 });
 document.getElementById("clientLogoutButton")?.addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){portalStatus(error.message,true);return;}document.getElementById("clientPortalAccount").hidden=true;setClientTab("register");portalStatus(language==="ar"?"تم تسجيل الخروج.":"Signed out.");});
 
