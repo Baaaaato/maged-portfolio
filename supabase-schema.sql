@@ -236,3 +236,19 @@ create policy "Admins can view all client requests" on public.client_requests fo
 drop policy if exists "Admins can update client requests" on public.client_requests;
 create policy "Admins can update client requests" on public.client_requests for update to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid())) with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 grant select, insert, update on public.client_requests to authenticated;
+
+-- Private client project deliveries.
+alter table public.client_requests add column if not exists delivery_message text not null default '';
+alter table public.client_requests add column if not exists delivery_files jsonb not null default '[]'::jsonb;
+alter table public.client_requests add column if not exists delivery_links jsonb not null default '[]'::jsonb;
+insert into storage.buckets(id,name,public,file_size_limit) values('client-deliveries','client-deliveries',false,52428800) on conflict(id) do update set public=false,file_size_limit=52428800;
+drop policy if exists "MAGED admins can read client deliveries" on storage.objects;
+create policy "MAGED admins can read client deliveries" on storage.objects for select to authenticated using(bucket_id='client-deliveries' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
+drop policy if exists "MAGED clients can read their completed deliveries" on storage.objects;
+create policy "MAGED clients can read their completed deliveries" on storage.objects for select to authenticated using(bucket_id='client-deliveries' and exists(select 1 from public.client_requests r where r.id::text=split_part(storage.objects.name,'/',1) and r.user_id=auth.uid() and r.status='completed'));
+drop policy if exists "MAGED admins can upload client deliveries" on storage.objects;
+create policy "MAGED admins can upload client deliveries" on storage.objects for insert to authenticated with check(bucket_id='client-deliveries' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
+drop policy if exists "MAGED admins can update client deliveries" on storage.objects;
+create policy "MAGED admins can update client deliveries" on storage.objects for update to authenticated using(bucket_id='client-deliveries' and exists(select 1 from public.admin_users a where a.user_id=auth.uid())) with check(bucket_id='client-deliveries' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
+drop policy if exists "MAGED admins can delete client deliveries" on storage.objects;
+create policy "MAGED admins can delete client deliveries" on storage.objects for delete to authenticated using(bucket_id='client-deliveries' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
