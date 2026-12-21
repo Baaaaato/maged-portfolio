@@ -98,6 +98,21 @@ let supabase = null;
 let websiteSettings = null;
 let featuredIndex = 0;
 let featuredTimer = null;
+async function sendRoyaEmailNotification(eventName, requestId, accessToken) {
+  if (!requestId || !accessToken) return { success: false, skipped: true };
+  const response = await fetch("/api/email", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: "Bearer " + accessToken
+    },
+    body: JSON.stringify({ event: eventName, requestId })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.success) throw new Error(result.error || "Email notification failed.");
+  return result;
+}
+
 
 const grid = document.querySelector("#projectGrid");
 const dialog = document.querySelector("#projectDialog");
@@ -844,7 +859,7 @@ document.getElementById("clientRequestForm")?.addEventListener("submit",async ev
  event.preventDefault();if(!supabase||!activeClientSession)return;
  const form=event.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;
  const payload={user_id:activeClientSession.user.id,title:document.getElementById("clientRequestTitle").value.trim(),service:document.getElementById("clientRequestService").value,details:document.getElementById("clientRequestDetails").value.trim(),budget:document.getElementById("clientRequestBudget").value,status:"new"};
- try{const {error}=await supabase.from("client_requests").insert(payload);if(error)throw error;form.reset();await loadClientDashboard(activeClientSession);setClientView("requests");portalStatus(clientLabel("تم إرسال طلبك بنجاح. حنتواصل معاك قريب.","Your request was submitted. We'll be in touch soon."));}
+ try{const {data:created,error}=await supabase.from("client_requests").insert(payload).select("id").single();if(error)throw error;form.reset();await loadClientDashboard(activeClientSession);setClientView("requests");portalStatus(clientLabel("تم إرسال طلبك بنجاح. حنتواصل معاك قريب.","Your request was submitted. We'll be in touch soon."));try{const {data:{session}}=await supabase.auth.getSession();await sendRoyaEmailNotification("request_received",created.id,session?.access_token);}catch(emailError){console.warn("RO'YA email notification:",emailError.message);}}
  catch(error){portalStatus(error.message||clientLabel("تعذر إرسال الطلب.","Could not submit request."),true);}
  finally{button.disabled=false;}
 });

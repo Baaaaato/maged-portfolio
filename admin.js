@@ -199,6 +199,23 @@ function status(id, message, isError = false) {
   $(id).style.color = isError ? "#e08d7c" : "#c9a96e";
 }
 
+
+async function sendRoyaAdminEmailNotification(eventName, requestId) {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) throw new Error("Administrator session expired.");
+  const response = await fetch("/api/email", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: "Bearer " + session.access_token
+    },
+    body: JSON.stringify({ event: eventName, requestId })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.success) throw new Error(result.error || "Email notification failed.");
+  return result;
+}
+
 function configured() {
   return SUPABASE_URL.startsWith("https://") &&
     SUPABASE_ANON_KEY &&
@@ -1265,7 +1282,7 @@ $("clientRequestsList")?.addEventListener("click",async e=>{
  d.disabled=true;state.textContent="Uploading…";
  try{const {data:old,error:re}=await supabase.from("client_requests").select("delivery_files").eq("id",id).single();if(re)throw re;const stored=Array.isArray(old.delivery_files)?old.delivery_files:[],added=[];
  for(const file of files){const path=id+"/"+crypto.randomUUID()+"-"+file.name.replace(/[\\/]/g,"_").slice(0,180),{error}=await supabase.storage.from("client-deliveries").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(error)throw error;added.push({path,name:file.name,mime:file.type||"application/octet-stream",size:file.size});}
- const {error}=await supabase.from("client_requests").update({delivery_message:message,delivery_files:[...stored,...added],delivery_links:links,status:"completed",updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;state.textContent="Delivered — status completed.";await loadClientRequests();
+ const {error}=await supabase.from("client_requests").update({delivery_message:message,delivery_files:[...stored,...added],delivery_links:links,status:"completed",updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;state.textContent="Delivered — status completed. Sending client emails…";try{await sendRoyaAdminEmailNotification("completed",id);await sendRoyaAdminEmailNotification("delivered",id);state.textContent="Delivered — completion and delivery emails sent.";}catch(emailError){state.textContent="Project delivered, but email notification failed: "+emailError.message;}await loadClientRequests();
  }catch(err){state.textContent=err.message}finally{d.disabled=false}return;}
  const b=e.target.closest("[data-request-note-save]");if(!b)return;const c=b.closest("[data-request-id]"),field=c.querySelector("[data-request-note]"),state=c.querySelector("[data-request-note-state]");b.disabled=true;
  try{const {error}=await supabase.from("client_requests").update({admin_note:field.value.trim(),updated_at:new Date().toISOString()}).eq("id",b.dataset.requestNoteSave);if(error)throw error;state.textContent="Saved."}catch(err){state.textContent=err.message}finally{b.disabled=false}
@@ -1277,7 +1294,8 @@ $("clientRequestsList")?.addEventListener("change",async event=>{
  try{
   const {error}=await supabase.from("client_requests").update({status:nextStatus,updated_at:new Date().toISOString()}).eq("id",id);
   if(error)throw error;
-  if(state)state.textContent=adminLanguage==="ar"?"تم تحديث الحالة":"Status updated";
+  if(nextStatus==="in_progress" || nextStatus==="completed") { try { await sendRoyaAdminEmailNotification(nextStatus==="in_progress"?"processing":"completed",id); } catch(emailError) { console.warn("RO'YA status email:",emailError.message); if(state)state.textContent="Status updated, but email failed: "+emailError.message; } }
+  if(state && !state.textContent.includes("email failed"))state.textContent=adminLanguage==="ar"?"تم تحديث الحالة":"Status updated";
   await loadClientRequests();
  }catch(error){if(state)state.textContent=error.message||"Could not update status.";select.disabled=false;}
 });
