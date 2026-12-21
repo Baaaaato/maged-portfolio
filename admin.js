@@ -1469,9 +1469,9 @@ function renderCatalogManager(value) {
     const config=marketingCatalogState.sections[type];
     $(type==="services"?"catalogServicesEnabled":"catalogProductsEnabled").checked=config.enabled!==false;
     ["title_en","title_ar","intro_en","intro_ar"].forEach(key=>{
-      const field=$(type==="services"?"catalogServices":"catalogProducts");
+      const prefix=type==="services"?"catalogServices":"catalogProducts";
       const suffix=key==="title_en"?"TitleEn":key==="title_ar"?"TitleAr":key==="intro_en"?"IntroEn":"IntroAr";
-      if(field&&$(field.id+suffix))$(field.id+suffix).value=config[key]||"";
+      if($(prefix+suffix))$(prefix+suffix).value=config[key]||"";
     });
   });
   renderCatalogItems();
