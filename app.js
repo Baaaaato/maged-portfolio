@@ -637,7 +637,7 @@ function renderClientRequests(requests){
  if(!requests.length){list.innerHTML='<div class="client-empty-state"><span>✦</span><p>'+clientLabel("لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.","No requests yet. Start by submitting your first project.")+'</p></div>';return;}
  list.innerHTML=requests.map(item=>{
   const date=item.created_at?new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{dateStyle:"medium"}).format(new Date(item.created_at)):"";
-  return '<article class="client-request-item"><div class="client-request-top"><span class="client-request-service">'+escapeHtml(item.service||"")+'</span><span class="client-request-status status-'+escapeAttr(item.status||"new")+'">'+escapeHtml(clientStatusLabel(item.status))+'</span></div><h4>'+escapeHtml(item.title||"")+'</h4><p>'+escapeHtml(item.details||"")+'</p><small>'+escapeHtml(date)+'</small></article>';
+  return '<article class="client-request-item"><div class="client-request-top"><span class="client-request-service">'+escapeHtml(item.service||"")+'</span><span class="client-request-status status-'+escapeAttr(item.status||"new")+'">'+escapeHtml(clientStatusLabel(item.status))+'</span></div><h4>'+escapeHtml(item.title||"")+'</h4><p>'+escapeHtml(item.details||"")+'</p>'+(item.admin_note?'<div class="client-request-admin-message"><strong>'+clientLabel("تحديث من الإدارة","Update from the team")+'</strong><p>'+escapeHtml(item.admin_note)+'</p><small>'+clientLabel("آخر تحديث: ","Last updated: ")+escapeHtml(item.updated_at?new Intl.DateTimeFormat(language==="ar"?"ar-AE":"en-GB",{dateStyle:"medium",timeStyle:"short"}).format(new Date(item.updated_at)):"")+'</small></div>':'')+'<small>'+escapeHtml(date)+'</small></article>';
  }).join("");
 }
 async function loadClientDashboard(session){
