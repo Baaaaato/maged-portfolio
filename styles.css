@@ -3548,14 +3548,27 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
 :root[data-preview-theme="gold"] .project-card:hover,:root[data-preview-theme="editorial"] .project-card:hover{transform:translateY(-4px)}
 
 
-/* Neon Afterdark — strengthen text contrast and readability */
+/* Neon Afterdark — preview palette must override inline colors from saved site settings */
 :root[data-preview-theme="neon"]{
-  --text:#f7f5ff;
-  --muted:#d2c9e8;
-  --muted-2:#b9afd2;
-  --heading-text:#ffffff;
+  --bg:#080710 !important;
+  --bg-soft:#100d1c !important;
+  --panel:#151124 !important;
+  --panel-raised:#211735 !important;
+  --gold:#b44cff !important;
+  --gold-light:#e0a6ff !important;
+  --gold-dim:#7430a5 !important;
+  --text:#f7f5ff !important;
+  --muted:#d2c9e8 !important;
+  --muted-2:#b9afd2 !important;
+  --heading-text:#ffffff !important;
+  --line:rgba(191,111,255,.28) !important;
+  --line-soft:rgba(216,172,255,.12) !important;
 }
-:root[data-preview-theme="neon"] .main-nav{color:#eee8ff}
+:root[data-preview-theme="neon"] body{
+  color:#f7f5ff !important;
+  background:radial-gradient(ellipse at 76% 8%,rgba(153,48,255,.22),transparent 34rem),radial-gradient(ellipse at 10% 45%,rgba(0,190,255,.10),transparent 30rem),#080710 !important;
+}
+:root[data-preview-theme="neon"] .main-nav{color:#f0eaff}
 :root[data-preview-theme="neon"] .hero-description,
 :root[data-preview-theme="neon"] .section-note,
 :root[data-preview-theme="neon"] .about-copy>p:not(.eyebrow),
@@ -3571,37 +3584,38 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
 :root[data-preview-theme="neon"] .team-role{color:#e2a6ff}
 :root[data-preview-theme="neon"] .filter-button{color:#e5ddf5}
 :root[data-preview-theme="neon"] .site-footer,
-:root[data-preview-theme="neon"] .site-footer a:not(.wordmark){color:#c9bfdf}
+:root[data-preview-theme="neon"] .site-footer a:not(.wordmark){color:#d8ccef}
+:root[data-preview-theme="neon"] .site-footer .admin-entry{color:#d7a8ff}
 :root[data-preview-theme="neon"] .hero-side-note,
-:root[data-preview-theme="neon"] .hero-footer{color:#c2b8dc}
+:root[data-preview-theme="neon"] .hero-footer{color:#d2c9e8}
 :root[data-preview-theme="neon"] .project-results-line,
 :root[data-preview-theme="neon"] .project-open-hint{color:#e9e1fb}
-
-
-/* Fix neon preview: keep the non-emphasis part of section titles readable */
-:root[data-preview-theme="neon"] body .section-heading h2,
-:root[data-preview-theme="neon"] body .section-heading h2:not(em) {
-  color: #f7f5ff !important;
-  -webkit-text-fill-color: #f7f5ff !important;
-  opacity: 1 !important;
-  text-shadow: 0 0 18px rgba(205,190,255,.16);
+:root[data-preview-theme="neon"] .project-placeholder{color:#e0a6ff}
+:root[data-preview-theme="neon"] .section-heading h2{
+  color:#f7f5ff !important;
+  -webkit-text-fill-color:#f7f5ff !important;
+  text-shadow:0 0 18px rgba(205,190,255,.16);
 }
-:root[data-preview-theme="neon"] body .section-heading h2 em {
-  color: #46f4ee !important;
-  -webkit-text-fill-color: #46f4ee !important;
-  text-shadow: 0 0 12px rgba(70,244,238,.75), 0 0 30px rgba(70,190,255,.35);
+:root[data-preview-theme="neon"] .section-heading h2 em,
+:root[data-preview-theme="neon"] .hero h1 em,
+:root[data-preview-theme="neon"] .about-copy h2 em{
+  color:#65f7f0 !important;
+  -webkit-text-fill-color:#65f7f0 !important;
+  text-shadow:0 0 12px rgba(70,244,238,.55);
 }
-
-/* Neon Afterdark: final high-contrast pass for all inherited and legacy text styles */
-:root[data-preview-theme="neon"] body :is(h1,h2,h3,h4,p,li,label,small,a,span,strong,em,blockquote,figcaption,dt,dd){
-  color:#f0eaff !important;
-  -webkit-text-fill-color:#f0eaff !important;
-  opacity:1 !important;
-  text-shadow:none;
+:root[data-preview-theme="neon"] .gold-button{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
 }
-:root[data-preview-theme="neon"] body :is(h1,h2,h3,h4){color:#fff !important;-webkit-text-fill-color:#fff !important}
-:root[data-preview-theme="neon"] body :is(.eyebrow,.project-category,.team-role,.catalog-card-kind){color:#e8b6ff !important;-webkit-text-fill-color:#e8b6ff !important}
-:root[data-preview-theme="neon"] body :is(.gold-button,.gold-button *,button,.filter-button){color:#fff !important;-webkit-text-fill-color:#fff !important}
-:root[data-preview-theme="neon"] body :is(.section-heading h2 em,.hero h1 em,.about-copy h2 em){color:#65f7f0 !important;-webkit-text-fill-color:#65f7f0 !important}
-:root[data-preview-theme="neon"] body :is(input,textarea,select){color:#fff !important;-webkit-text-fill-color:#fff !important}
-:root[data-preview-theme="neon"] body :is(input,textarea,select)::placeholder{color:#c9bddf !important;-webkit-text-fill-color:#c9bddf !important;opacity:1}
+:root[data-preview-theme="neon"] input,
+:root[data-preview-theme="neon"] textarea,
+:root[data-preview-theme="neon"] select{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+:root[data-preview-theme="neon"] input::placeholder,
+:root[data-preview-theme="neon"] textarea::placeholder{
+  color:#c9bddf !important;
+  -webkit-text-fill-color:#c9bddf !important;
+  opacity:1;
+}
