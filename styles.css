@@ -3700,3 +3700,21 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
   :root[data-preview-theme] .camera-hud-bottom{gap:9px;right:4%;bottom:8%}
   :root[data-preview-theme] .camera-hud-top{top:7%;left:5%}
 }
+
+
+/* Neon hero headline contrast: keep the first line readable over dark backgrounds. */
+:root[data-preview-theme="neon"] .hero h1,
+:root[data-preview-theme="neon"] .hero h1 :not(em):not(em *) {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  text-shadow:0 0 22px rgba(225,210,255,.22) !important;
+}
+:root[data-preview-theme="neon"] .hero h1 em,
+:root[data-preview-theme="neon"] .hero h1 em * {
+  color:#65f7f0 !important;
+  -webkit-text-fill-color:#65f7f0 !important;
+  text-shadow:0 0 14px rgba(70,244,238,.55) !important;
+}
