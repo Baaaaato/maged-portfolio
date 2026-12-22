@@ -3718,3 +3718,6 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
   -webkit-text-fill-color:#65f7f0 !important;
   text-shadow:0 0 14px rgba(70,244,238,.55) !important;
 }
+
+/* Neon Afterdark preview: remove the featured-work label from the hero. */
+:root[data-preview-theme="neon"] .hero-feature-cta{display:none!important}
