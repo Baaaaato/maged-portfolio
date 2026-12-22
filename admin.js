@@ -818,10 +818,18 @@ $("settingsForm").addEventListener("submit", async event => {
     status("settingsStatus", "Saving website settings…");
 
     const contentPatch = buildSettingsContentPatch();
-    const { site_content: _unusedContent, ...settingsPatch } = payload;
-    await saveSiteContentPatch(contentPatch);
-    const { error } = await supabase.from("site_settings").upsert(settingsPatch, { onConflict: "id" });
-    if (error) throw error;
+    const { site_content: _unusedContent, ...settingsValues } = payload;
+    const settingsPatch = { id: 1 };
+    for (const [key, value] of Object.entries(settingsValues)) {
+      if (JSON.stringify(settingsData?.[key]) !== JSON.stringify(value)) settingsPatch[key] = value;
+    }
+
+    if (Object.keys(contentPatch).length) await saveSiteContentPatch(contentPatch);
+    if (Object.keys(settingsPatch).length > 1) {
+      const { error } = await supabase.from("site_settings").upsert(settingsPatch, { onConflict: "id" });
+      if (error) throw error;
+      settingsData = { ...(settingsData || {}), ...settingsPatch };
+    }
 
     $("logoFile").value = "";
     showLogoPreview(logoUrl);
