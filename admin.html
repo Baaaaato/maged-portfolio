@@ -55,7 +55,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 .upload-preview{max-width:100%;max-height:240px;display:block;margin-top:14px;border:1px solid #40382b;border-radius:8px}
 .upload-progress{width:100%;height:8px;margin-top:12px;accent-color:var(--admin-gold)}
 .upload-note{margin:8px 0}
-.settings-logo-preview{max-width:190px;max-height:110px;object-fit:contain;display:block;margin-top:12px;background:#080808;padding:12px;border:1px solid #40382b;border-radius:8px}
+.settings-logo-preview{max-width:260px;max-height:150px;width:auto;height:auto;object-fit:contain;display:block;margin-top:12px;padding:16px;border:1px solid #625b70;border-radius:8px;background-color:#17151d;background-image:linear-gradient(45deg,#25222d 25%,transparent 25%),linear-gradient(-45deg,#25222d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#25222d 75%),linear-gradient(-45deg,transparent 75%,#25222d 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
 #adminProjectList:empty:after{content:"No projects yet";color:var(--admin-muted)}
 @media(max-width:700px){.admin-wrap{width:min(100% - 24px,600px);padding-top:12px}.admin-top{padding:14px;align-items:flex-start;flex-direction:column}.admin-form{grid-template-columns:1fr}.admin-form .wide,.settings-heading{grid-column:1}.admin-panel .admin-top{margin-bottom:14px}.admin-row{align-items:flex-start;flex-direction:column}.admin-row .admin-actions{width:100%}.admin-row .admin-button{flex:1}}
 
@@ -197,9 +197,10 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <h3 class="settings-heading">Website Logo</h3>
 
           <div class="wide upload-box">
-            <label>Upload logo
-              <input id="logoFile" type="file" accept="image/*">
+            <label>Upload logo (PNG with transparent background supported)
+              <input id="logoFile" type="file" accept=".png,image/png,image/jpeg,image/webp">
             </label>
+            <p class="upload-note">PNG keeps its original transparent background. The file is uploaded as-is without adding a background or converting its format.</p>
 
             <div id="logoPreview"></div>
 
