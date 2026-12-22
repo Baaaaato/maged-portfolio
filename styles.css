@@ -3755,3 +3755,57 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
   background:none !important;
   text-shadow:0 0 16px color-mix(in srgb,var(--gold-light) 38%,transparent) !important;
 }
+
+
+/* RO'YA stability fix — keep the featured project behind the full hero and
+   prevent dark saved heading overrides from making primary titles unreadable. */
+.hero.has-featured-background{position:relative;isolation:isolate}
+.hero.has-featured-background:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  opacity:1;
+  background-image:
+    linear-gradient(90deg,rgba(7,8,10,.94) 0%,rgba(7,8,10,.76) 46%,rgba(7,8,10,.32) 100%),
+    linear-gradient(0deg,rgba(7,8,10,.58),rgba(7,8,10,.08)),
+    var(--hero-featured-background);
+  background-size:cover;
+  background-position:center 42%;
+  background-repeat:no-repeat;
+  filter:saturate(.9);
+  transition:opacity .7s ease,background-position 1.2s ease;
+}
+.hero.has-featured-background .hero-copy,
+.hero.has-featured-background .hero-showcase,
+.hero.has-featured-background .hero-footer{position:relative;z-index:1}
+.hero h1,
+.section-heading h2,
+.about-copy h2,
+.contact-section h2,
+.dialog-copy h2{
+  color:var(--text,#f8f5ee)!important;
+}
+.hero h1 em,
+.section-heading h2 em,
+.about-copy h2 em,
+.contact-section h2 em{
+  background:var(--brand-gradient,linear-gradient(120deg,var(--gold,#c6a46a),var(--gold-light,#dfc18a)));
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent!important;
+  text-shadow:none;
+}
+[dir="rtl"] .hero h1{line-height:1.24;letter-spacing:0}
+@media(max-width:900px){
+  .hero.has-featured-background:before{
+    background-image:
+      linear-gradient(180deg,rgba(7,8,10,.88),rgba(7,8,10,.48) 52%,rgba(7,8,10,.76)),
+      var(--hero-featured-background);
+    background-position:center;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero.has-featured-background:before{transition:none}
+}
