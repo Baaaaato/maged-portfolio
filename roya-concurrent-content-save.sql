@@ -20,7 +20,7 @@ begin
   set site_content =
     (
       coalesce(site_content, '{}'::jsonb)
-      || (v_patch - 'brand')
+      || (v_patch - 'brand' - 'en' - 'ar')
     )
     || case
       when v_patch ? 'brand' then
@@ -40,7 +40,13 @@ begin
           )
         )
       else '{}'::jsonb
-    end,
+    end
+    || case when v_patch ? 'en' then
+      jsonb_build_object('en', coalesce(site_content -> 'en', '{}'::jsonb) || coalesce(v_patch -> 'en', '{}'::jsonb))
+      else '{}'::jsonb end
+    || case when v_patch ? 'ar' then
+      jsonb_build_object('ar', coalesce(site_content -> 'ar', '{}'::jsonb) || coalesce(v_patch -> 'ar', '{}'::jsonb))
+      else '{}'::jsonb end,
     updated_at = now()
   where id = 1
   returning site_content into v_site_content;
