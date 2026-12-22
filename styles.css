@@ -3721,3 +3721,37 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
 
 /* Neon Afterdark preview: remove the featured-work label from the hero. */
 :root[data-preview-theme="neon"] .hero-feature-cta{display:none!important}
+
+
+/* RO'YA Neon: improve Arabic hero rhythm and carry the saved brand palette into display headings. */
+:root[dir="rtl"] .hero h1{
+  line-height:1.42 !important;
+  letter-spacing:0 !important;
+  padding-block:.06em;
+}
+:root[data-preview-theme="neon"] .hero h1,
+:root[data-preview-theme="neon"] .section-heading h2,
+:root[data-preview-theme="neon"] .about-copy h2,
+:root[data-preview-theme="neon"] .contact-section h2,
+:root[data-preview-theme="neon"] .team-section h2,
+:root[data-preview-theme="neon"] .reviews-section h2,
+:root[data-preview-theme="neon"] .partners-section h2{
+  background-image:var(--brand-gradient) !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  text-shadow:0 0 22px color-mix(in srgb,var(--gold) 22%,transparent) !important;
+}
+:root[data-preview-theme="neon"] .hero h1 em,
+:root[data-preview-theme="neon"] .section-heading h2 em,
+:root[data-preview-theme="neon"] .about-copy h2 em,
+:root[data-preview-theme="neon"] .contact-section h2 em,
+:root[data-preview-theme="neon"] .team-section h2 em,
+:root[data-preview-theme="neon"] .reviews-section h2 em,
+:root[data-preview-theme="neon"] .partners-section h2 em{
+  color:var(--gold-light) !important;
+  -webkit-text-fill-color:var(--gold-light) !important;
+  background:none !important;
+  text-shadow:0 0 16px color-mix(in srgb,var(--gold-light) 38%,transparent) !important;
+}
