@@ -262,9 +262,15 @@ create table if not exists public.client_requests (
   budget text not null default 'flexible',
   status text not null default 'new' check (status in ('new','reviewing','in_progress','completed','cancelled')),
   admin_note text not null default '',
+  delivery_message text not null default '',
+  delivery_files jsonb not null default '[]'::jsonb,
+  delivery_links jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.client_requests add column if not exists delivery_message text not null default '';
+alter table public.client_requests add column if not exists delivery_files jsonb not null default '[]'::jsonb;
+alter table public.client_requests add column if not exists delivery_links jsonb not null default '[]'::jsonb;
 alter table public.client_requests enable row level security;
 drop policy if exists "Clients can submit own requests" on public.client_requests;
 create policy "Clients can submit own requests" on public.client_requests for insert to authenticated with check (user_id = auth.uid() and status = 'new' and admin_note = '' and delivery_message = '' and delivery_files = '[]'::jsonb and delivery_links = '[]'::jsonb);
@@ -277,9 +283,6 @@ create policy "Admins can update client requests" on public.client_requests for 
 grant select, insert, update on public.client_requests to authenticated;
 
 -- Private client project deliveries.
-alter table public.client_requests add column if not exists delivery_message text not null default '';
-alter table public.client_requests add column if not exists delivery_files jsonb not null default '[]'::jsonb;
-alter table public.client_requests add column if not exists delivery_links jsonb not null default '[]'::jsonb;
 insert into storage.buckets(id,name,public,file_size_limit) values('client-deliveries','client-deliveries',false,52428800) on conflict(id) do update set public=false,file_size_limit=52428800;
 drop policy if exists "MAGED admins can read client deliveries" on storage.objects;
 create policy "MAGED admins can read client deliveries" on storage.objects for select to authenticated using(bucket_id='client-deliveries' and exists(select 1 from public.admin_users a where a.user_id=auth.uid()));
