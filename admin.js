@@ -76,14 +76,14 @@ const DEFAULT_COPY = {
  heroDescriptionEn:"I turn ideas into visual experiences through video, motion, design and photography.",
  heroDescriptionAr:"أحوّل الأفكار إلى تجارب بصرية من خلال الفيديو والموشن جرافيك والتصميم والتصوير.",
  aboutTitleEn:"Creative thinking.<br><em>Visual execution.</em>", aboutTitleAr:"تفكير إبداعي.<br><em>تنفيذ بصري.</em>",
- aboutTextEn:"I’m a creative visual artist working across video editing, motion graphics, graphic design and photography. I enjoy shaping ideas into clear, engaging visual stories that connect with people.",
- aboutTextAr:"أنا مبدع بصري أعمل في مونتاج الفيديو والموشن جرافيك والتصميم الجرافيكي والتصوير الفوتوغرافي. أستمتع بتحويل الأفكار إلى قصص بصرية واضحة وجذابة تصل إلى الناس.",
- workTitleEn:"A selection of <em>what I create.</em>", workTitleAr:"نماذج من <em>إبداعي.</em>",
+ aboutTextEn:"We are a creative studio working across video, motion graphics, design and photography, shaping ideas into clear visual stories that connect with people.",
+ aboutTextAr:"نحن استوديو إبداعي نجمع بين الفيديو والموشن جرافيك والتصميم والتصوير، ونحوّل الأفكار إلى قصص بصرية واضحة وجذابة تصل إلى الناس.",
+ workTitleEn:"A selection of <em>our work.</em>", workTitleAr:"نماذج من <em>أعمالنا.</em>",
  workNoteEn:"A growing collection of visual projects, crafted with purpose.", workNoteAr:"مجموعة متجددة من المشاريع البصرية المنفذة بهدف ورسالة.",
  contactTitleEn:"Let’s create something <em>meaningful.</em>", contactTitleAr:"لنصنع شيئاً <em>مميزاً.</em>",
  contactNoteEn:"For collaborations, freelance projects or creative opportunities.", contactNoteAr:"للتعاون أو مشاريع العمل الحر أو الفرص الإبداعية."
 };
-const CUSTOM_TEXT_DEFAULTS = {"navWork":["Work","الأعمال"],"navAbout":["About","من أنا"],"navContact":["Contact","تواصل"],"eyebrow":["CREATIVE VISUAL ARTIST","مبدع بصري"],"exploreWork":["Explore my work","استكشف أعمالي"],"heroSide":["SELECTED CREATIVE WORK","أعمال إبداعية مختارة"],"heroFooter":["INDEPENDENT CREATIVE PORTFOLIO","معرض أعمال إبداعي مستقل"],"selectedWork":["SELECTED WORK","أعمال مختارة"],"all":["All","الكل"],"video":["Video","الفيديو"],"motion":["Motion","موشن جرافيك"],"design":["Graphic Design","تصميم جرافيك"],"photo":["Photography","التصوير"],"loading":["Loading projects…","جاري تحميل الأعمال…"],"aboutEyebrow":["A LITTLE ABOUT ME","نبذة عني"],"contactEyebrow":["HAVE A PROJECT IN MIND?","لديك مشروع؟"],"getInTouch":["Get in touch","تواصل معي"],"rights":["All rights reserved.","جميع الحقوق محفوظة."],"backTop":["Back to top ↑","العودة للأعلى ↑"],"noProjects":["Projects will appear here soon.","ستظهر الأعمال هنا قريباً."],"openProject":["View project","عرض المشروع"],"videoLabel":["VIDEO","فيديو"],"motionLabel":["MOTION","موشن"],"designLabel":["DESIGN","تصميم"],"photoLabel":["PHOTOGRAPHY","تصوير"]};
+const CUSTOM_TEXT_DEFAULTS = {"navWork":["Work","الأعمال"],"navAbout":["About us","من نحن"],"navContact":["Contact","تواصل"],"eyebrow":["CREATIVE STUDIO","استوديو إبداعي"],"exploreWork":["Explore our work","استكشف أعمالنا"],"heroSide":["SELECTED CREATIVE WORK","أعمال إبداعية مختارة"],"heroFooter":["CREATIVE STUDIO & VISUAL STORIES","استوديو إبداعي وحكايات بصرية"],"selectedWork":["SELECTED WORK","أعمال مختارة"],"all":["All","الكل"],"video":["Video","الفيديو"],"motion":["Motion","موشن جرافيك"],"design":["Graphic Design","تصميم جرافيك"],"photo":["Photography","التصوير"],"loading":["Loading projects…","جاري تحميل الأعمال…"],"aboutEyebrow":["ABOUT THE STUDIO","عن الاستوديو"],"contactEyebrow":["HAVE A PROJECT IN MIND?","لديك مشروع؟"],"getInTouch":["Contact the studio","تواصل معنا"],"rights":["All rights reserved.","جميع الحقوق محفوظة."],"backTop":["Back to top ↑","العودة للأعلى ↑"],"noProjects":["Projects will appear here soon.","ستظهر الأعمال هنا قريباً."],"openProject":["View project","عرض المشروع"],"videoLabel":["VIDEO","فيديو"],"motionLabel":["MOTION","موشن"],"designLabel":["DESIGN","تصميم"],"photoLabel":["PHOTOGRAPHY","تصوير"]};
 
 const CUSTOM_TEXT_FIELDS = [
   ["navWork", "Navigation: Work / الأعمال"],
@@ -595,7 +595,7 @@ async function loadWebsiteSettings() {
   }
 
   settingsData = data;
-  $("siteName").value = data.site_name || "MAGED";
+  $("siteName").value = data.site_name || "RO'YA";
   const content = data.site_content || {};
   $("backgroundType").value = content.background?.type || "none";
   $("backgroundUrl").value = content.background?.url || "";
@@ -695,7 +695,7 @@ $("settingsForm").addEventListener("submit", async event => {
 
     const payload = {
       id: 1,
-      site_name: $("siteName").value.trim() || "MAGED",
+      site_name: $("siteName").value.trim() || "RO'YA",
       site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), company: readCompanyIdentityFields(), identity_mode: $("identityMode")?.value || "dual", personal: readPersonalIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
@@ -1328,7 +1328,7 @@ $("exportClients")?.addEventListener("click",()=>{
 let adminLanguage = localStorage.getItem("maged-admin-language") === "ar" ? "ar" : "en";
 const adminI18n = {
   en: {
-    marketingEyebrow:"GROWTH & STRATEGY",marketingTitle:"Marketing insights",marketingIntro:"Practical ideas based on the content and client information currently available in MAGED.",refresh:"Refresh",
+    marketingEyebrow:"GROWTH & STRATEGY",marketingTitle:"Marketing insights",marketingIntro:"Practical ideas based on the content and client information currently available in RO'YA.",refresh:"Refresh",
     privacyNote:"Important: visitor-level analytics and ad retargeting are not active yet. These recommendations do not represent measured visitor behaviour. Add analytics only with the required consent.",
     publishedProjects:"Published projects",clientAccounts:"Client accounts",marketingOptIns:"Marketing opt-ins",recommendedActions:"Recommended marketing actions",campaignIdeas:"Campaign ideas",
     campaignVideoTitle:"Showreel campaign",campaignVideoText:"Create a short vertical reel from your strongest video and motion projects, then link directly to the relevant work.",
