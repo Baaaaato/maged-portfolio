@@ -87,7 +87,7 @@ const CUSTOM_TEXT_DEFAULTS = {"navWork":["Work","الأعمال"],"navAbout":["A
 
 const CUSTOM_TEXT_FIELDS = [
   ["navWork", "Navigation: Work / الأعمال"],
-  ["navAbout", "Navigation: About / من أنا"],
+  ["navAbout", "Navigation: About us / من نحن"],
   ["navContact", "Navigation: Contact / تواصل"],
   ["eyebrow", "Hero small heading / العنوان الصغير"],
   ["exploreWork", "Explore work button / زر استكشف أعمالي"],
@@ -100,7 +100,7 @@ const CUSTOM_TEXT_FIELDS = [
   ["design", "Design filter / فلتر التصميم"],
   ["photo", "Photography filter / فلتر التصوير"],
   ["loading", "Loading message / رسالة التحميل"],
-  ["aboutEyebrow", "About small heading / عنوان من أنا الصغير"],
+  ["aboutEyebrow", "About studio heading / عنوان الاستوديو الصغير"],
   ["contactEyebrow", "Contact small heading / عنوان التواصل الصغير"],
   ["getInTouch", "Contact button / زر التواصل"],
   ["rights", "Copyright text / حقوق النشر"],
@@ -1348,7 +1348,7 @@ const adminI18n = {
     loginTitle:"Admin sign in",loginNote:"This area is for the site owner only.",loginButton:"Sign in",viewSite:"← View website"
   },
   ar: {
-    marketingEyebrow:"النمو والاستراتيجية",marketingTitle:"ذكاء التسويق",marketingIntro:"اقتراحات عملية مبنية على محتوى الموقع وبيانات العملاء المتاحة حالياً في MAGED.",refresh:"تحديث",
+    marketingEyebrow:"النمو والاستراتيجية",marketingTitle:"ذكاء التسويق",marketingIntro:"اقتراحات عملية مبنية على محتوى الموقع وبيانات العملاء المتاحة حالياً في RO'YA.",refresh:"تحديث",
     privacyNote:"مهم: تحليلات سلوك الزوار وإعادة الاستهداف الإعلاني غير مفعّلة حالياً. الاقتراحات هنا ليست أرقاماً مقاسة لسلوك الزوار. سنضيف التحليلات بموافقة الزائر المطلوبة.",
     publishedProjects:"الأعمال المنشورة",clientAccounts:"حسابات العملاء",marketingOptIns:"الموافقون على التسويق",recommendedActions:"اقتراحات تسويقية ننصح بها",campaignIdeas:"أفكار للحملات",
     campaignVideoTitle:"حملة معرض الأعمال",campaignVideoText:"أنشئ مقطعاً رأسياً قصيراً من أقوى أعمال الفيديو والموشن، واربطه مباشرة بالمشروع المناسب في الموقع.",
