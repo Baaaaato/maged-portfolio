@@ -789,7 +789,7 @@ async function loadClientDashboard(session){
  if(profileError){portalStatus(clientLabel("لتفعيل مساحة العميل، طبّق تحديث قاعدة البيانات من ملف supabase-schema.sql.","Apply the database update from supabase-schema.sql to activate the client space."),true);return;}
  let currentProfile=profile;
  if(!currentProfile){
-  const {data:created,error}=await supabase.from("client_profiles").upsert({user_id:user.id,full_name:fallbackName,phone:meta.phone||""},{onConflict:"user_id"}).select().single();
+  const {data:created,error}=await supabase.from("client_profiles").upsert({user_id:user.id,email:user.email||"",full_name:fallbackName,phone:meta.phone||""},{onConflict:"user_id"}).select().single();
   if(error){portalStatus(error.message,true);return;}currentProfile=created;
  }
  const nameInput=document.getElementById("clientProfileName"),phoneInput=document.getElementById("clientProfilePhone"),companyInput=document.getElementById("clientProfileCompany");
