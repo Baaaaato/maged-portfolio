@@ -12,6 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <script>
+    (function(){
+      const params=new URLSearchParams(location.search);
+      const theme=params.get("previewTheme");
+      if(["neon","gold","tech","editorial"].includes(theme)) document.documentElement.dataset.previewTheme=theme;
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 
   <style>
@@ -22,6 +29,10 @@
       width: auto;
       height: auto;
       object-fit: contain;
+      object-position: center;
+      background: transparent !important;
+      padding: 0;
+      border: 0;
       vertical-align: middle;
     }
 
@@ -55,7 +66,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#work" data-i18n="navWork">Work</a>
       <a href="#services" data-catalog-nav="services">Services</a>
-      <a href="#products" data-catalog-nav="products">Products</a>
+      
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
@@ -95,6 +106,41 @@
           <div class="hero-art-glow"></div>
           <img class="hero-feature-backdrop" id="heroFeaturedBackdrop" alt="" aria-hidden="true" hidden>
           <img class="hero-feature-image" id="heroFeaturedImage" alt="" hidden>
+          <div class="hero-camera-scene" aria-hidden="true">
+            <div class="camera-light-sweep"></div>
+            <div class="camera-hud camera-hud-top">REC <i></i>  •  4K / 24</div>
+            <svg class="cinema-camera" viewBox="0 0 760 560" role="presentation">
+              <defs>
+                <linearGradient id="camBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce8f2"/><stop offset=".38" stop-color="#65798e"/><stop offset=".72" stop-color="#182535"/><stop offset="1" stop-color="#080d16"/></linearGradient>
+                <linearGradient id="camEdge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5ffff"/><stop offset=".45" stop-color="#4e718b"/><stop offset="1" stop-color="#111a27"/></linearGradient>
+                <radialGradient id="camGlass"><stop stop-color="#8df8ff" stop-opacity=".9"/><stop offset=".28" stop-color="#285b80"/><stop offset=".62" stop-color="#101a36"/><stop offset=".84" stop-color="#050912"/><stop offset="1" stop-color="#9b5dff"/></radialGradient>
+                <filter id="camGlow"><feGaussianBlur stdDeviation="12"/></filter>
+              </defs>
+              <ellipse cx="390" cy="470" rx="260" ry="34" fill="#000" opacity=".62" filter="url(#camGlow)"/>
+              <g class="camera-rig">
+                <path d="M190 190 280 130 510 145 580 205 560 380 230 390 170 330Z" fill="url(#camBody)" stroke="#b8d5e7" stroke-opacity=".55" stroke-width="3"/>
+                <path d="m280 130 12-54 150 8 68 61-5 30-225-13Z" fill="#172535" stroke="#9ab5c9" stroke-width="3"/>
+                <path d="m315 80 15-36 104 7 33 37Z" fill="#0b1421" stroke="#6f91aa" stroke-width="3"/>
+                <path d="m205 195-78-54 22-32 95 30 26 43Z" fill="#26394d" stroke="#8aa8bf" stroke-width="3"/>
+                <path d="m525 188 86-35 22 40-70 60Z" fill="#172738" stroke="#9bb9ce" stroke-width="3"/>
+                <path d="m238 380-18 64 54 8 34-69M485 382l35 65 53-8-28-65" fill="#111b28" stroke="#7893aa" stroke-width="4"/>
+                <path d="M270 210h105v142H270z" fill="#0c1522" stroke="#9eb5c8" stroke-opacity=".55" stroke-width="3"/>
+                <path d="M285 226h76v14h-76z" fill="#a5f7ff" opacity=".28"/>
+                <circle cx="445" cy="270" r="130" fill="#07111e" stroke="url(#camEdge)" stroke-width="20"/>
+                <circle cx="445" cy="270" r="108" fill="#101e31" stroke="#a4c8db" stroke-opacity=".55" stroke-width="5"/>
+                <circle cx="445" cy="270" r="88" fill="url(#camGlass)" stroke="#36e7f5" stroke-opacity=".7" stroke-width="3"/>
+                <circle cx="445" cy="270" r="61" fill="none" stroke="#b5faff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="5 10"/>
+                <circle class="camera-lens-ring" cx="445" cy="270" r="115" fill="none" stroke="#a86cff" stroke-width="3" stroke-dasharray="26 16"/>
+                <path d="M410 226q38-26 70 9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+                <circle cx="570" cy="205" r="9" fill="#ff526f"/><circle cx="570" cy="205" r="20" fill="#ff526f" opacity=".22" class="record-pulse"/>
+                <path d="M235 170 252 146 270 153 258 180Z" fill="#d7faff" opacity=".75"/>
+                <path d="M198 315h48M198 329h31" stroke="#a7eaff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+                <text x="300" y="370" fill="#d9f8ff" opacity=".75" font-size="13" letter-spacing="5">CINEMA / 01</text>
+              </g>
+            </svg>
+            <div class="camera-hud camera-hud-bottom"><span>FOCUS <b>∞</b></span><span>ISO 800</span><span>SHUTTER 1/48</span></div>
+            <span class="camera-focus-reticle"></span>
+          </div>
           <div class="hero-art-frame">
             <img class="hero-brand-logo" id="heroBrandLogo" alt="MAGED brand logo" hidden>
             <span class="frame-bottom" data-i18n="heroFooter">SELECTED CREATIVE WORK</span>
@@ -196,12 +242,6 @@
     <section class="catalog-section services-section section-shell" id="services" hidden>
       <div class="section-heading"><div><p class="eyebrow" id="servicesEyebrow">WHAT WE DO</p><h2 id="servicesTitle">Services <em>built around you.</em></h2></div><p class="section-note" id="servicesIntro"></p></div>
       <div class="catalog-grid" id="servicesGrid"></div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="catalog-section products-section section-shell" id="products" hidden>
-      <div class="section-heading"><div><p class="eyebrow" id="productsEyebrow">PRODUCTS & SOLUTIONS</p><h2 id="productsTitle">Explore our <em>products.</em></h2></div><p class="section-note" id="productsIntro"></p></div>
-      <div class="catalog-grid" id="productsGrid"></div>
     </section>
 
     <!-- ABOUT -->
