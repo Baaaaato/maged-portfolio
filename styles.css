@@ -3619,3 +3619,84 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
   -webkit-text-fill-color:#c9bddf !important;
   opacity:1;
 }
+
+
+/* RO'YA motion-first cinema hero — preview branch */
+:root[data-preview-theme] .hero-camera-scene{
+  position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden;
+  pointer-events:none;isolation:isolate;
+  background:radial-gradient(ellipse at 54% 48%,rgba(32,181,205,.16),transparent 42%);
+}
+:root[data-preview-theme] .hero-camera-scene:before,
+:root[data-preview-theme] .hero-camera-scene:after{
+  content:"";position:absolute;inset:-35%;border-radius:50%;pointer-events:none;
+}
+:root[data-preview-theme] .hero-camera-scene:before{
+  background:conic-gradient(from 20deg,transparent 0 27%,rgba(58,235,255,.13) 31%,transparent 37% 61%,rgba(165,93,255,.16) 66%,transparent 72%);
+  filter:blur(34px);animation:camera-atmosphere 18s linear infinite;
+}
+:root[data-preview-theme] .hero-camera-scene:after{
+  inset:0;border-radius:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(150,230,255,.025) 6px);
+  opacity:.45;mix-blend-mode:screen;
+}
+:root[data-preview-theme] .cinema-camera{
+  position:relative;z-index:2;width:min(108%,790px);height:auto;overflow:visible;
+  filter:drop-shadow(0 34px 38px rgba(0,0,0,.55)) drop-shadow(0 0 35px rgba(47,220,245,.16));
+  animation:camera-dolly 8s ease-in-out infinite;
+}
+:root[data-preview-theme] .camera-rig{transform-origin:445px 270px;animation:camera-float 6.5s ease-in-out infinite}
+:root[data-preview-theme] .camera-lens-ring{transform-origin:445px 270px;animation:lens-turn 13s linear infinite}
+:root[data-preview-theme] .camera-light-sweep{
+  position:absolute;z-index:3;top:-20%;bottom:-20%;left:-50%;width:28%;
+  background:linear-gradient(90deg,transparent,rgba(103,247,255,.2),rgba(255,255,255,.08),transparent);
+  filter:blur(22px);transform:skewX(-20deg);animation:camera-sweep 7.5s ease-in-out infinite;
+}
+:root[data-preview-theme] .camera-hud{
+  position:absolute;z-index:4;color:#c8fbff;font:600 10px/1.4 "IBM Plex Mono",monospace;
+  letter-spacing:.18em;text-shadow:0 0 16px #42eaff;opacity:.78
+}
+:root[data-preview-theme] .camera-hud-top{top:10%;left:9%}
+:root[data-preview-theme] .camera-hud-top i{display:inline-block;width:7px;height:7px;margin:0 7px;border-radius:50%;background:#ff4e72;box-shadow:0 0 13px #ff4e72;animation:record-blink 1.2s steps(2,end) infinite}
+:root[data-preview-theme] .camera-hud-bottom{bottom:11%;right:8%;display:flex;gap:20px}
+:root[data-preview-theme] .camera-hud-bottom b{color:#fff;font-size:14px}
+:root[data-preview-theme] .camera-focus-reticle{
+  position:absolute;z-index:3;width:54px;height:54px;border:1px solid rgba(120,245,255,.48);
+  border-radius:50%;left:58%;top:48%;transform:translate(-50%,-50%);
+  box-shadow:0 0 25px rgba(60,230,255,.18);animation:focus-pulse 4s ease-in-out infinite
+}
+:root[data-preview-theme] .hero-art .hero-feature-image{
+  opacity:.12!important;mix-blend-mode:screen;filter:blur(1px) saturate(.8)!important;
+  transform:scale(1.08);animation:featured-drift 18s ease-in-out infinite alternate
+}
+:root[data-preview-theme] .hero-art .hero-feature-backdrop{opacity:.3;filter:blur(65px) saturate(1.5) brightness(.6)!important}
+:root[data-preview-theme] .hero-art-frame{z-index:5}
+:root[data-preview-theme] .hero-feature-cta{z-index:7}
+:root[data-preview-theme] .hero-camera-scene{clip-path:inset(0 round 3px)}
+:root[data-preview-theme] .hero-copy h1{animation:hero-title-arrive 1.1s cubic-bezier(.2,.75,.2,1) both}
+:root[data-preview-theme] .hero-copy .eyebrow{animation:hero-title-arrive 1s .12s both}
+:root[data-preview-theme] .hero-copy .hero-description{animation:hero-title-arrive 1s .24s both}
+:root[data-preview-theme] .hero-copy .gold-button{animation:hero-title-arrive 1s .36s both}
+@keyframes camera-dolly{0%,100%{transform:translate3d(0,0,0) scale(.96) rotate(-1deg)}50%{transform:translate3d(-1.2%,1%,0) scale(1.045) rotate(1deg)}}
+@keyframes camera-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1.2deg)}}
+@keyframes lens-turn{to{transform:rotate(360deg)}}
+@keyframes camera-sweep{0%{left:-45%;opacity:0}18%{opacity:1}68%{opacity:.8}100%{left:125%;opacity:0}}
+@keyframes camera-atmosphere{to{transform:rotate(360deg)}}
+@keyframes record-blink{50%{opacity:.2}}
+@keyframes focus-pulse{0%,100%{transform:translate(-50%,-50%) scale(.78);opacity:.35}50%{transform:translate(-50%,-50%) scale(1.24);opacity:.9}}
+@keyframes featured-drift{from{transform:scale(1.08) translateX(-1%)}to{transform:scale(1.18) translateX(1.5%)}}
+@keyframes hero-title-arrive{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+  :root[data-preview-theme] .hero-camera-scene *,
+  :root[data-preview-theme] .hero-camera-scene:before,
+  :root[data-preview-theme] .hero-copy h1,
+  :root[data-preview-theme] .hero-copy .eyebrow,
+  :root[data-preview-theme] .hero-copy .hero-description,
+  :root[data-preview-theme] .hero-copy .gold-button{animation:none!important}
+  :root[data-preview-theme] .hero-camera-scene{opacity:.9}
+}
+@media(max-width:620px){
+  :root[data-preview-theme] .cinema-camera{width:120%;max-width:none}
+  :root[data-preview-theme] .camera-hud{font-size:8px}
+  :root[data-preview-theme] .camera-hud-bottom{gap:9px;right:4%;bottom:8%}
+  :root[data-preview-theme] .camera-hud-top{top:7%;left:5%}
+}
