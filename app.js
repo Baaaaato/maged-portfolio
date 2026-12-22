@@ -159,8 +159,12 @@ function safeRichText(value = "") {
 
 function localizedTranslations() {
   const custom = websiteSettings?.site_content?.[language] || {};
+  const isPreview = Boolean(document.documentElement.dataset.previewTheme);
   const nonEmptyCustom = Object.fromEntries(
-    Object.entries(custom).filter(([, value]) => String(value || "").trim())
+    Object.entries(custom).filter(([key, value]) =>
+      !(isPreview && ["heroTitle", "aboutTitle"].includes(key)) &&
+      String(value || "").trim()
+    )
   );
   return {
     ...translations[language],
