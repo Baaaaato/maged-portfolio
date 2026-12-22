@@ -1,6 +1,6 @@
-# MAGED Portfolio
+# RO'YA — Creative Studio
 
-A bilingual (Arabic / English), dark cinematic portfolio with a private Supabase-powered admin area.
+A bilingual Arabic/English creative-studio website with a public portfolio, client portal, and Supabase-powered admin area.
 
 ## Included
 - `index.html`: public portfolio.
@@ -32,16 +32,11 @@ The current admin uploader stores files in the Supabase bucket named `maged-medi
 5. Open `admin.html` on your deployed site and sign in.
 6. Keep the admin password private. Never share your Supabase service-role key.
 
-## Step 3 — Publish on Cloudflare Pages
-1. Create a GitHub repository named `maged-portfolio`.
-2. Upload all files from this folder to the repository root (not the zip file itself).
-3. In Cloudflare Dashboard choose Workers & Pages → Create → Pages → Connect to Git.
-4. Select your GitHub repository.
-5. Framework preset: None. Build command: leave blank. Build output directory: `/` (or `.` if the dashboard requires it).
-6. Deploy. Cloudflare gives you a free `*.pages.dev` address.
+## Step 3 — Deploy the RO'YA Cloudflare Worker
+The repository's `wrangler.jsonc` names the Worker `roya` and points to `worker.js`. Deployments should target that Worker, not a separately named `maged-portfolio` Worker. From a trusted deployment environment with the Cloudflare account already authenticated, run `npx wrangler deploy`. Do not create a second Pages project for this repository unless you intentionally migrate the deployment architecture.
 
 ## Step 4 — Add projects
-1. Visit `https://YOUR-SITE.pages.dev/admin.html`.
+1. Visit `https://roya.baaaaato.workers.dev/admin.html`.
 2. Sign in with the admin user created in Supabase.
 3. Add title, category, media type, video/image URL and optional cover URL.
 4. Tick Published to show it publicly. Untick it to save as a draft.
@@ -67,9 +62,9 @@ The website already uses Supabase Auth for email/password. Social sign-in also u
 
 1. In Supabase, open **Authentication → URL Configuration**.
 2. Set **Site URL** to your deployed website origin:
-   `https://maged-portfolio.baaaaato.workers.dev`
+   `https://roya.baaaaato.workers.dev`
 3. Add the exact redirect URL below to **Redirect URLs**:
-   `https://maged-portfolio.baaaaato.workers.dev/`
+   `https://roya.baaaaato.workers.dev/`
    If you later use a custom domain, add its root URL too. The website sends visitors back to the current page origin/path.
 4. Open **Authentication → Providers → Google**. Enable Google, then enter the Google OAuth Client ID and Client Secret created in Google Cloud Console. In Google Cloud, configure the authorized redirect URI shown by the Supabase provider setup page (the Supabase callback URL, not the website URL).
 5. Open **Authentication → Providers → Facebook**. Enable Facebook, then enter the Facebook App ID and App Secret from Meta for Developers. In the Facebook Login product settings, add the Supabase callback URL shown in the Supabase provider setup page as the Valid OAuth Redirect URI.
@@ -80,4 +75,4 @@ The website already uses Supabase Auth for email/password. Social sign-in also u
 
 ## Step 6 — Activate the client portal database
 The client area stores customer profiles and project requests in two additional tables: `client_profiles` and `client_requests`.
-After deploying the client portal update, open Supabase → SQL Editor and run the updated `supabase-schema.sql` file. This additive migration creates the new tables and row-level security policies without deleting existing projects, settings, or media.
+After applying `supabase-schema.sql`, run `roya-security-hardening-migration.sql` once in Supabase SQL Editor. It adds the project PDF URL field and tightens client-side row-level security checks. Review the SQL and take a database backup before applying it to production. It does not delete project rows or uploaded media.

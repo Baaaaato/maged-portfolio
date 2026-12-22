@@ -16,10 +16,10 @@ const translations = {
   en: {
     navWork:"Work", navServices:"Services", navProducts:"Products", navAbout:"About", navContact:"Contact", clientCta:"Become a client", clientOrContinue:"Or continue with", clientContinueGoogle:"Continue with Google", clientContinueFacebook:"Continue with Facebook", clientDrawerCaption:"YOUR CREATIVE PARTNER STARTS HERE", clientPortalEyebrow:"YOUR ACCOUNT & PROJECTS", clientPortalTitle:"My Profile", clientPortalNote:"Create an account to make communication and project requests easier.", clientRegister:"Create account", clientLogin:"Sign in", clientName:"Full name", clientEmail:"Email address", clientPhone:"Phone number (optional)", clientPassword:"Password", clientLocation:"Share my location (optional)", clientConsent:"I agree to receive occasional news and offers by email or phone. I can withdraw consent later.", clientCreateAccount:"Create account", clientLogout:"Sign out", clientPrivacy:"Your location is requested only with permission. Marketing messages require your consent.", clientWelcome:"Welcome back", clientDashboard:"Client space", clientOverview:"Overview", clientNewRequest:"New request", clientMyRequests:"My requests", clientProfile:"My profile", clientNoRequests:"No requests yet. Start by submitting your first project.", clientRequestTitle:"Project name", clientService:"Service type", clientDetails:"Project details", clientBudget:"Estimated budget", clientSubmitRequest:"Submit request", clientRequestSuccess:"Your request was submitted successfully.", clientRequestError:"Could not submit your request. Please try again.", clientProfileSave:"Save my details", clientProfileSaved:"Your profile has been updated.", clientStatusNew:"New", clientStatusReviewing:"Under review", clientStatusProgress:"In progress", clientStatusCompleted:"Completed", clientStatusCancelled:"Cancelled", clientRequestsCount:"Total requests", clientAccountEmail:"Email address", clientCompany:"Company (optional)", clientPhoneLabel:"Phone number", clientDashboardSetup:"To enable saved requests, apply the database update from supabase-schema.sql.",
     cookieSettings:"Cookie settings", cookieTitle:"Your privacy matters", cookieDescription:"We use essential storage to run this site. With your permission, optional analytics and marketing technologies help us improve your experience.", cookiePrivacy:"Read our privacy policy", cookieAcceptAll:"Accept all", cookieReject:"Reject optional", cookieCustomize:"Customize", cookieEssential:"Essential", cookieEssentialDesc:"Required for security and core site functions.", cookieAlwaysOn:"Always on", cookieAnalytics:"Analytics", cookieAnalyticsDesc:"Help us understand visits and popular content.", cookieMarketing:"Marketing", cookieMarketingDesc:"Allow measurement of marketing campaigns.", cookieSave:"Save my choices",
-    eyebrow:"CREATIVE VISUAL ARTIST",
+    eyebrow:"CREATIVE STUDIO",
     heroTitle:'Ideas in motion.<br><em>Stories that move.</em>',
     heroDescription:"A creative studio shaping bold ideas into cinematic visuals, motion and memorable brand experiences.",
-    exploreWork:"Explore my work", featuredCta:"EXPLORE FEATURED WORK ↗",
+    exploreWork:"Explore our work", featuredCta:"EXPLORE FEATURED WORK ↗",
     searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share", rateProject:"Rate this project", submitRating:"Submit rating", ratingThanks:"Thanks for rating!", alreadyRated:"You have already rated this project.", ratingError:"Could not submit your rating. Please try again.", ratingCount:"ratings", noRatings:"No ratings yet", commentTitle:"Project comments", commentPlaceholder:"Write a comment…", postComment:"Post comment", commentPending:"Your comment was sent and will appear after review.", commentError:"Could not send your comment. Please try again.", commentsEmpty:"No comments yet.", visitor:"Visitor",
     heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",
@@ -29,7 +29,7 @@ const translations = {
     all:"All", video:"Video", motion:"Motion",
     design:"Graphic Design", photo:"Photography",
     loading:"Loading projects…",
-    aboutEyebrow:"A LITTLE ABOUT ME",
+    aboutEyebrow:"ABOUT THE STUDIO",
     aboutTitle:'Creative thinking.<br><em>Made visible.</em>',
     aboutText:"We bring strategy, design, motion and storytelling together to create visual experiences that move people and move brands forward.",
     contactEyebrow:"HAVE A PROJECT IN MIND?",
@@ -49,12 +49,12 @@ const translations = {
   },
 
   ar: {
-    navWork:"الأعمال", navServices:"الخدمات", navProducts:"المنتجات", navAbout:"من أنا", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"حسابك ومشاريعك", clientPortalTitle:"الملف الشخصي", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.", clientWelcome:"مرحباً بعودتك", clientDashboard:"مساحة العميل", clientOverview:"نظرة عامة", clientNewRequest:"طلب جديد", clientMyRequests:"طلباتي", clientProfile:"ملفي الشخصي", clientNoRequests:"لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.", clientRequestTitle:"اسم المشروع", clientService:"نوع الخدمة", clientDetails:"وصف المشروع", clientBudget:"الميزانية التقريبية", clientSubmitRequest:"إرسال الطلب", clientRequestSuccess:"تم إرسال طلبك بنجاح.", clientRequestError:"تعذر إرسال الطلب. حاول مرة أخرى.", clientProfileSave:"حفظ بياناتي", clientProfileSaved:"تم تحديث بياناتك.", clientStatusNew:"جديد", clientStatusReviewing:"قيد المراجعة", clientStatusProgress:"قيد التنفيذ", clientStatusCompleted:"مكتمل", clientStatusCancelled:"ملغي", clientRequestsCount:"إجمالي الطلبات", clientAccountEmail:"البريد الإلكتروني", clientCompany:"الشركة (اختياري)", clientPhoneLabel:"رقم الهاتف", clientDashboardSetup:"لتفعيل حفظ الطلبات، يلزم تطبيق تحديث قاعدة البيانات من ملف supabase-schema.sql.",
+    navWork:"الأعمال", navServices:"الخدمات", navProducts:"المنتجات", navAbout:"من نحن", navContact:"تواصل", clientCta:"كن عميلاً", clientOrContinue:"أو تابع باستخدام", clientContinueGoogle:"المتابعة باستخدام Google", clientContinueFacebook:"المتابعة باستخدام Facebook", clientDrawerCaption:"شريكك الإبداعي يبدأ من هنا", clientPortalEyebrow:"حسابك ومشاريعك", clientPortalTitle:"الملف الشخصي", clientPortalNote:"أنشئ حسابك لتسهيل التواصل ومتابعة طلباتك ومشاريعك.", clientRegister:"إنشاء حساب", clientLogin:"تسجيل الدخول", clientName:"الاسم الكامل", clientEmail:"البريد الإلكتروني", clientPhone:"رقم الهاتف (اختياري)", clientPassword:"كلمة المرور", clientLocation:"مشاركة موقعي (اختياري)", clientConsent:"أوافق على استلام الأخبار والعروض عبر البريد أو الهاتف، ويمكنني سحب موافقتي لاحقاً.", clientCreateAccount:"إنشاء حساب", clientLogout:"تسجيل الخروج", clientPrivacy:"لن نطلب موقعك إلا بإذنك، ولن نستخدم بياناتك التسويقية إلا بموافقتك.", clientWelcome:"مرحباً بعودتك", clientDashboard:"مساحة العميل", clientOverview:"نظرة عامة", clientNewRequest:"طلب جديد", clientMyRequests:"طلباتي", clientProfile:"ملفي الشخصي", clientNoRequests:"لسه ما عندك طلبات. ابدأ بطلب مشروعك الأول.", clientRequestTitle:"اسم المشروع", clientService:"نوع الخدمة", clientDetails:"وصف المشروع", clientBudget:"الميزانية التقريبية", clientSubmitRequest:"إرسال الطلب", clientRequestSuccess:"تم إرسال طلبك بنجاح.", clientRequestError:"تعذر إرسال الطلب. حاول مرة أخرى.", clientProfileSave:"حفظ بياناتي", clientProfileSaved:"تم تحديث بياناتك.", clientStatusNew:"جديد", clientStatusReviewing:"قيد المراجعة", clientStatusProgress:"قيد التنفيذ", clientStatusCompleted:"مكتمل", clientStatusCancelled:"ملغي", clientRequestsCount:"إجمالي الطلبات", clientAccountEmail:"البريد الإلكتروني", clientCompany:"الشركة (اختياري)", clientPhoneLabel:"رقم الهاتف", clientDashboardSetup:"لتفعيل حفظ الطلبات، يلزم تطبيق تحديث قاعدة البيانات من ملف supabase-schema.sql.",
     cookieSettings:"إعدادات ملفات الارتباط", cookieTitle:"خصوصيتك تهمنا", cookieDescription:"نستخدم التخزين الضروري لتشغيل الموقع. وبموافقتك، تساعدنا تقنيات التحليلات والتسويق الاختيارية على تحسين تجربتك.", cookiePrivacy:"اطّلع على سياسة الخصوصية", cookieAcceptAll:"قبول الكل", cookieReject:"رفض الاختياري", cookieCustomize:"تخصيص الاختيارات", cookieEssential:"ضرورية", cookieEssentialDesc:"مطلوبة للأمان وتشغيل الوظائف الأساسية للموقع.", cookieAlwaysOn:"مفعّلة دائماً", cookieAnalytics:"التحليلات", cookieAnalyticsDesc:"تساعدنا على فهم الزيارات والمحتوى الأكثر مشاهدة.", cookieMarketing:"التسويق", cookieMarketingDesc:"تسمح بقياس أداء الحملات التسويقية.", cookieSave:"حفظ اختياراتي",
-    eyebrow:"مبدع بصري",
+    eyebrow:"استوديو إبداعي",
     heroTitle:'أفكار تتحرك.<br><em>وقصص تترك أثراً.</em>',
     heroDescription:"استوديو إبداعي يحوّل الأفكار الجريئة إلى مشاهد سينمائية وموشن وتجارب بصرية تبقى في الذاكرة.",
-    exploreWork:"استكشف أعمالي", featuredCta:"اكتشف العمل المميز ↗",
+    exploreWork:"استكشف أعمالنا", featuredCta:"اكتشف العمل المميز ↗",
     searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة", rateProject:"قيّم هذا المشروع", submitRating:"إرسال التقييم", ratingThanks:"شكراً على تقييمك!", alreadyRated:"لقد قيّمت هذا المشروع من قبل.", ratingError:"تعذر إرسال التقييم. حاول مرة أخرى.", ratingCount:"تقييم", noRatings:"لا توجد تقييمات بعد", commentTitle:"تعليقات المشروع", commentPlaceholder:"اكتب تعليقك…", postComment:"إرسال التعليق", commentPending:"تم إرسال تعليقك وسيظهر بعد المراجعة.", commentError:"تعذر إرسال التعليق. حاول مرة أخرى.", commentsEmpty:"لا توجد تعليقات بعد.", visitor:"زائر",
     heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",
@@ -64,7 +64,7 @@ const translations = {
     all:"الكل", video:"الفيديو", motion:"موشن جرافيك",
     design:"تصميم جرافيك", photo:"التصوير",
     loading:"جاري تحميل الأعمال…",
-    aboutEyebrow:"نبذة عني",
+    aboutEyebrow:"عن الاستوديو",
     aboutTitle:'تفكير إبداعي.<br><em>يتحوّل إلى واقع.</em>',
     aboutText:"نجمع بين الاستراتيجية والتصميم والموشن وفن الحكاية لنصنع تجارب بصرية تحرّك الجمهور وتدفع العلامات التجارية إلى الأمام.",
     contactEyebrow:"لديك مشروع؟",
@@ -276,7 +276,7 @@ function applyWebsiteSettings() {
   renderPartners();
   renderTeam();
   renderReviews();
-  applySiteName(websiteSettings.site_name || "MAGED");
+  applySiteName(websiteSettings.site_name || "RO'YA");
   renderMarketingCatalog();
 }
 
@@ -367,7 +367,7 @@ function renderMarketingCatalog() {
     (ctaUrl ? '<a class="gold-button catalog-inquiry-button" href="' + escapeAttr(ctaUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(action) + ' ↗</a>' : '<button class="gold-button catalog-inquiry-button" type="button" data-catalog-inquiry="' + escapeAttr(item?.slug || "") + '" data-catalog-type="' + type + '">' + escapeHtml(action) + ' ↗</button>') + '</div></div>';
   detailView.hidden = false;
   document.querySelectorAll("main > section").forEach(node => { if (node !== detailView) node.hidden = true; });
-  document.title = title + " — " + (websiteSettings.site_name || "MAGED");
+  document.title = title + " — " + (websiteSettings.site_name || "RO'YA");
   detailView.querySelector("[data-catalog-inquiry]")?.addEventListener("click", () => openCatalogInquiry(item,type));
   const navLinks = document.querySelectorAll(".main-nav a");
   navLinks.forEach(link => link.classList.remove("is-current"));
@@ -436,8 +436,8 @@ function applySiteLayout() {
 }
 
 function applySiteName(name) {
-  const cleanName = String(name || "MAGED").trim() || "MAGED";
-  document.title = `${cleanName} — Creative Visual Artist`;
+  const cleanName = String(name || "RO'YA").trim() || "RO'YA";
+  document.title = `${cleanName} — Creative Studio`;
   ["headerWordmark", "footerWordmark"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -462,7 +462,7 @@ function applyLogo(logoUrl) {
     const image=document.getElementById(imageId), wordmark=textId?document.getElementById(textId):null;
     if(!image)return;
     if(logoUrl && String(logoUrl).trim()){
-      image.src=logoUrl;image.alt="MAGED Logo";image.hidden=false;image.style.display="block";
+      image.src=logoUrl;image.alt="RO'YA Logo";image.hidden=false;image.style.display="block";
       if(wordmark)wordmark.style.display="none";
       image.onerror=()=>{image.style.display="none";image.hidden=true;if(wordmark)wordmark.style.display="";};
     }else{
@@ -777,7 +777,7 @@ async function loadClientDashboard(session){
  if(!session||!supabase)return;
  activeClientSession=session;
  const user=session.user||{},meta=user.user_metadata||{};
- const fallbackName=meta.full_name||meta.name||user.email?.split("@")[0]||clientLabel("عميل MAGED","MAGED Client");
+ const fallbackName=meta.full_name||meta.name||user.email?.split("@")[0]||clientLabel("عميل RO'YA","RO'YA Client");
  const avatar=meta.avatar_url||meta.picture||"";
  const nameNode=document.getElementById("clientDashboardName"),emailNode=document.getElementById("clientDashboardEmail"),avatarNode=document.getElementById("clientDashboardAvatar");
  if(nameNode)nameNode.textContent=fallbackName;
@@ -789,7 +789,7 @@ async function loadClientDashboard(session){
  if(profileError){portalStatus(clientLabel("لتفعيل مساحة العميل، طبّق تحديث قاعدة البيانات من ملف supabase-schema.sql.","Apply the database update from supabase-schema.sql to activate the client space."),true);return;}
  let currentProfile=profile;
  if(!currentProfile){
-  const {data:created,error}=await supabase.from("client_profiles").upsert({user_id:user.id,full_name:fallbackName,phone:meta.phone||""},{onConflict:"user_id"}).select().single();
+  const {data:created,error}=await supabase.from("client_profiles").upsert({user_id:user.id,email:user.email||"",full_name:fallbackName,phone:meta.phone||""},{onConflict:"user_id"}).select().single();
   if(error){portalStatus(error.message,true);return;}currentProfile=created;
  }
  const nameInput=document.getElementById("clientProfileName"),phoneInput=document.getElementById("clientProfilePhone"),companyInput=document.getElementById("clientProfileCompany");
@@ -1490,7 +1490,7 @@ function openProject(id, options = {}) {
   initProjectRating(p.id);
   initProjectComments(p.id);
   const shareUrl = projectShareUrl(p.id);
-  const shareText = (title || "MAGED project") + " — MAGED";
+  const shareText = (title || "RO'YA project") + " — RO'YA";
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(shareText);
   const shareLinks = {
