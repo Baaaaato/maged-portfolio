@@ -190,6 +190,36 @@ const dashboard = $("dashboard");
 
 let supabase = null;
 let settingsData = null;
+
+// Serialize site_content writes and always merge into the latest database row.
+// This prevents independent dashboard sections from overwriting each other's updates.
+let siteContentSaveQueue = Promise.resolve();
+function mergeSiteContentPatch(current = {}, patch = {}) {
+  const merged = { ...(current || {}), ...(patch || {}) };
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "brand")) {
+    merged.brand = { ...(current?.brand || {}), ...(patch.brand || {}) };
+    if (patch.brand?.colors) merged.brand.colors = { ...(current?.brand?.colors || {}), ...patch.brand.colors };
+    if (patch.brand?.typography) merged.brand.typography = { ...(current?.brand?.typography || {}), ...patch.brand.typography };
+  }
+  return merged;
+}
+function saveSiteContentPatch(patch) {
+  const operation = siteContentSaveQueue.then(async () => {
+    if (!supabase) throw new Error("Supabase is not connected.");
+    const { data: latest, error: readError } = await supabase
+      .from("site_settings").select("site_content").eq("id", 1).maybeSingle();
+    if (readError) throw readError;
+    const siteContent = mergeSiteContentPatch(latest?.site_content || {}, patch);
+    const { error: saveError } = await supabase
+      .from("site_settings").upsert({ id: 1, site_content: siteContent }, { onConflict: "id" });
+    if (saveError) throw saveError;
+    settingsData = { ...(settingsData || {}), ...(latest || {}), site_content: siteContent };
+    return siteContent;
+  });
+  siteContentSaveQueue = operation.catch(() => {});
+  return operation;
+}
+
 let partners = [];
 let backgroundDraftUrl = "";
 let currentAdminEmail = "";
@@ -696,7 +726,7 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), company: readCompanyIdentityFields(), identity_mode: $("identityMode")?.value || "dual", personal: readPersonalIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
+      site_content: { ...readCustomTextFields(), company: readCompanyIdentityFields(), identity_mode: $("identityMode")?.value || "dual", personal: readPersonalIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
@@ -727,17 +757,16 @@ $("settingsForm").addEventListener("submit", async event => {
 
     status("settingsStatus", "Saving website settings…");
 
-    const { error } = await supabase
-      .from("site_settings")
-      .upsert(payload, { onConflict: "id" });
-
+    const { site_content: contentPatch, ...settingsPatch } = payload;
+    await saveSiteContentPatch(contentPatch);
+    const { error } = await supabase.from("site_settings").upsert(settingsPatch, { onConflict: "id" });
     if (error) throw error;
 
     $("logoFile").value = "";
     showLogoPreview(logoUrl);
     $("logoScaleValue").textContent = $("logoScale").value + "%";
 
-    settingsData = { ...(settingsData || {}), ...payload };
+    settingsData = { ...(settingsData || {}), ...settingsPatch };
     status("settingsStatus", "Website settings saved successfully.");
 
   } catch (error) {
@@ -1002,19 +1031,16 @@ $("resetBrandButton")?.addEventListener("click", () => setBrandFormValues(DEFAUL
 $("saveBrandButton")?.addEventListener("click", async () => {
   const button = $("saveBrandButton"); button.disabled = true;
   try {
-    const next = { ...(settingsData?.site_content || {}), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), colors: readBrandColors(), logoScale: Number($("logoScale")?.value) || 150 } };
-    const { error } = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
-    if (error) throw error;
-    settingsData = {...(settingsData || {}),site_content:next};
+    await saveSiteContentPatch({ brand: { ...readThemeSettings(), colors: readBrandColors(), logoScale: Number($("logoScale")?.value) || 150 } });
     status("brandStatus","Brand colors saved successfully.");
   } catch (error) { status("brandStatus",error.message || "Could not save brand colors.",true); }
   finally { button.disabled = false; }
 });
-$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners,brand:{...(settingsData?.site_content?.brand||{}),...readThemeSettings(),colors:readBrandColors(),logoScale:Number($("logoScale")?.value)||150}};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
+$("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,url,overlay:Number($("backgroundOverlay").value)||0};await saveSiteContentPatch({background:bg});backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
 $("backgroundReset")?.addEventListener("click",async()=>{ $("backgroundType").value="none";$("backgroundUrl").value="";$("backgroundFile").value="";backgroundDraftUrl="";previewBackground({});$("backgroundForm").requestSubmit();});
 function readPartnersFromForm(){return partners;}
 function renderPartners(items=[]){partners=Array.isArray(items)?items:[];const host=$("partnerList");if(!host)return;host.innerHTML=partners.length?partners.map((p,i)=>'<div class="partner-card">'+(p.logo?'<img src="'+safe(p.logo)+'" alt="">':'<div class="partner-card img">◇</div>')+'<div class="partner-copy"><strong>'+safe(p.name)+'</strong><small>'+(p.visible?"Visible":"Hidden")+' · Order '+Number(p.order||0)+'</small></div><div class="admin-actions"><button class="admin-button secondary" type="button" data-partner-edit="'+i+'">Edit</button><button class="admin-button danger" type="button" data-partner-delete="'+i+'">Delete</button></div></div>').join(""):'<p class="hint">No companies added yet.</p>';host.querySelectorAll("[data-partner-edit]").forEach(b=>b.onclick=()=>{const p=partners[Number(b.dataset.partnerEdit)];$("partnerId").value=b.dataset.partnerEdit;$("partnerName").value=p.name;$("partnerOrder").value=p.order||0;$("partnerLogoUrl").value=p.logo||"";$("partnerVisible").checked=p.visible!==false;});host.querySelectorAll("[data-partner-delete]").forEach(b=>b.onclick=()=>{partners.splice(Number(b.dataset.partnerDelete),1);savePartners();});}
-async function savePartners(){const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:settingsData?.site_content?.background||{},partners};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error){status("partnerStatus",error.message,true);return;}settingsData={...(settingsData||{}),site_content:next};renderPartners(partners);status("partnerStatus","Company list saved.");}
+async function savePartners(){try{await saveSiteContentPatch({partners:[...partners]});renderPartners(partners);status("partnerStatus","Company list saved.");}catch(error){status("partnerStatus",error.message||"Could not save companies.",true);}}
 $("partnerLogoFile")?.addEventListener("change",()=>{const f=$("partnerLogoFile").files[0];if(!f)return;const u=URL.createObjectURL(f);$("partnerLogoPreview").innerHTML='<img class="settings-logo-preview" src="'+u+'" alt="Logo preview">';});
 $("partnerForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let logo=$("partnerLogoUrl").value.trim();const f=$("partnerLogoFile").files[0];if(f)logo=await uploadFile(f,"partnerLogoProgress","partnerLogoStatus");const item={name:$("partnerName").value.trim(),logo,order:Number($("partnerOrder").value)||0,visible:$("partnerVisible").checked};const idx=$("partnerId").value;if(idx==="")partners.push(item);else partners[Number(idx)]=item;partners.sort((a,b)=>(a.order||0)-(b.order||0));await savePartners();$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";}catch(err){status("partnerStatus",err.message,true);}});
 $("partnerReset")?.addEventListener("click",()=>{$("partnerForm").reset();$("partnerId").value="";$("partnerOrder").value="0";$("partnerLogoPreview").innerHTML="";});
@@ -1056,10 +1082,8 @@ function renderTeamMembers(items = []) {
 }
 
 async function saveTeamMembers() {
-  const next = {...(settingsData?.site_content || {}), ...readCustomTextFields(), background:settingsData?.site_content?.background || {}, partners:settingsData?.site_content?.partners || [], team:teamMembers};
-  const {error} = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
-  if (error) { status("teamStatus",error.message,true); return false; }
-  settingsData = {...(settingsData || {}),site_content:next};
+  try { await saveSiteContentPatch({team:[...teamMembers]}); }
+  catch (error) { status("teamStatus",error.message,true); return false; }
   renderTeamMembers(teamMembers);
   status("teamStatus","Team members saved.");
   return true;
@@ -1118,10 +1142,8 @@ function renderClientReviews(items = []) {
 }
 
 async function saveClientReviews() {
-  const next = {...(settingsData?.site_content || {}), ...readCustomTextFields(), background:settingsData?.site_content?.background || {}, partners:settingsData?.site_content?.partners || [], team:settingsData?.site_content?.team || teamMembers, reviews:clientReviews};
-  const {error} = await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});
-  if (error) { status("reviewStatus",error.message,true); return false; }
-  settingsData = {...(settingsData || {}),site_content:next};
+  try { await saveSiteContentPatch({reviews:[...clientReviews]}); }
+  catch (error) { status("reviewStatus",error.message,true); return false; }
   renderClientReviews(clientReviews);
   status("reviewStatus","Client reviews saved.");
   return true;
@@ -1523,10 +1545,7 @@ function catalogSlug(value) {
 async function persistMarketingCatalog(message) {
   const statusNode=$("catalogManagerStatus");if(statusNode)statusNode.textContent="Saving…";
   try{
-    const {data,error}=await supabase.from("site_settings").select("site_content").eq("id",1).maybeSingle();if(error)throw error;
-    const siteContent={...(data?.site_content||{}),marketing_catalog:marketingCatalogState};
-    const {error:saveError}=await supabase.from("site_settings").upsert({id:1,site_content:siteContent},{onConflict:"id"});if(saveError)throw saveError;
-    settingsData={...(settingsData||{}),site_content:siteContent};
+    await saveSiteContentPatch({marketing_catalog:marketingCatalogState});
     if(statusNode)statusNode.textContent=message+" Refresh the public site to see the update.";
     renderCatalogItems();
   }catch(error){if(statusNode)statusNode.textContent="Could not save: "+(error.message||"Unknown error");}
@@ -1670,11 +1689,7 @@ $("layoutPublishButton")?.addEventListener("click",async()=>{
   if(!window.confirm("Publish this layout to the public MAGED website?"))return;
   button.disabled=true;status.textContent="Publishing…";
   try{
-    const {data,error}=await supabase.from("site_settings").select("site_content").eq("id",1).maybeSingle();
-    if(error)throw error;
-    const siteContent={...(data?.site_content||{}),layout:state};
-    const {error:saveError}=await supabase.from("site_settings").upsert({id:1,site_content:siteContent},{onConflict:"id"});
-    if(saveError)throw saveError;
+    await saveSiteContentPatch({layout:state});
     localStorage.removeItem(SITE_LAYOUT_DRAFT_KEY);
     status.textContent="Layout published. Refresh the public website to see the changes.";
   }catch(error){status.textContent="Could not publish: "+(error.message||"Unknown error");}
