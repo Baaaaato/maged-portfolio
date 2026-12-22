@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>MAGED — Admin</title>
+  <title>RO'YA — Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -137,7 +137,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 
     <div class="admin-top">
       <a class="wordmark" href="index.html">
-        MAGED<span>.</span>
+        RO'YA<span>.</span>
         <small style="font-size:.65rem;color:#a99a7b">ADMIN</small>
       </a>
       <div class="admin-top-actions"><button class="admin-button secondary" type="button" id="adminLanguageToggle">العربية</button><a href="index.html">← View website</a></div>
@@ -191,7 +191,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <h3 class="settings-heading">Website Identity</h3>
 
           <label>Website name
-            <input id="siteName" maxlength="80" placeholder="MAGED">
+            <input id="siteName" maxlength="80" placeholder="RO'YA">
           </label>
 
           <h3 class="settings-heading">Website Logo</h3>
@@ -271,7 +271,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
             <textarea id="heroDescriptionAr"></textarea>
           </label>
 
-          <h3 class="settings-heading">About Section — من أنا</h3>
+          <h3 class="settings-heading">About the Studio — من نحن</h3>
 
           <label>About title (English)
             <input id="aboutTitleEn">
@@ -358,7 +358,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
               <option value="signature">MAGED SIGNATURE — art-directed creative index</option>
             </select>
           </label>
-          <p class="hint" id="siteExperienceDescription">Original MAGED layout with your selected theme.</p>
+          <p class="hint" id="siteExperienceDescription">Original RO'YA layout with your selected theme.</p>
         </div>
         <div class="site-experience-samples" id="siteExperienceSamples">
           <div class="experience-sample"><span>01 / ORIGINAL</span><strong>Keep the<br>signature.</strong><i></i></div>
@@ -375,7 +375,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <label>Section spacing <output id="layoutSpacingValue">88px</output><input id="layoutSpacing" type="range" min="40" max="160" step="4" value="88"></label>
           <label>Motion intensity<select id="layoutMotion"><option value="full">Full</option><option value="subtle">Subtle</option><option value="off">Off</option></select></label>
         </div>
-        <div class="site-editor-preview" id="siteLayoutPreview"><span class="preview-kicker">MAGED / LIVE PREVIEW</span><strong>Creative work.<br>Distinctive stories.</strong><span>Visual identity · Motion · Photography</span><div class="preview-cards"><i></i><i></i><i></i></div></div>
+        <div class="site-editor-preview" id="siteLayoutPreview"><span class="preview-kicker">RO'YA / LIVE PREVIEW</span><strong>Creative work.<br>Distinctive stories.</strong><span>Visual identity · Motion · Photography</span><div class="preview-cards"><i></i><i></i><i></i></div></div>
       </section>
     </div>
     <div class="admin-actions site-editor-actions">
@@ -570,7 +570,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
   <h2>Complete visual themes</h2>
   <p class="hint">Choose one of five visual identities. The original and Neon Cyber Studio are preserved; three new experimental styles are available to test.</p>
   <div class="theme-choice-grid">
-    <label class="theme-choice"><input type="radio" name="siteTheme" value="luxury"><span class="theme-swatch theme-luxury"></span><strong>MAGED Base</strong><small>الثيم الأساسي الحالي — محفوظ كما هو</small></label>
+    <label class="theme-choice"><input type="radio" name="siteTheme" value="luxury"><span class="theme-swatch theme-luxury"></span><strong>RO'YA Base</strong><small>الثيم الأساسي الحالي — محفوظ كما هو</small></label>
     <label class="theme-choice"><input type="radio" name="siteTheme" value="neon-glass"><span class="theme-swatch theme-neon-glass"></span><strong>Neon Cyber Studio</strong><small>الثيم الحالي — زجاج سيبراني وإضاءة سماوية وبنفسجية</small></label>
     <label class="theme-choice"><input type="radio" name="siteTheme" value="neon-next"><span class="theme-swatch theme-neon-next"></span><strong>Neon Experimental</strong><small>نيون مستقبلي جديد — عمق ثلاثي الأبعاد وحركة GSAP</small></label>
     <label class="theme-choice"><input type="radio" name="siteTheme" value="texture"><span class="theme-swatch theme-texture"></span><strong>Textured Studio</strong><small>خامات ملموسة وحبيبات وطبقات وظلال عميقة</small></label>
@@ -613,7 +613,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 <div class="site-editor-card hero-media-settings"><h2>Hero media — الصورة أو الفيديو الرئيسي</h2><p class="hint">عيّن صورة كبيرة أو فيديو متكرر كخلفية لقسم البداية. سيظهر خلف مشهد الكاميرا والعناوين، ويمكنك تغييره في أي وقت.</p><form id="backgroundForm" class="admin-form"><label>Hero media type<select id="backgroundType"><option value="none">Keep animated camera scene only</option><option value="image">Hero photo / صورة</option><option value="video">Hero video loop / فيديو متكرر</option></select></label><label>Overlay darkness<input id="backgroundOverlay" type="range" min="0" max="90" value="55"></label><label class="wide">Media URL (optional)<input id="backgroundUrl" placeholder="https://..."></label><div class="wide upload-box"><label>Choose hero photo or video<input id="backgroundFile" type="file" accept="image/*,video/mp4,video/webm"></label><small class="hint">Supported: JPG, PNG, WebP, MP4 and WebM. Videos play muted and loop automatically.</small><div class="background-preview" id="backgroundPreview"><span>Hero media preview</span></div><progress id="backgroundProgress" class="upload-progress hidden" max="100" value="0"></progress><p id="backgroundStatus" class="status"></p></div><div class="wide admin-actions"><button class="admin-button" type="submit">Save hero media</button><button class="admin-button secondary" type="button" id="backgroundReset">Remove hero media</button></div></form><p class="hint">Tip: use a wide cinematic video for the strongest effect; a high-resolution photo also works with the camera motion effects.</p></div></div></div>
 <div class="admin-page" data-admin-page="clients"><div class="admin-panel">
 <div class="admin-page-head"><div><p class="eyebrow">SALES PIPELINE & RELATIONSHIPS</p><section class="client-requests-admin">
-<div class="crm-toolbar"><div><h2>Website project requests</h2><p class="hint">Requests submitted by clients from their MAGED profile. Update a status here and it will appear in the client's account.</p></div><button class="admin-button secondary" type="button" id="refreshClientRequests">Refresh requests</button></div>
+<div class="crm-toolbar"><div><h2>Website project requests</h2><p class="hint">Requests submitted by clients from their RO'YA profile. Update a status here and it will appear in the client's account.</p></div><button class="admin-button secondary" type="button" id="refreshClientRequests">Refresh requests</button></div>
 <div class="crm-metrics" id="clientRequestMetrics"><div class="admin-stat"><strong>—</strong><span>All requests</span></div><div class="admin-stat"><strong>—</strong><span>Awaiting review</span></div><div class="admin-stat"><strong>—</strong><span>In progress</span></div></div>
 <p class="status" id="clientRequestsStatus" role="status"></p>
 <div class="admin-list" id="clientRequestsList"><p class="hint">Loading project requests…</p></div>
@@ -645,7 +645,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 <div class="admin-page" data-admin-page="account">
   <div class="admin-panel">
     <div class="admin-page-head">
-      <div><p class="eyebrow">SECURITY & PROFILE</p><h1>Account management</h1><p class="hint">Manage the administrator account used to access the MAGED dashboard.</p></div>
+      <div><p class="eyebrow">SECURITY & PROFILE</p><h1>Account management</h1><p class="hint">Manage the administrator account used to access the RO'YA dashboard.</p></div>
     </div>
     <section class="admin-stat" style="margin:18px 0 24px">
       <strong style="font-size:.8rem;color:var(--admin-muted)">SIGNED-IN ACCOUNT</strong>
