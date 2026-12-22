@@ -367,7 +367,7 @@ function renderMarketingCatalog() {
     (ctaUrl ? '<a class="gold-button catalog-inquiry-button" href="' + escapeAttr(ctaUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(action) + ' ↗</a>' : '<button class="gold-button catalog-inquiry-button" type="button" data-catalog-inquiry="' + escapeAttr(item?.slug || "") + '" data-catalog-type="' + type + '">' + escapeHtml(action) + ' ↗</button>') + '</div></div>';
   detailView.hidden = false;
   document.querySelectorAll("main > section").forEach(node => { if (node !== detailView) node.hidden = true; });
-  document.title = title + " — " + (websiteSettings.site_name || "MAGED");
+  document.title = title + " — " + (websiteSettings.site_name || "RO'YA");
   detailView.querySelector("[data-catalog-inquiry]")?.addEventListener("click", () => openCatalogInquiry(item,type));
   const navLinks = document.querySelectorAll(".main-nav a");
   navLinks.forEach(link => link.classList.remove("is-current"));
