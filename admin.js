@@ -206,14 +206,12 @@ function mergeSiteContentPatch(current = {}, patch = {}) {
 function saveSiteContentPatch(patch) {
   const operation = siteContentSaveQueue.then(async () => {
     if (!supabase) throw new Error("Supabase is not connected.");
-    const { data: latest, error: readError } = await supabase
-      .from("site_settings").select("site_content").eq("id", 1).maybeSingle();
-    if (readError) throw readError;
-    const siteContent = mergeSiteContentPatch(latest?.site_content || {}, patch);
-    const { error: saveError } = await supabase
-      .from("site_settings").upsert({ id: 1, site_content: siteContent }, { onConflict: "id" });
-    if (saveError) throw saveError;
-    settingsData = { ...(settingsData || {}), ...(latest || {}), site_content: siteContent };
+    // The database function merges JSONB atomically, including across different admin accounts.
+    const { data: siteContent, error } = await supabase.rpc("merge_roya_site_content", {
+      p_patch: patch || {}
+    });
+    if (error) throw error;
+    settingsData = { ...(settingsData || {}), site_content: siteContent || {} };
     return siteContent;
   });
   siteContentSaveQueue = operation.catch(() => {});
