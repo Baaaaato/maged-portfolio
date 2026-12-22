@@ -1662,6 +1662,7 @@ clearProjectSearch?.addEventListener("click", () => {
 });
 
 document.getElementById("heroFeatured")?.addEventListener("click", () => {
+  if (new URLSearchParams(window.location.search).get("previewTheme") === "neon-glass") return;
   const featured = (window.magedProjects || []).find(p => String(p.id) === document.getElementById("heroFeatured")?.dataset.projectId);
   if (featured) openProject(featured.id);
 });
@@ -1787,6 +1788,29 @@ loadProjects();
    IMMERSIVE VISITOR EXPERIENCE
 ========================= */
 function updateFeaturedProject(step = 0) {
+  const previewTheme = new URLSearchParams(window.location.search).get("previewTheme");
+  if (previewTheme === "neon-glass") {
+    if (featuredTimer) window.clearInterval(featuredTimer);
+    const host = document.getElementById("heroFeatured");
+    const image = document.getElementById("heroFeaturedImage");
+    const backdrop = document.getElementById("heroFeaturedBackdrop");
+    const title = document.getElementById("featuredProjectTitle");
+    const counter = document.getElementById("featuredCounter");
+    [image, backdrop].forEach(node => {
+      if (!node) return;
+      node.removeAttribute("src");
+      node.alt = "";
+      node.hidden = true;
+    });
+    if (host) {
+      host.classList.remove("has-feature-image");
+      host.removeAttribute("data-project-id");
+      host.setAttribute("aria-label", language === "ar" ? "مشهد كاميرا سينمائي متحرك" : "Animated cinematic camera scene");
+    }
+    if (title) { title.textContent = ""; title.hidden = true; }
+    if (counter) counter.hidden = true;
+    return;
+  }
   const host = document.getElementById("heroFeatured");
   const image = document.getElementById("heroFeaturedImage");
   const backdrop = document.getElementById("heroFeaturedBackdrop");
@@ -1818,6 +1842,7 @@ function updateFeaturedProject(step = 0) {
 
 function startFeaturedRotation() {
   if (featuredTimer) window.clearInterval(featuredTimer);
+  if (new URLSearchParams(window.location.search).get("previewTheme") === "neon-glass") return;
   const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
   if (projects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   featuredTimer = window.setInterval(() => updateFeaturedProject(1), 6200);
