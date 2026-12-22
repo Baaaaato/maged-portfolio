@@ -3886,3 +3886,13 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
   :root[data-preview-theme="neon-glass"] .hero-camera-scene:before,
   :root[data-preview-theme="neon-glass"] .hero-copy h1{animation:none!important}
 }
+
+
+/* Neon Glass Cinema: keep uploaded portfolio media exclusively in the work gallery. */
+:root[data-preview-theme="neon-glass"] #heroFeaturedImage,
+:root[data-preview-theme="neon-glass"] #heroFeaturedBackdrop,
+:root[data-preview-theme="neon-glass"] .hero-feature-cta,
+:root[data-preview-theme="neon-glass"] .showcase-controls,
+:root[data-preview-theme="neon-glass"] .showcase-project-title{
+  display:none !important;
+}
