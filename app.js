@@ -512,7 +512,8 @@ function applyBrandIdentity() {
   root.style.setProperty("--muted", safeColor(colors.muted, "#aaa69d"));
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
-  const theme = ["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury";
+  const requestedPreview = new URLSearchParams(window.location.search).get("previewTheme");
+  const theme = requestedPreview === "neon-glass" ? "neon-glass" : (["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury");
   root.dataset.theme = theme;
   if (theme === "neon-next" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap) {
     const gsap = window.gsap;
