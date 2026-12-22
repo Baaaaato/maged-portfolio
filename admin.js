@@ -203,6 +203,70 @@ function mergeSiteContentPatch(current = {}, patch = {}) {
   }
   return merged;
 }
+function changedFields(previous = {}, next = {}) {
+  const changed = {};
+  for (const [key, value] of Object.entries(next || {})) {
+    if (JSON.stringify(previous?.[key]) !== JSON.stringify(value)) changed[key] = value;
+  }
+  return changed;
+}
+function buildSettingsContentPatch() {
+  const previous = settingsData?.site_content || {};
+  const patch = {};
+
+  for (const lang of ["en", "ar"]) {
+    const changed = changedFields(previous[lang], readCustomTextFields()[lang]);
+    if (Object.keys(changed).length) patch[lang] = changed;
+  }
+
+  const sections = {
+    company: readCompanyIdentityFields(),
+    identity_mode: $("identityMode")?.value || "dual",
+    personal: readPersonalIdentityFields(),
+    client_offer: {
+      enabled: $("clientOfferEnabled").checked,
+      badge_en: $("clientOfferBadgeEn").value.trim(),
+      badge_ar: $("clientOfferBadgeAr").value.trim(),
+      title_en: $("clientOfferTitleEn").value.trim(),
+      title_ar: $("clientOfferTitleAr").value.trim(),
+      description_en: $("clientOfferDescriptionEn").value.trim(),
+      description_ar: $("clientOfferDescriptionAr").value.trim(),
+      terms_en: $("clientOfferTermsEn").value.trim(),
+      terms_ar: $("clientOfferTermsAr").value.trim(),
+      button_en: $("clientOfferButtonEn").value.trim(),
+      button_ar: $("clientOfferButtonAr").value.trim(),
+      url: $("clientOfferUrl").value.trim()
+    },
+    background: readBackgroundSettings(),
+    partners: readPartnersFromForm(),
+    socials: readSocialEditor()
+  };
+  for (const [key, value] of Object.entries(sections)) {
+    if (JSON.stringify(previous[key]) !== JSON.stringify(value)) patch[key] = value;
+  }
+
+  const previousBrand = previous.brand || {};
+  const nextBrand = {
+    ...readThemeSettings(),
+    logoScale: Number($("logoScale").value) || 150,
+    colors: readBrandColors()
+  };
+  const brandPatch = changedFields(previousBrand, nextBrand);
+  if (nextBrand.colors) {
+    const colors = changedFields(previousBrand.colors, nextBrand.colors);
+    if (Object.keys(colors).length) brandPatch.colors = colors;
+    else delete brandPatch.colors;
+  }
+  if (nextBrand.typography) {
+    const typography = changedFields(previousBrand.typography, nextBrand.typography);
+    if (Object.keys(typography).length) brandPatch.typography = typography;
+    else delete brandPatch.typography;
+  }
+  if (Object.keys(brandPatch).length) patch.brand = brandPatch;
+
+  return patch;
+}
+
 function saveSiteContentPatch(patch) {
   const operation = siteContentSaveQueue.then(async () => {
     if (!supabase) throw new Error("Supabase is not connected.");
@@ -724,8 +788,6 @@ $("settingsForm").addEventListener("submit", async event => {
     const payload = {
       id: 1,
       site_name: $("siteName").value.trim() || "MAGED",
-      site_content: { ...readCustomTextFields(), company: readCompanyIdentityFields(), identity_mode: $("identityMode")?.value || "dual", personal: readPersonalIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
-
       hero_title_en: $("heroTitleEn").value.trim(),
       hero_title_ar: $("heroTitleAr").value.trim(),
 
@@ -755,7 +817,8 @@ $("settingsForm").addEventListener("submit", async event => {
 
     status("settingsStatus", "Saving website settings…");
 
-    const { site_content: contentPatch, ...settingsPatch } = payload;
+    const contentPatch = buildSettingsContentPatch();
+    const { site_content: _unusedContent, ...settingsPatch } = payload;
     await saveSiteContentPatch(contentPatch);
     const { error } = await supabase.from("site_settings").upsert(settingsPatch, { onConflict: "id" });
     if (error) throw error;
