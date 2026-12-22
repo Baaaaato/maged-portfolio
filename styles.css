@@ -3576,3 +3576,18 @@ html[data-theme="glass"] input:focus-visible{outline:2px solid #c5ddff;outline-o
 :root[data-preview-theme="neon"] .hero-footer{color:#c2b8dc}
 :root[data-preview-theme="neon"] .project-results-line,
 :root[data-preview-theme="neon"] .project-open-hint{color:#e9e1fb}
+
+
+/* Fix neon preview: keep the non-emphasis part of section titles readable */
+:root[data-preview-theme="neon"] body .section-heading h2,
+:root[data-preview-theme="neon"] body .section-heading h2:not(em) {
+  color: #f7f5ff !important;
+  -webkit-text-fill-color: #f7f5ff !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 18px rgba(205,190,255,.16);
+}
+:root[data-preview-theme="neon"] body .section-heading h2 em {
+  color: #46f4ee !important;
+  -webkit-text-fill-color: #46f4ee !important;
+  text-shadow: 0 0 12px rgba(70,244,238,.75), 0 0 30px rgba(70,190,255,.35);
+}
