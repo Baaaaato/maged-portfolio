@@ -16,7 +16,8 @@ create table if not exists public.projects (
   description_ar text default '',
   sort_order integer not null default 0,
   published boolean not null default false,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  pdf_urls jsonb not null default '[]'::jsonb
 );
 
 -- Bring an existing projects table up to the columns used by admin.js/app.js.
@@ -32,6 +33,7 @@ alter table public.projects add column if not exists description_ar text default
 alter table public.projects add column if not exists sort_order integer not null default 0;
 alter table public.projects add column if not exists published boolean not null default false;
 alter table public.projects add column if not exists created_at timestamptz not null default now();
+alter table public.projects add column if not exists pdf_urls jsonb not null default '[]'::jsonb;
 
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -244,9 +246,9 @@ alter table public.client_profiles enable row level security;
 drop policy if exists "Clients can read own profile" on public.client_profiles;
 create policy "Clients can read own profile" on public.client_profiles for select to authenticated using (user_id = auth.uid());
 drop policy if exists "Clients can create own profile" on public.client_profiles;
-create policy "Clients can create own profile" on public.client_profiles for insert to authenticated with check (user_id = auth.uid());
+create policy "Clients can create own profile" on public.client_profiles for insert to authenticated with check (user_id = auth.uid() and email = coalesce(auth.jwt()->>'email', ''));
 drop policy if exists "Clients can update own profile" on public.client_profiles;
-create policy "Clients can update own profile" on public.client_profiles for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "Clients can update own profile" on public.client_profiles for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and email = coalesce(auth.jwt()->>'email', ''));
 drop policy if exists "Admins can read client profiles" on public.client_profiles;
 create policy "Admins can read client profiles" on public.client_profiles for select to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 grant select, insert, update on public.client_profiles to authenticated;
@@ -265,7 +267,7 @@ create table if not exists public.client_requests (
 );
 alter table public.client_requests enable row level security;
 drop policy if exists "Clients can submit own requests" on public.client_requests;
-create policy "Clients can submit own requests" on public.client_requests for insert to authenticated with check (user_id = auth.uid());
+create policy "Clients can submit own requests" on public.client_requests for insert to authenticated with check (user_id = auth.uid() and status = 'new' and admin_note = '' and delivery_message = '' and delivery_files = '[]'::jsonb and delivery_links = '[]'::jsonb);
 drop policy if exists "Clients can view own requests" on public.client_requests;
 create policy "Clients can view own requests" on public.client_requests for select to authenticated using (user_id = auth.uid());
 drop policy if exists "Admins can view all client requests" on public.client_requests;
