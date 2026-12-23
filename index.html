@@ -16,7 +16,7 @@
     (function(){
       const params=new URLSearchParams(location.search);
       const theme=params.get("previewTheme");
-      if(["neon","gold","tech","editorial"].includes(theme)) document.documentElement.dataset.previewTheme=theme;
+      if(["neon-glass","neon","gold","tech","editorial"].includes(theme)) document.documentElement.dataset.previewTheme=theme;
     })();
   </script>
   <link rel="stylesheet" href="styles.css">

@@ -500,6 +500,21 @@ function applyBrandIdentity() {
   const brand = websiteSettings?.site_content?.brand || {};
   const colors = brand.colors || {};
   const root = document.documentElement;
+  const requestedPreview = new URLSearchParams(window.location.search).get("previewTheme");
+  const isNeonGlassPreview = requestedPreview === "neon-glass";
+  const theme = isNeonGlassPreview ? "neon-glass" : (["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury");
+  root.dataset.theme = theme;
+
+  // Keep saved brand settings from overriding the selected theme in preview mode.
+  if (isNeonGlassPreview) {
+    root.dataset.previewTheme = "neon-glass";
+    ["--gold","--gold-light","--bg","--text","--heading-text","--muted","--brand-gradient",
+      "--type-heading-scale","--type-body-scale","--type-small-scale","--brand-logo-scale"].forEach(name => root.style.removeProperty(name));
+    root.classList.remove("brand-gradient-active");
+    delete root.dataset.typeWeight;
+    return;
+  }
+
   const safeColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback;
   const start = safeColor(colors.gradientStart, safeColor(colors.accent, "#c6a46a"));
   const end = safeColor(colors.gradientEnd, "#f0d7a6");
@@ -512,13 +527,11 @@ function applyBrandIdentity() {
   root.style.setProperty("--muted", safeColor(colors.muted, "#aaa69d"));
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
-  const theme = ["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury";
-  root.dataset.theme = theme;
   if (theme === "neon-next" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap) {
     const gsap = window.gsap;
     gsap.killTweensOf(".hero-copy, .hero-showcase, .section-heading, .project-card");
     gsap.fromTo(".hero-copy", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power3.out", clearProps: "transform,opacity" });
-    gsap.fromTo(".hero-showcase", { y: 34, opacity: 0, scale: .975 }, { y: 0, opacity: 1, scale: 1, duration: 1.1, delay: .12, ease: "power3.out", clearProps: "transform,opacity" });
+    gsap.fromTo(".hero-showcase", { y: 34, opacity: 0, scale: .975 }, { y: 0, opacity: 1, duration: 1.1, delay: .12, ease: "power3.out", clearProps: "transform,opacity" });
     gsap.fromTo(".section-heading", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .12, ease: "power2.out", clearProps: "transform,opacity" });
   }
   const typography = brand.typography || {};
@@ -1661,6 +1674,7 @@ clearProjectSearch?.addEventListener("click", () => {
 });
 
 document.getElementById("heroFeatured")?.addEventListener("click", () => {
+  if (new URLSearchParams(window.location.search).get("previewTheme") === "neon-glass") return;
   const featured = (window.magedProjects || []).find(p => String(p.id) === document.getElementById("heroFeatured")?.dataset.projectId);
   if (featured) openProject(featured.id);
 });
@@ -1786,6 +1800,29 @@ loadProjects();
    IMMERSIVE VISITOR EXPERIENCE
 ========================= */
 function updateFeaturedProject(step = 0) {
+  const previewTheme = new URLSearchParams(window.location.search).get("previewTheme");
+  if (previewTheme === "neon-glass") {
+    if (featuredTimer) window.clearInterval(featuredTimer);
+    const host = document.getElementById("heroFeatured");
+    const image = document.getElementById("heroFeaturedImage");
+    const backdrop = document.getElementById("heroFeaturedBackdrop");
+    const title = document.getElementById("featuredProjectTitle");
+    const counter = document.getElementById("featuredCounter");
+    [image, backdrop].forEach(node => {
+      if (!node) return;
+      node.removeAttribute("src");
+      node.alt = "";
+      node.hidden = true;
+    });
+    if (host) {
+      host.classList.remove("has-feature-image");
+      host.removeAttribute("data-project-id");
+      host.setAttribute("aria-label", language === "ar" ? "مشهد كاميرا سينمائي متحرك" : "Animated cinematic camera scene");
+    }
+    if (title) { title.textContent = ""; title.hidden = true; }
+    if (counter) counter.hidden = true;
+    return;
+  }
   const host = document.getElementById("heroFeatured");
   const image = document.getElementById("heroFeaturedImage");
   const backdrop = document.getElementById("heroFeaturedBackdrop");
@@ -1817,6 +1854,7 @@ function updateFeaturedProject(step = 0) {
 
 function startFeaturedRotation() {
   if (featuredTimer) window.clearInterval(featuredTimer);
+  if (new URLSearchParams(window.location.search).get("previewTheme") === "neon-glass") return;
   const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
   if (projects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   featuredTimer = window.setInterval(() => updateFeaturedProject(1), 6200);
