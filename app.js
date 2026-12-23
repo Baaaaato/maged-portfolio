@@ -505,9 +505,10 @@ function applyBrandIdentity() {
   const theme = isNeonGlassPreview ? "neon-glass" : (["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury");
   root.dataset.theme = theme;
 
-  // Keep saved brand settings from overriding the selected theme in preview mode.
-  if (isNeonGlassPreview) {
-    root.dataset.previewTheme = "neon-glass";
+  // Neon Glass is a complete visual identity; let its cinematic palette and layout take effect
+  // for the saved theme as well as the isolated preview, without changing stored content.
+  if (theme === "neon-glass") {
+    if (isNeonGlassPreview) root.dataset.previewTheme = "neon-glass";
     ["--gold","--gold-light","--bg","--text","--heading-text","--muted","--brand-gradient",
       "--type-heading-scale","--type-body-scale","--type-small-scale","--brand-logo-scale"].forEach(name => root.style.removeProperty(name));
     root.classList.remove("brand-gradient-active");
@@ -1674,7 +1675,7 @@ clearProjectSearch?.addEventListener("click", () => {
 });
 
 document.getElementById("heroFeatured")?.addEventListener("click", () => {
-  if (new URLSearchParams(window.location.search).get("previewTheme") === "neon-glass") return;
+  if (document.documentElement.dataset.theme === "neon-glass") return;
   const featured = (window.magedProjects || []).find(p => String(p.id) === document.getElementById("heroFeatured")?.dataset.projectId);
   if (featured) openProject(featured.id);
 });
@@ -1800,8 +1801,8 @@ loadProjects();
    IMMERSIVE VISITOR EXPERIENCE
 ========================= */
 function updateFeaturedProject(step = 0) {
-  const previewTheme = new URLSearchParams(window.location.search).get("previewTheme");
-  if (previewTheme === "neon-glass") {
+  const isNeonGlass = document.documentElement.dataset.theme === "neon-glass";
+  if (isNeonGlass) {
     if (featuredTimer) window.clearInterval(featuredTimer);
     const host = document.getElementById("heroFeatured");
     const image = document.getElementById("heroFeaturedImage");
@@ -1854,7 +1855,7 @@ function updateFeaturedProject(step = 0) {
 
 function startFeaturedRotation() {
   if (featuredTimer) window.clearInterval(featuredTimer);
-  if (new URLSearchParams(window.location.search).get("previewTheme") === "neon-glass") return;
+  if (document.documentElement.dataset.theme === "neon-glass") return;
   const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
   if (projects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   featuredTimer = window.setInterval(() => updateFeaturedProject(1), 6200);
