@@ -27,14 +27,16 @@ function readThemeSettings() {
       heading: Math.min(150,Math.max(80,Number($("typeHeading")?.value)||110)),
       body: Math.min(150,Math.max(80,Number($("typeBody")?.value)||110)),
       small: Math.min(150,Math.max(80,Number($("typeSmall")?.value)||105)),
-      weight: ["normal","bold","light"].includes($("typeWeight")?.value) ? $("typeWeight").value : "normal"
+      weight: ["normal","bold","light"].includes($("typeWeight")?.value) ? $("typeWeight").value : "normal",
+      headingFont: ["Playfair Display","Cormorant Garamond","DM Sans","Inter","Space Grotesk","Orbitron","Cairo","IBM Plex Mono"].includes($("typeHeadingFont")?.value) ? $("typeHeadingFont").value : "Playfair Display",
+      bodyFont: ["DM Sans","Inter","Cairo","Space Grotesk","Playfair Display","Cormorant Garamond","Orbitron","IBM Plex Mono"].includes($("typeBodyFont")?.value) ? $("typeBodyFont").value : "DM Sans"
     }
   };
 }
 function updateThemePreview() {
   const theme = readThemeSettings();
   const preview = $("themeLivePreview");
-  if (preview) { preview.dataset.theme = theme.theme; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); }
+  if (preview) { preview.dataset.theme = theme.theme; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); preview.style.setProperty("--preview-heading-font", "'" + theme.typography.headingFont + "'"); preview.style.setProperty("--preview-body-font", "'" + theme.typography.bodyFont + "'"); preview.style.setProperty("--preview-accent", readBrandColors().accent); preview.style.setProperty("--preview-text", readBrandColors().text); preview.style.setProperty("--preview-heading-color", readBrandColors().heading); }
   ["heading","body","small"].forEach(key => {
     const input = $("type"+key[0].toUpperCase()+key.slice(1));
     const output = $( "type"+key[0].toUpperCase()+key.slice(1)+"Value");
@@ -660,6 +662,8 @@ async function loadWebsiteSettings() {
   $("typeBody").value = typography.body ?? 110;
   $("typeSmall").value = typography.small ?? 105;
   $("typeWeight").value = typography.weight || "normal";
+  $("typeHeadingFont").value = ["Playfair Display","Cormorant Garamond","DM Sans","Inter","Space Grotesk","Orbitron","Cairo","IBM Plex Mono"].includes(typography.headingFont) ? typography.headingFont : "Playfair Display";
+  $("typeBodyFont").value = ["DM Sans","Inter","Cairo","Space Grotesk","Playfair Display","Cormorant Garamond","Orbitron","IBM Plex Mono"].includes(typography.bodyFont) ? typography.bodyFont : "DM Sans";
   updateThemePreview();
 
   status("settingsStatus", "Website settings loaded.");
@@ -994,7 +998,7 @@ $("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("ba
 $("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
 ["brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
 document.querySelectorAll('input[name="siteTheme"]').forEach(input => input.addEventListener("change",updateThemePreview));
-["typeHeading","typeBody","typeSmall","typeWeight"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
+["typeHeading","typeBody","typeSmall","typeWeight","typeHeadingFont","typeBodyFont"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
 $("brandColorMode")?.addEventListener("change",previewBrandColors);
 $("brandGradientAngle")?.addEventListener("input",()=>{ $("brandGradientAngleValue").textContent=$("brandGradientAngle").value+"°"; previewBrandColors(); });
 $("logoScale")?.addEventListener("input", () => { $("logoScaleValue").textContent = $("logoScale").value + "%"; });
