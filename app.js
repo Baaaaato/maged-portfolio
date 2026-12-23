@@ -505,16 +505,8 @@ function applyBrandIdentity() {
   const theme = isNeonGlassPreview ? "neon-glass" : (["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury");
   root.dataset.theme = theme;
 
-  // Neon Glass is a complete visual identity; let its cinematic palette and layout take effect
-  // for the saved theme as well as the isolated preview, without changing stored content.
-  if (theme === "neon-glass") {
-    if (isNeonGlassPreview) root.dataset.previewTheme = "neon-glass";
-    ["--gold","--gold-light","--bg","--text","--heading-text","--muted","--brand-gradient",
-      "--type-heading-scale","--type-body-scale","--type-small-scale","--brand-logo-scale"].forEach(name => root.style.removeProperty(name));
-    root.classList.remove("brand-gradient-active");
-    delete root.dataset.typeWeight;
-    return;
-  }
+  // Preserve Neon Glass while allowing owner-controlled colors and typography.
+  if (isNeonGlassPreview) root.dataset.previewTheme = "neon-glass";
 
   const safeColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback;
   const start = safeColor(colors.gradientStart, safeColor(colors.accent, "#c6a46a"));
@@ -541,6 +533,13 @@ function applyBrandIdentity() {
   root.style.setProperty("--type-body-scale",String(clampPercent(typography.body,110)));
   root.style.setProperty("--type-small-scale",String(clampPercent(typography.small,105)));
   root.dataset.typeWeight = ["normal","bold","light"].includes(typography.weight) ? typography.weight : "normal";
+  const allowedFonts = ["Playfair Display","Cormorant Garamond","DM Sans","Inter","Space Grotesk","Orbitron","Cairo","IBM Plex Mono"];
+  const headingFont = allowedFonts.includes(typography.headingFont) ? typography.headingFont : "Playfair Display";
+  const bodyFont = allowedFonts.includes(typography.bodyFont) ? typography.bodyFont : "DM Sans";
+  root.style.setProperty("--serif", '"' + headingFont + '", Georgia, serif');
+  root.style.setProperty("--sans", '"' + bodyFont + '", Arial, sans-serif');
+  root.style.setProperty("--font-heading", '"' + headingFont + '", Georgia, serif');
+  root.style.setProperty("--font-body", '"' + bodyFont + '", Arial, sans-serif');
   const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
   root.style.setProperty("--brand-logo-scale", String(scale));
 }
