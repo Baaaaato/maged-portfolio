@@ -3986,3 +3986,43 @@ html[data-preview-theme="neon-glass"] body .hero-copy h1 em{
     height:390px!important;min-height:360px!important;border-radius:22px!important;
   }
 }
+
+
+/* Final Neon Glass camera-scene visibility and stacking correction */
+html[data-preview-theme="neon-glass"] body .hero-showcase .hero-art{
+  display:grid!important;
+  place-items:center!important;
+  isolation:isolate!important;
+}
+html[data-preview-theme="neon-glass"] body .hero-showcase .hero-art > .hero-art-glow{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  pointer-events:none!important;
+}
+html[data-preview-theme="neon-glass"] body .hero-showcase .hero-art > .hero-camera-scene{
+  display:grid!important;place-items:center!important;
+  position:absolute!important;inset:0!important;z-index:2!important;
+  width:100%!important;height:100%!important;
+  visibility:visible!important;opacity:1!important;
+}
+html[data-preview-theme="neon-glass"] body .hero-showcase .hero-camera-scene > .cinema-camera{
+  display:block!important;position:relative!important;
+  width:min(112%,920px)!important;height:auto!important;
+  max-height:100%!important;overflow:visible!important;
+  visibility:visible!important;opacity:1!important;z-index:3!important;
+}
+html[data-preview-theme="neon-glass"] body .hero-showcase .camera-light-sweep{
+  position:absolute!important;inset-block:0!important;left:-35%!important;
+  height:100%!important;z-index:4!important;pointer-events:none!important;
+}
+html[data-preview-theme="neon-glass"] body .hero-showcase .camera-hud{
+  position:absolute!important;z-index:5!important;display:block!important;
+  visibility:visible!important;opacity:1!important;pointer-events:none!important;
+}
+html[data-preview-theme="neon-glass"] body .hero-showcase .hero-art-frame{
+  z-index:6!important;pointer-events:none!important;
+}
+@media(max-width:620px){
+  html[data-preview-theme="neon-glass"] body .hero-showcase .hero-camera-scene > .cinema-camera{
+    width:128%!important;max-width:none!important;
+  }
+}
