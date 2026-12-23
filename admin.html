@@ -104,9 +104,9 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
 .type-range{display:flex;align-items:center;gap:10px}.type-range input{flex:1}.type-range output{min-width:46px;color:var(--admin-gold-soft);font-size:.78rem}
 .theme-preview-card{--preview-bg:#0b0c0d;margin-top:20px;min-height:190px;padding:25px;border-radius:16px;background:linear-gradient(135deg,#141414,#090909);border:1px solid #ffffff20;display:flex;flex-direction:column;justify-content:center;gap:9px;color:#f7f2e9}
 .theme-preview-card>span{font-size:.62rem;letter-spacing:.18em;color:#d1ad70}
-.theme-preview-card strong{font-family:"Cormorant Garamond","Cairo",serif;font-size:2.4rem;line-height:1.1}
-.theme-preview-card strong em{color:#d1ad70}
-.theme-preview-card p{font-size:.86rem;color:#c4c0b8;margin:0}
+.theme-preview-card strong{font-family:var(--preview-heading-font,"Cormorant Garamond"),"Cairo",serif;font-size:2.4rem;line-height:1.1;color:var(--preview-heading-color,#f8f5ee)}
+.theme-preview-card strong em{color:var(--preview-accent,#d1ad70)}
+.theme-preview-card p{font-family:var(--preview-body-font,"DM Sans"),"Cairo",sans-serif;font-size:.86rem;color:var(--preview-text,#c4c0b8);margin:0}
 .theme-preview-card button{align-self:flex-start;border:0;background:#d1ad70;color:#111;padding:9px 15px;border-radius:4px;font-weight:700}
 .theme-preview-card[data-theme="glass"]{background:linear-gradient(130deg,rgba(105,137,196,.4),rgba(32,36,68,.85));backdrop-filter:blur(20px);font-family:"Inter","Cairo",sans-serif}
 .theme-preview-card[data-theme="glass"] strong{font-family:"Inter","Cairo",sans-serif}
@@ -582,6 +582,8 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
     <label>Body text size <span class="type-range"><input id="typeBody" type="range" min="80" max="150" step="5" value="110"><output id="typeBodyValue">110%</output></span></label>
     <label>Small text size <span class="type-range"><input id="typeSmall" type="range" min="80" max="150" step="5" value="105"><output id="typeSmallValue">105%</output></span></label>
     <label>Text weight <select id="typeWeight"><option value="normal">Balanced</option><option value="bold">Bold</option><option value="light">Light</option></select></label>
+    <label>Heading font<select id="typeHeadingFont"><option value="Playfair Display">Playfair Display</option><option value="Cormorant Garamond">Cormorant Garamond</option><option value="DM Sans">DM Sans</option><option value="Inter">Inter</option><option value="Space Grotesk">Space Grotesk</option><option value="Orbitron">Orbitron</option><option value="Cairo">Cairo</option><option value="IBM Plex Mono">IBM Plex Mono</option></select></label>
+    <label>Body font<select id="typeBodyFont"><option value="DM Sans">DM Sans</option><option value="Inter">Inter</option><option value="Cairo">Cairo</option><option value="Space Grotesk">Space Grotesk</option><option value="Playfair Display">Playfair Display</option><option value="Cormorant Garamond">Cormorant Garamond</option><option value="Orbitron">Orbitron</option><option value="IBM Plex Mono">IBM Plex Mono</option></select></label>
   </div>
   <div class="theme-preview-card" id="themeLivePreview"><span>MAG​ED / CREATIVE STUDIO</span><strong>حكايات بصرية.<br><em>تأثير يدوم.</em></strong><p>Visual stories shaped with intention and imagination.</p><button type="button" tabindex="-1">Explore the work ↗</button></div>
 
@@ -605,7 +607,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
     <button type="button" tabindex="-1">Explore work ↗</button>
   </div>
   <div class="admin-actions">
-    <button class="admin-button" type="button" id="saveBrandButton">Save brand colors</button>
+    <button class="admin-button" type="button" id="saveBrandButton">Save colors & typography</button>
     <button class="admin-button secondary" type="button" id="resetBrandButton">Restore default colors</button>
   </div>
   <p class="status" id="brandStatus"></p>
