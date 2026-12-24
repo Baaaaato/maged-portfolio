@@ -4026,3 +4026,20 @@ html[data-theme="neon-glass"] body .hero-showcase .hero-art-frame{
     width:128%!important;max-width:none!important;
   }
 }
+
+
+/* Brand controls: make every editable text and UI color flow through all visual themes. */
+html[data-theme] body{background-color:var(--bg)!important;color:var(--text)!important;}
+html[data-theme] .site-header{background-color:var(--bg)!important;}
+html[data-theme] .hero h1,html[data-theme] .section-heading h2,html[data-theme] .about-copy h2,html[data-theme] .contact-section h2,html[data-theme] .project-dialog h2,html[data-theme] .section-heading h3,html[data-theme] .team-copy h3{color:var(--heading-text)!important;font-family:var(--font-heading,var(--serif))!important;}
+html[data-theme] body,html[data-theme] p,html[data-theme] li,html[data-theme] .project-description,html[data-theme] .team-bio,html[data-theme] .review-card p{font-family:var(--font-body,var(--sans));}
+html[data-theme] .hero-description,html[data-theme] .section-note,html[data-theme] .about-copy p,html[data-theme] .contact-section p,html[data-theme] .hero-footer,html[data-theme] .hero-side-note{color:var(--muted)!important;}
+html[data-theme] .main-nav,html[data-theme] .main-nav a,html[data-theme] a:not(.gold-button):not(.filter-button){color:var(--link-color);}
+html[data-theme] .main-nav a:hover,html[data-theme] a:not(.gold-button):not(.filter-button):hover{color:var(--gold-light);}
+html[data-theme] .gold-button,html[data-theme] .gold-button span,html[data-theme] .client-offer-panel button{color:var(--button-text)!important;}
+html[data-theme] .filter-button.active{color:var(--text-dark)!important;}
+html[data-theme] .gold-button{border-color:var(--brand-border)!important;}
+html[data-theme] .filter-button,html[data-theme] .project-card,html[data-theme] .team-card,html[data-theme] .review-card,html[data-theme] .project-search-wrap{border-color:color-mix(in srgb,var(--brand-border) 48%,transparent)!important;}
+html[data-theme] .language-switch,html[data-theme] .filter-button{border-color:var(--brand-border)!important;}
+html[data-theme] ::selection{background:var(--gold);color:var(--text-dark);}
+html[data-theme] .hero h1 em,html[data-theme] .section-heading h2 em,html[data-theme] .about-copy h2 em,html[data-theme] .contact-section h2 em{color:var(--gold-light)!important;}
