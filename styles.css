@@ -4043,3 +4043,18 @@ html[data-theme] .filter-button,html[data-theme] .project-card,html[data-theme] 
 html[data-theme] .language-switch,html[data-theme] .filter-button{border-color:var(--brand-border)!important;}
 html[data-theme] ::selection{background:var(--gold);color:var(--text-dark);}
 html[data-theme] .hero h1 em,html[data-theme] .section-heading h2 em,html[data-theme] .about-copy h2 em,html[data-theme] .contact-section h2 em{color:var(--gold-light)!important;}
+
+
+/* Functional previews for every editable brand text color. */
+.brand-live-preview{border-color:var(--preview-border,var(--preview-accent));}
+.brand-live-preview strong{color:var(--preview-heading,var(--preview-text));}
+.brand-live-preview button{color:var(--preview-button-text,var(--preview-bg));}
+.brand-preview-link{display:inline-block;margin:0 0 12px;color:var(--preview-link,var(--preview-accent));text-decoration:underline;text-underline-offset:3px;font-size:.82rem;}
+.brand-preview-dark-sample{display:inline-block;margin:0 0 14px;padding:8px 11px;border-radius:6px;background:#f4f1e8;color:var(--preview-dark-text,#151515);font-size:.78rem;}
+.brand-live-preview.is-gradient strong,.brand-live-preview.is-gradient p{color:var(--preview-text)!important;}
+.brand-live-preview.is-gradient button{background:var(--preview-accent)!important;color:var(--preview-button-text)!important;}
+.background-preview{isolation:isolate;}
+.background-preview img,.background-preview video{z-index:0;}
+.background-preview-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.background-preview>span{z-index:2;}
+html[data-theme] .site-header{background-color:color-mix(in srgb,var(--bg) 76%,transparent)!important;backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);}
