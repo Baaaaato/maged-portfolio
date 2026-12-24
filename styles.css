@@ -4074,3 +4074,32 @@ html[data-theme] .site-header{background-color:color-mix(in srgb,var(--bg) 76%,t
 .theme-preview-card p{color:var(--preview-muted,var(--preview-text))!important;}
 .theme-preview-card>span{color:var(--preview-accent)!important;}
 .theme-preview-card button{background:var(--preview-accent)!important;}
+
+
+/* RO'YA live brand preview: every editable color is represented in a realistic mini hero. */
+.brand-live-preview{position:relative;overflow:hidden;min-height:350px;padding:28px 32px 18px;border:1px solid var(--preview-border,var(--preview-accent));border-radius:18px;background:radial-gradient(ellipse at 82% 8%,color-mix(in srgb,var(--preview-accent) 19%,transparent),transparent 58%),var(--preview-bg);color:var(--preview-text);gap:0}
+.brand-preview-top,.brand-preview-footer{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-preview-top>strong{font-size:1.2rem;letter-spacing:.16em;color:var(--preview-heading,var(--preview-text))}
+.brand-preview-top>strong span{font-size:.65rem;color:var(--preview-accent)}
+.brand-preview-label,.brand-preview-kicker,.brand-preview-footer{font-size:.58rem;letter-spacing:.16em;color:var(--preview-muted,var(--preview-text))}
+.brand-preview-content{max-width:590px;margin:32px 0 25px}
+.brand-preview-kicker{color:var(--preview-accent)}
+.brand-preview-content h3{margin:12px 0;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;color:var(--preview-heading,var(--preview-text));font-weight:650}
+.brand-preview-content h3 em{font-style:normal;color:var(--preview-accent-light,var(--preview-accent))}
+.brand-preview-content p{max-width:480px;color:var(--preview-muted,var(--preview-text));font-size:.9rem;line-height:1.8}
+.brand-preview-link{display:inline-block;margin:8px 18px 8px 0;color:var(--preview-link,var(--preview-accent));text-decoration:underline;text-underline-offset:5px}
+.brand-preview-content button{display:inline-flex;gap:22px;align-items:center;padding:11px 16px;border:1px solid var(--preview-border,var(--preview-accent));border-radius:5px;background:var(--preview-accent);color:var(--preview-button-text,var(--preview-bg));font-weight:700}
+.brand-preview-footer{padding-top:14px;border-top:1px solid color-mix(in srgb,var(--preview-border) 55%,transparent)}
+.brand-preview-light-surface{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px -32px -18px;padding:12px 32px;background:#eeeae2;color:var(--preview-dark-text,#151515);font-size:.72rem}
+.brand-preview-dark-sample{color:var(--preview-dark-text,#151515)}
+.brand-preview-border-sample{border-bottom:1px solid var(--preview-border);padding-bottom:3px}
+.brand-live-preview.is-gradient{background:var(--preview-gradient)!important}
+.brand-live-preview.is-gradient .brand-preview-content h3,.brand-live-preview.is-gradient .brand-preview-top>strong{color:var(--preview-text)!important}
+.brand-live-preview.is-gradient .brand-preview-content h3 em{color:var(--preview-heading)!important}
+
+
+/* Keep custom hero media visibly layered behind the existing cinematic hero content. */
+.hero{isolation:isolate}
+.hero>.hero-background-media{z-index:0;opacity:.68}
+.hero>.hero-background-overlay{z-index:1}
+.hero>:not(.hero-background-media):not(.hero-background-overlay){z-index:2}

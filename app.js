@@ -561,12 +561,16 @@ function applySiteBackground() {
   const media = bg.type === "video" ? document.createElement("video") : document.createElement("img");
   media.className = "hero-background-media";
   media.src = bg.url;
-  if (bg.type === "video") { media.autoplay = true; media.muted = true; media.loop = true; media.playsInline = true; media.setAttribute("aria-hidden","true"); }
-  else media.alt = "";
+  media.setAttribute("aria-hidden","true");
+  if (bg.type === "video") { media.autoplay = true; media.muted = true; media.loop = true; media.playsInline = true; media.preload = "metadata"; }
+  else { media.alt = ""; media.decoding = "async"; media.loading = "eager"; }
+  media.addEventListener("error", () => console.warn("Hero background media could not be loaded. Check the media URL and storage access."));
+  hero.dataset.hasCustomBackground = "true";
   hero.prepend(media);
   const overlay = document.createElement("div");
   overlay.className = "hero-background-overlay";
-  overlay.style.background = "rgba(0,0,0," + Math.min(.9, Math.max(0, Number(bg.overlay || 0) / 100)) + ")";
+  const overlayStrength = Math.min(90, Math.max(0, Number(bg.overlay ?? 0))) / 100;
+  overlay.style.background = "rgba(0,0,0," + overlayStrength + ")";
   hero.insertBefore(overlay, media.nextSibling);
 }
 
