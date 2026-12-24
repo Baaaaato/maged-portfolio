@@ -4096,3 +4096,10 @@ html[data-theme] .site-header{background-color:color-mix(in srgb,var(--bg) 76%,t
 .brand-live-preview.is-gradient{background:var(--preview-gradient)!important}
 .brand-live-preview.is-gradient .brand-preview-content h3,.brand-live-preview.is-gradient .brand-preview-top>strong{color:var(--preview-text)!important}
 .brand-live-preview.is-gradient .brand-preview-content h3 em{color:var(--preview-heading)!important}
+
+
+/* Keep custom hero media visibly layered behind the existing cinematic hero content. */
+.hero{isolation:isolate}
+.hero>.hero-background-media{z-index:0;opacity:.68}
+.hero>.hero-background-overlay{z-index:1}
+.hero>:not(.hero-background-media):not(.hero-background-overlay){z-index:2}
