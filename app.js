@@ -546,6 +546,8 @@ function applyBrandIdentity() {
   root.style.setProperty("--sans", '"' + bodyFont + '", Arial, sans-serif');
   root.style.setProperty("--font-heading", '"' + headingFont + '", Georgia, serif');
   root.style.setProperty("--font-body", '"' + bodyFont + '", Arial, sans-serif');
+  root.style.setProperty("--font-display", '"' + headingFont + '", Georgia, serif');
+  root.style.setProperty("--font-ui", '"' + bodyFont + '", Arial, sans-serif');
   const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
   root.style.setProperty("--brand-logo-scale", String(scale));
 }
