@@ -4069,3 +4069,8 @@ html[data-theme] .site-header{background-color:color-mix(in srgb,var(--bg) 76%,t
 .theme-preview-card[data-type-weight="bold"] p{font-weight:600;}
 .theme-preview-card[data-type-weight="light"] p{font-weight:400;}
 [dir=rtl] body{font-family:var(--font-ui),"Cairo",sans-serif;}
+
+.brand-live-preview p{color:var(--preview-muted,var(--preview-text))!important;opacity:1!important;}
+.theme-preview-card p{color:var(--preview-muted,var(--preview-text))!important;}
+.theme-preview-card>span{color:var(--preview-accent)!important;}
+.theme-preview-card button{background:var(--preview-accent)!important;}
