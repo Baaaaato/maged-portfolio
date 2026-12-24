@@ -522,6 +522,8 @@ function applyBrandIdentity() {
   root.style.setProperty("--button-text", safeColor(colors.buttonText, "#15120d"));
   root.style.setProperty("--link-color", safeColor(colors.link, safeColor(colors.accent, "#c6a46a")));
   root.style.setProperty("--brand-border", safeColor(colors.border, "#806b48"));
+  root.style.setProperty("--line", "color-mix(in srgb, " + safeColor(colors.border, "#806b48") + " 42%, transparent)");
+  root.style.setProperty("--line-soft", "color-mix(in srgb, " + safeColor(colors.border, "#806b48") + " 24%, transparent)");
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
   if (theme === "neon-next" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap) {
