@@ -58,7 +58,7 @@ function readBrandColors() {
     colorMode: $("brandColorMode")?.value === "gradient" ? "gradient" : "solid",
     gradientStart: validHexColor($("brandGradientStart")?.value, DEFAULT_BRAND_COLORS.gradientStart),
     gradientEnd: validHexColor($("brandGradientEnd")?.value, DEFAULT_BRAND_COLORS.gradientEnd),
-    gradientAngle: Math.min(360,Math.max(0,Number($("brandGradientAngle")?.value) || 120))
+    gradientAngle: Math.min(360,Math.max(0,Number.isFinite(Number($("brandGradientAngle")?.value)) ? Number($("brandGradientAngle").value) : 120))
   };
 }
 function previewBrandColors() {
@@ -78,8 +78,10 @@ function previewBrandColors() {
     preview.style.setProperty("--preview-bg", colors.background);
     preview.style.setProperty("--preview-text", colors.text);
     preview.style.setProperty("--preview-gradient", "linear-gradient(" + colors.gradientAngle + "deg," + colors.gradientStart + "," + colors.gradientEnd + ")");
+    preview.style.setProperty("--preview-heading", colors.heading);
     preview.classList.toggle("is-gradient",colors.colorMode === "gradient");
   }
+  updateThemePreview();
 }
 const DEFAULT_COPY = {
  heroTitleEn:"Visual stories.<br><em>Lasting impact.</em>", heroTitleAr:"حكايات بصرية.<br><em>تأثير يدوم.</em>",
@@ -1000,10 +1002,11 @@ $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
 
 function readBackgroundSettings(){return {type:$("backgroundType").value,url:backgroundDraftUrl || $("backgroundUrl").value.trim(),overlay:Number($("backgroundOverlay").value)||0};}
-function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";const url=bg.url||"";if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}host.prepend(media);}
-$("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
-$("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
-$("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
+function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";const url=bg.url||"";if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}host.prepend(media);const overlay=document.createElement("div");overlay.className="background-preview-overlay";const darkness=Math.min(90,Math.max(0,Number(bg.overlay??$("backgroundOverlay")?.value??55)))/100;overlay.style.background="rgba(0,0,0,"+darkness+")";host.appendChild(overlay);}
+$("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value}));
+$("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value}));
+$("backgroundOverlay")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value}));
+$("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u,overlay:$("backgroundOverlay").value});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
 ["brandDarkText","brandButtonText","brandLink","brandBorder","brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
 document.querySelectorAll('input[name="siteTheme"]').forEach(input => input.addEventListener("change",updateThemePreview));
 ["typeHeading","typeBody","typeSmall","typeWeight","typeHeadingFont","typeBodyFont"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
