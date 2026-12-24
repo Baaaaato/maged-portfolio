@@ -4,10 +4,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
-const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", heading:"#f8f5ee", muted:"#aaa69d", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
+const DEFAULT_BRAND_COLORS = { darkText:"#151515", buttonText:"#15120d", link:"#c6a46a", border:"#806b48", accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", heading:"#f8f5ee", muted:"#aaa69d", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
 function validHexColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback; }
 function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
-  ["accent","accentLight","background","text","heading","muted","gradientStart","gradientEnd"].forEach(key => {
+  ["darkText","buttonText","link","border","accent","accentLight","background","text","heading","muted","gradientStart","gradientEnd"].forEach(key => {
     const input = $("brand" + key[0].toUpperCase() + key.slice(1));
     if (!input) return;
     input.value = validHexColor(colors[key], DEFAULT_BRAND_COLORS[key]);
@@ -45,6 +45,10 @@ function updateThemePreview() {
 }
 function readBrandColors() {
   return {
+    darkText: validHexColor($("brandDarkText")?.value, DEFAULT_BRAND_COLORS.darkText),
+    buttonText: validHexColor($("brandButtonText")?.value, DEFAULT_BRAND_COLORS.buttonText),
+    link: validHexColor($("brandLink")?.value, DEFAULT_BRAND_COLORS.link),
+    border: validHexColor($("brandBorder")?.value, DEFAULT_BRAND_COLORS.border),
     accent: validHexColor($("brandAccent")?.value, DEFAULT_BRAND_COLORS.accent),
     accentLight: validHexColor($("brandAccentLight")?.value, DEFAULT_BRAND_COLORS.accentLight),
     background: validHexColor($("brandBackground")?.value, DEFAULT_BRAND_COLORS.background),
@@ -65,6 +69,10 @@ function previewBrandColors() {
   });
   const preview = $("brandLivePreview");
   if (preview) {
+    preview.style.setProperty("--preview-dark-text", colors.darkText);
+    preview.style.setProperty("--preview-button-text", colors.buttonText);
+    preview.style.setProperty("--preview-link", colors.link);
+    preview.style.setProperty("--preview-border", colors.border);
     preview.style.setProperty("--preview-accent", colors.accent);
     preview.style.setProperty("--preview-accent-light", colors.accentLight);
     preview.style.setProperty("--preview-bg", colors.background);
@@ -996,7 +1004,7 @@ function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)ret
 $("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
 $("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
-["brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+["brandDarkText","brandButtonText","brandLink","brandBorder","brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
 document.querySelectorAll('input[name="siteTheme"]').forEach(input => input.addEventListener("change",updateThemePreview));
 ["typeHeading","typeBody","typeSmall","typeWeight","typeHeadingFont","typeBodyFont"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
 $("brandColorMode")?.addEventListener("change",previewBrandColors);
