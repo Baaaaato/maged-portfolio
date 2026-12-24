@@ -518,6 +518,12 @@ function applyBrandIdentity() {
   root.style.setProperty("--text", safeColor(colors.text, "#f2f0eb"));
   root.style.setProperty("--heading-text", safeColor(colors.heading, "#f8f5ee"));
   root.style.setProperty("--muted", safeColor(colors.muted, "#aaa69d"));
+  root.style.setProperty("--text-dark", safeColor(colors.darkText, "#151515"));
+  root.style.setProperty("--button-text", safeColor(colors.buttonText, "#15120d"));
+  root.style.setProperty("--link-color", safeColor(colors.link, safeColor(colors.accent, "#c6a46a")));
+  root.style.setProperty("--brand-border", safeColor(colors.border, "#806b48"));
+  root.style.setProperty("--line", "color-mix(in srgb, " + safeColor(colors.border, "#806b48") + " 42%, transparent)");
+  root.style.setProperty("--line-soft", "color-mix(in srgb, " + safeColor(colors.border, "#806b48") + " 24%, transparent)");
   root.style.setProperty("--brand-gradient", "linear-gradient(" + angle + "deg," + start + "," + end + ")");
   root.classList.toggle("brand-gradient-active",colors.colorMode === "gradient");
   if (theme === "neon-next" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap) {
@@ -540,6 +546,8 @@ function applyBrandIdentity() {
   root.style.setProperty("--sans", '"' + bodyFont + '", Arial, sans-serif');
   root.style.setProperty("--font-heading", '"' + headingFont + '", Georgia, serif');
   root.style.setProperty("--font-body", '"' + bodyFont + '", Arial, sans-serif');
+  root.style.setProperty("--font-display", '"' + headingFont + '", Georgia, serif');
+  root.style.setProperty("--font-ui", '"' + bodyFont + '", Arial, sans-serif');
   const scale = Math.min(2.2, Math.max(.8, Number(brand.logoScale || 150) / 100));
   root.style.setProperty("--brand-logo-scale", String(scale));
 }

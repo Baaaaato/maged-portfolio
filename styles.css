@@ -4026,3 +4026,51 @@ html[data-theme="neon-glass"] body .hero-showcase .hero-art-frame{
     width:128%!important;max-width:none!important;
   }
 }
+
+
+/* Brand controls: make every editable text and UI color flow through all visual themes. */
+html[data-theme] body{background-color:var(--bg)!important;color:var(--text)!important;}
+html[data-theme] .site-header{background-color:var(--bg)!important;}
+html[data-theme] .hero h1,html[data-theme] .section-heading h2,html[data-theme] .about-copy h2,html[data-theme] .contact-section h2,html[data-theme] .project-dialog h2,html[data-theme] .section-heading h3,html[data-theme] .team-copy h3{color:var(--heading-text)!important;font-family:var(--font-heading,var(--serif))!important;}
+html[data-theme] body,html[data-theme] p,html[data-theme] li,html[data-theme] .project-description,html[data-theme] .team-bio,html[data-theme] .review-card p{font-family:var(--font-body,var(--sans));}
+html[data-theme] .hero-description,html[data-theme] .section-note,html[data-theme] .about-copy p,html[data-theme] .contact-section p,html[data-theme] .hero-footer,html[data-theme] .hero-side-note{color:var(--muted)!important;}
+html[data-theme] .main-nav,html[data-theme] .main-nav a,html[data-theme] a:not(.gold-button):not(.filter-button){color:var(--link-color);}
+html[data-theme] .main-nav a:hover,html[data-theme] a:not(.gold-button):not(.filter-button):hover{color:var(--gold-light);}
+html[data-theme] .gold-button,html[data-theme] .gold-button span,html[data-theme] .client-offer-panel button{color:var(--button-text)!important;}
+html[data-theme] .filter-button.active{color:var(--text-dark)!important;}
+html[data-theme] .gold-button{border-color:var(--brand-border)!important;}
+html[data-theme] .filter-button,html[data-theme] .project-card,html[data-theme] .team-card,html[data-theme] .review-card,html[data-theme] .project-search-wrap{border-color:color-mix(in srgb,var(--brand-border) 48%,transparent)!important;}
+html[data-theme] .language-switch,html[data-theme] .filter-button{border-color:var(--brand-border)!important;}
+html[data-theme] ::selection{background:var(--gold);color:var(--text-dark);}
+html[data-theme] .hero h1 em,html[data-theme] .section-heading h2 em,html[data-theme] .about-copy h2 em,html[data-theme] .contact-section h2 em{color:var(--gold-light)!important;}
+
+
+/* Functional previews for every editable brand text color. */
+.brand-live-preview{border-color:var(--preview-border,var(--preview-accent));}
+.brand-live-preview strong{color:var(--preview-heading,var(--preview-text));}
+.brand-live-preview button{color:var(--preview-button-text,var(--preview-bg));}
+.brand-preview-link{display:inline-block;margin:0 0 12px;color:var(--preview-link,var(--preview-accent));text-decoration:underline;text-underline-offset:3px;font-size:.82rem;}
+.brand-preview-dark-sample{display:inline-block;margin:0 0 14px;padding:8px 11px;border-radius:6px;background:#f4f1e8;color:var(--preview-dark-text,#151515);font-size:.78rem;}
+.brand-live-preview.is-gradient strong,.brand-live-preview.is-gradient p{color:var(--preview-text)!important;}
+.brand-live-preview.is-gradient button{background:var(--preview-accent)!important;color:var(--preview-button-text)!important;}
+.background-preview{isolation:isolate;}
+.background-preview img,.background-preview video{z-index:0;}
+.background-preview-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.background-preview>span{z-index:2;}
+html[data-theme] .site-header{background-color:color-mix(in srgb,var(--bg) 76%,transparent)!important;backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);}
+
+
+/* Ensure every typography setting is visible in the theme preview and public themes. */
+.theme-preview-card strong{font-family:var(--preview-heading-font,"Cormorant Garamond"),"Cairo",serif!important;font-size:calc(2.4rem * var(--preview-heading-scale,1));font-weight:var(--preview-heading-weight,600);color:var(--preview-heading-color,var(--preview-text));}
+.theme-preview-card strong em{color:var(--preview-accent-light,var(--preview-accent))!important;}
+.theme-preview-card p{font-family:var(--preview-body-font,"DM Sans"),"Cairo",sans-serif!important;font-size:calc(.86rem * var(--preview-body-scale,1));}
+.theme-preview-card>span{font-size:calc(.62rem * var(--preview-small-scale,1));}
+.theme-preview-card button{color:var(--preview-button-text,#111)!important;}
+.theme-preview-card[data-type-weight="bold"] p{font-weight:600;}
+.theme-preview-card[data-type-weight="light"] p{font-weight:400;}
+[dir=rtl] body{font-family:var(--font-ui),"Cairo",sans-serif;}
+
+.brand-live-preview p{color:var(--preview-muted,var(--preview-text))!important;opacity:1!important;}
+.theme-preview-card p{color:var(--preview-muted,var(--preview-text))!important;}
+.theme-preview-card>span{color:var(--preview-accent)!important;}
+.theme-preview-card button{background:var(--preview-accent)!important;}

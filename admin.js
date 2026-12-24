@@ -4,10 +4,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
-const DEFAULT_BRAND_COLORS = { accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", heading:"#f8f5ee", muted:"#aaa69d", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
+const DEFAULT_BRAND_COLORS = { darkText:"#151515", buttonText:"#15120d", link:"#c6a46a", border:"#806b48", accent:"#c6a46a", accentLight:"#dfc18a", background:"#0b0c0d", text:"#f2f0eb", heading:"#f8f5ee", muted:"#aaa69d", colorMode:"solid", gradientStart:"#c6a46a", gradientEnd:"#f0d7a6", gradientAngle:120 };
 function validHexColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback; }
 function setBrandFormValues(colors = DEFAULT_BRAND_COLORS) {
-  ["accent","accentLight","background","text","heading","muted","gradientStart","gradientEnd"].forEach(key => {
+  ["darkText","buttonText","link","border","accent","accentLight","background","text","heading","muted","gradientStart","gradientEnd"].forEach(key => {
     const input = $("brand" + key[0].toUpperCase() + key.slice(1));
     if (!input) return;
     input.value = validHexColor(colors[key], DEFAULT_BRAND_COLORS[key]);
@@ -36,7 +36,7 @@ function readThemeSettings() {
 function updateThemePreview() {
   const theme = readThemeSettings();
   const preview = $("themeLivePreview");
-  if (preview) { preview.dataset.theme = theme.theme; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); preview.style.setProperty("--preview-heading-font", "'" + theme.typography.headingFont + "'"); preview.style.setProperty("--preview-body-font", "'" + theme.typography.bodyFont + "'"); preview.style.setProperty("--preview-accent", readBrandColors().accent); preview.style.setProperty("--preview-text", readBrandColors().text); preview.style.setProperty("--preview-heading-color", readBrandColors().heading); }
+  if (preview) { const colors=readBrandColors(); preview.dataset.theme = theme.theme; preview.dataset.typeWeight=theme.typography.weight; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); preview.style.setProperty("--preview-small-scale",theme.typography.small/100); preview.style.setProperty("--preview-heading-font", "'" + theme.typography.headingFont + "'"); preview.style.setProperty("--preview-body-font", "'" + theme.typography.bodyFont + "'"); preview.style.setProperty("--preview-heading-weight",theme.typography.weight==="bold"?"700":theme.typography.weight==="light"?"400":"600"); preview.style.setProperty("--preview-accent", colors.accent); preview.style.setProperty("--preview-accent-light",colors.accentLight); preview.style.setProperty("--preview-text", colors.text); preview.style.setProperty("--preview-muted",colors.muted); preview.style.setProperty("--preview-heading-color", colors.heading); preview.style.setProperty("--preview-button-text",colors.buttonText); preview.style.setProperty("--preview-dark-text",colors.darkText); preview.style.setProperty("--preview-link",colors.link); preview.style.setProperty("--preview-border",colors.border); }
   ["heading","body","small"].forEach(key => {
     const input = $("type"+key[0].toUpperCase()+key.slice(1));
     const output = $( "type"+key[0].toUpperCase()+key.slice(1)+"Value");
@@ -45,6 +45,10 @@ function updateThemePreview() {
 }
 function readBrandColors() {
   return {
+    darkText: validHexColor($("brandDarkText")?.value, DEFAULT_BRAND_COLORS.darkText),
+    buttonText: validHexColor($("brandButtonText")?.value, DEFAULT_BRAND_COLORS.buttonText),
+    link: validHexColor($("brandLink")?.value, DEFAULT_BRAND_COLORS.link),
+    border: validHexColor($("brandBorder")?.value, DEFAULT_BRAND_COLORS.border),
     accent: validHexColor($("brandAccent")?.value, DEFAULT_BRAND_COLORS.accent),
     accentLight: validHexColor($("brandAccentLight")?.value, DEFAULT_BRAND_COLORS.accentLight),
     background: validHexColor($("brandBackground")?.value, DEFAULT_BRAND_COLORS.background),
@@ -54,7 +58,7 @@ function readBrandColors() {
     colorMode: $("brandColorMode")?.value === "gradient" ? "gradient" : "solid",
     gradientStart: validHexColor($("brandGradientStart")?.value, DEFAULT_BRAND_COLORS.gradientStart),
     gradientEnd: validHexColor($("brandGradientEnd")?.value, DEFAULT_BRAND_COLORS.gradientEnd),
-    gradientAngle: Math.min(360,Math.max(0,Number($("brandGradientAngle")?.value) || 120))
+    gradientAngle: Math.min(360,Math.max(0,Number.isFinite(Number($("brandGradientAngle")?.value)) ? Number($("brandGradientAngle").value) : 120))
   };
 }
 function previewBrandColors() {
@@ -65,13 +69,20 @@ function previewBrandColors() {
   });
   const preview = $("brandLivePreview");
   if (preview) {
+    preview.style.setProperty("--preview-dark-text", colors.darkText);
+    preview.style.setProperty("--preview-button-text", colors.buttonText);
+    preview.style.setProperty("--preview-link", colors.link);
+    preview.style.setProperty("--preview-border", colors.border);
     preview.style.setProperty("--preview-accent", colors.accent);
     preview.style.setProperty("--preview-accent-light", colors.accentLight);
     preview.style.setProperty("--preview-bg", colors.background);
     preview.style.setProperty("--preview-text", colors.text);
+    preview.style.setProperty("--preview-muted", colors.muted);
     preview.style.setProperty("--preview-gradient", "linear-gradient(" + colors.gradientAngle + "deg," + colors.gradientStart + "," + colors.gradientEnd + ")");
+    preview.style.setProperty("--preview-heading", colors.heading);
     preview.classList.toggle("is-gradient",colors.colorMode === "gradient");
   }
+  updateThemePreview();
 }
 const DEFAULT_COPY = {
  heroTitleEn:"Visual stories.<br><em>Lasting impact.</em>", heroTitleAr:"حكايات بصرية.<br><em>تأثير يدوم.</em>",
@@ -428,6 +439,13 @@ previewFile("mediaFile", "mediaPreview");
 previewFile("coverFile", "coverPreview");
 
 // Logo preview
+function updateLogoScalePreview() {
+  const image=$("logoPreview")?.querySelector("img");
+  if(!image)return;
+  const scale=Math.min(220,Math.max(80,Number($("logoScale")?.value)||150))/150;
+  image.style.transform="scale("+scale+")";
+  image.style.transformOrigin="left center";
+}
 function showLogoPreview(url) {
   const preview = $("logoPreview");
   preview.innerHTML = "";
@@ -440,6 +458,7 @@ function showLogoPreview(url) {
   img.className = "settings-logo-preview";
 
   preview.appendChild(img);
+  updateLogoScalePreview();
 }
 
 $("logoFile").addEventListener("change", () => {
@@ -654,6 +673,7 @@ async function loadWebsiteSettings() {
   const brand = content.brand || {};
   $("logoScale").value = Number(brand.logoScale) || 150;
   $("logoScaleValue").textContent = $("logoScale").value + "%";
+  updateLogoScalePreview();
   setBrandFormValues(brand.colors || DEFAULT_BRAND_COLORS);
   const typography = brand.typography || {};
   const theme = ["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury";
@@ -992,11 +1012,12 @@ $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 
 
 function readBackgroundSettings(){return {type:$("backgroundType").value,url:backgroundDraftUrl || $("backgroundUrl").value.trim(),overlay:Number($("backgroundOverlay").value)||0};}
-function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";const url=bg.url||"";if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}host.prepend(media);}
-$("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
-$("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value}));
-$("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
-["brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
+function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";const url=bg.url||"";if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}host.prepend(media);const overlay=document.createElement("div");overlay.className="background-preview-overlay";const darkness=Math.min(90,Math.max(0,Number(bg.overlay??$("backgroundOverlay")?.value??55)))/100;overlay.style.background="rgba(0,0,0,"+darkness+")";host.appendChild(overlay);}
+$("backgroundUrl")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value}));
+$("backgroundType")?.addEventListener("change",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value}));
+$("backgroundOverlay")?.addEventListener("input",()=>previewBackground({type:$("backgroundType").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value}));
+$("backgroundFile")?.addEventListener("change",()=>{const f=$("backgroundFile").files[0];if(!f)return;const u=URL.createObjectURL(f);previewBackground({type:f.type.startsWith("video/")?"video":"image",url:u,overlay:$("backgroundOverlay").value});$("backgroundType").value=f.type.startsWith("video/")?"video":"image";});
+["brandDarkText","brandButtonText","brandLink","brandBorder","brandAccent","brandAccentLight","brandBackground","brandText","brandHeading","brandMuted","brandGradientStart","brandGradientEnd"].forEach(id => $(id)?.addEventListener("input", previewBrandColors));
 document.querySelectorAll('input[name="siteTheme"]').forEach(input => input.addEventListener("change",updateThemePreview));
 ["typeHeading","typeBody","typeSmall","typeWeight","typeHeadingFont","typeBodyFont"].forEach(id => $(id)?.addEventListener("input",updateThemePreview));
 $("brandColorMode")?.addEventListener("change",previewBrandColors);
