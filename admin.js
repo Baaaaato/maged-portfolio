@@ -36,7 +36,7 @@ function readThemeSettings() {
 function updateThemePreview() {
   const theme = readThemeSettings();
   const preview = $("themeLivePreview");
-  if (preview) { preview.dataset.theme = theme.theme; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); preview.style.setProperty("--preview-heading-font", "'" + theme.typography.headingFont + "'"); preview.style.setProperty("--preview-body-font", "'" + theme.typography.bodyFont + "'"); preview.style.setProperty("--preview-accent", readBrandColors().accent); preview.style.setProperty("--preview-text", readBrandColors().text); preview.style.setProperty("--preview-heading-color", readBrandColors().heading); }
+  if (preview) { const colors=readBrandColors(); preview.dataset.theme = theme.theme; preview.dataset.typeWeight=theme.typography.weight; preview.style.setProperty("--preview-heading-scale",theme.typography.heading/100); preview.style.setProperty("--preview-body-scale",theme.typography.body/100); preview.style.setProperty("--preview-small-scale",theme.typography.small/100); preview.style.setProperty("--preview-heading-font", "'" + theme.typography.headingFont + "'"); preview.style.setProperty("--preview-body-font", "'" + theme.typography.bodyFont + "'"); preview.style.setProperty("--preview-heading-weight",theme.typography.weight==="bold"?"700":theme.typography.weight==="light"?"400":"600"); preview.style.setProperty("--preview-accent", colors.accent); preview.style.setProperty("--preview-accent-light",colors.accentLight); preview.style.setProperty("--preview-text", colors.text); preview.style.setProperty("--preview-heading-color", colors.heading); preview.style.setProperty("--preview-button-text",colors.buttonText); preview.style.setProperty("--preview-dark-text",colors.darkText); preview.style.setProperty("--preview-link",colors.link); preview.style.setProperty("--preview-border",colors.border); }
   ["heading","body","small"].forEach(key => {
     const input = $("type"+key[0].toUpperCase()+key.slice(1));
     const output = $( "type"+key[0].toUpperCase()+key.slice(1)+"Value");
@@ -438,6 +438,13 @@ previewFile("mediaFile", "mediaPreview");
 previewFile("coverFile", "coverPreview");
 
 // Logo preview
+function updateLogoScalePreview() {
+  const image=$("logoPreview")?.querySelector("img");
+  if(!image)return;
+  const scale=Math.min(220,Math.max(80,Number($("logoScale")?.value)||150))/150;
+  image.style.transform="scale("+scale+")";
+  image.style.transformOrigin="left center";
+}
 function showLogoPreview(url) {
   const preview = $("logoPreview");
   preview.innerHTML = "";
@@ -450,6 +457,7 @@ function showLogoPreview(url) {
   img.className = "settings-logo-preview";
 
   preview.appendChild(img);
+  updateLogoScalePreview();
 }
 
 $("logoFile").addEventListener("change", () => {
@@ -664,6 +672,7 @@ async function loadWebsiteSettings() {
   const brand = content.brand || {};
   $("logoScale").value = Number(brand.logoScale) || 150;
   $("logoScaleValue").textContent = $("logoScale").value + "%";
+  updateLogoScalePreview();
   setBrandFormValues(brand.colors || DEFAULT_BRAND_COLORS);
   const typography = brand.typography || {};
   const theme = ["luxury","neon-glass","neon-next","texture","glass"].includes(brand.theme) ? brand.theme : "luxury";
