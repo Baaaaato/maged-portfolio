@@ -111,7 +111,7 @@ function setProjectView(view) {
   if (typeof renderProjects === "function") renderProjects();
 }
 document.querySelectorAll("[data-project-view]").forEach(button => button.addEventListener("click", () => setProjectView(button.dataset.projectView)));
-document.documentElement.dataset.projectView = activeProjectView;
+setProjectView(activeProjectView);
 let supabase = null;
 let websiteSettings = null;
 let featuredIndex = 0;
