@@ -616,7 +616,7 @@ async function loadWebsiteSettings() {
   }
 
   settingsData = data;
-  $("siteName").value = data.site_name || "MAGED";
+  $("siteName").value = !data.site_name || data.site_name.toUpperCase() === "MAGED" ? "RO’YA" : data.site_name;
   const content = data.site_content || {};
   $("backgroundType").value = content.background?.type || "none";
   $("backgroundLayout").value = content.background?.layout === "framed" ? "framed" : "fullscreen";
@@ -723,7 +723,7 @@ $("settingsForm").addEventListener("submit", async event => {
 
     const payload = {
       id: 1,
-      site_name: $("siteName").value.trim() || "MAGED",
+      site_name: $("siteName").value.trim() || "RO’YA",
       site_content: { ...(settingsData?.site_content || {}), ...readCustomTextFields(), company: readCompanyIdentityFields(), identity_mode: $("identityMode")?.value || "dual", personal: readPersonalIdentityFields(), client_offer: { enabled: $("clientOfferEnabled").checked, badge_en: $("clientOfferBadgeEn").value.trim(), badge_ar: $("clientOfferBadgeAr").value.trim(), title_en: $("clientOfferTitleEn").value.trim(), title_ar: $("clientOfferTitleAr").value.trim(), description_en: $("clientOfferDescriptionEn").value.trim(), description_ar: $("clientOfferDescriptionAr").value.trim(), terms_en: $("clientOfferTermsEn").value.trim(), terms_ar: $("clientOfferTermsAr").value.trim(), button_en: $("clientOfferButtonEn").value.trim(), button_ar: $("clientOfferButtonAr").value.trim(), url: $("clientOfferUrl").value.trim() }, background: readBackgroundSettings(), partners: readPartnersFromForm(), socials: readSocialEditor(), brand: { ...(settingsData?.site_content?.brand || {}), ...readThemeSettings(), logoScale: Number($("logoScale").value) || 150, colors: readBrandColors() } },
 
       hero_title_en: $("heroTitleEn").value.trim(),
