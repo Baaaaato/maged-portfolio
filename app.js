@@ -338,6 +338,37 @@ function catalogVisible(item) {
 function catalogFeatures(value) {
   return String(value || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 }
+function royaStarterGallery(item) {
+  const galleries = {
+    "roya-birthday-full-documentation": [
+      "https://images.unsplash.com/photo-1774290687229-a725965554c6?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1741969494307-55394e3e4071?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1605743640428-d2be7daef86f?auto=format&fit=crop&w=1600&q=85"
+    ],
+    "birthday-full-documentation": [
+      "https://images.unsplash.com/photo-1774290687229-a725965554c6?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1741969494307-55394e3e4071?auto=format&fit=crop&w=1600&q=85",
+      "https://images.unsplash.com/photo-1605743640428-d2be7daef86f?auto=format&fit=crop&w=1600&q=85"
+    ],
+    "roya-small-celebrations-sessions": [
+      "https://images.unsplash.com/photo-1738748710157-698869ce0ad9?auto=format&fit=crop&w=1600&q=85",
+      "https://stephanie-green.com/stephanie-green-weddings-family-photography-documentary-candid-lifestyle-modern-contemporary-london-31/"
+    ],
+    "small-celebrations-sessions": [
+      "https://images.unsplash.com/photo-1738748710157-698869ce0ad9?auto=format&fit=crop&w=1600&q=85",
+      "https://stephanie-green.com/stephanie-green-weddings-family-photography-documentary-candid-lifestyle-modern-contemporary-london-31/"
+    ],
+    "roya-newborn-photography": [
+      "https://images.unsplash.com/photo-1773243086679-20c427d28092?auto=format&fit=crop&w=1600&q=85",
+      "https://cdn.milkbooks.com/media/16846/newaddition.jpg"
+    ],
+    "newborn-photography": [
+      "https://images.unsplash.com/photo-1773243086679-20c427d28092?auto=format&fit=crop&w=1600&q=85",
+      "https://cdn.milkbooks.com/media/16846/newaddition.jpg"
+    ]
+  };
+  return galleries[String(item?.id || "")] || galleries[String(item?.slug || "")] || [];
+}
 function renderMarketingCatalog() {
   const root = websiteSettings?.site_content?.marketing_catalog || {};
   const sections = root.sections || {};
@@ -367,7 +398,8 @@ function renderMarketingCatalog() {
       const name = catalogText(item,"title");
       const summary = catalogText(item,"summary");
       const price = catalogText(item,"price");
-      const gallery = (Array.isArray(item.gallery_urls)?item.gallery_urls:[]).map(url=>safeHttpsUrl(url)).filter(Boolean);
+      const savedGallery = (Array.isArray(item.gallery_urls)?item.gallery_urls:[]).map(url=>safeHttpsUrl(url)).filter(Boolean);
+      const gallery = savedGallery.length ? savedGallery : royaStarterGallery(item).map(url=>safeHttpsUrl(url)).filter(Boolean);
       const image = safeHttpsUrl(item.cover_url || gallery[0] || "");
       const slug = encodeURIComponent(item.slug || item.id);
       const detailUrl = "/?" + (type === "services" ? "service=" : "product=") + slug;
@@ -398,7 +430,8 @@ function renderMarketingCatalog() {
   const summary = item ? catalogText(item,"summary") : "";
   const description = item ? catalogText(item,"description") : "";
   const price = item ? catalogText(item,"price") : "";
-  const gallery = item ? (Array.isArray(item.gallery_urls)?item.gallery_urls:[]).map(url=>safeHttpsUrl(url)).filter(Boolean) : [];
+  const savedGallery = item ? (Array.isArray(item.gallery_urls)?item.gallery_urls:[]).map(url=>safeHttpsUrl(url)).filter(Boolean) : [];
+  const gallery = item ? (savedGallery.length ? savedGallery : royaStarterGallery(item).map(url=>safeHttpsUrl(url)).filter(Boolean)) : [];
   if(item){const cover=safeHttpsUrl(item.cover_url||"");if(cover&&!gallery.includes(cover))gallery.unshift(cover);}
   const images = gallery.length ? gallery : (item&&safeHttpsUrl(item.cover_url||"")?[safeHttpsUrl(item.cover_url)]:[]);
   const image = images[0] || "";
