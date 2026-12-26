@@ -557,6 +557,8 @@ function applySiteBackground() {
   if (!hero) return;
   hero.querySelectorAll(".hero-background-media,.hero-background-overlay").forEach(el => el.remove());
   const bg = websiteSettings?.site_content?.background || {};
+  hero.dataset.heroLayout = bg.layout === "framed" ? "framed" : "fullscreen";
+  hero.style.setProperty("--hero-bg-blur", Math.min(24, Math.max(0, Number(bg.blur) || 0)) + "px");
   if (!bg.url || bg.type === "none") return;
   const media = bg.type === "video" ? document.createElement("video") : document.createElement("img");
   media.className = "hero-background-media";
