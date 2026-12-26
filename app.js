@@ -294,7 +294,7 @@ function applyWebsiteSettings() {
   renderPartners();
   renderTeam();
   renderReviews();
-  applySiteName(websiteSettings.site_name || "MAGED");
+  applySiteName(websiteSettings.site_name || "RO’YA");
   renderMarketingCatalog();
 }
 
@@ -537,7 +537,8 @@ function applySiteLayout() {
 }
 
 function applySiteName(name) {
-  const cleanName = String(name || "MAGED").trim() || "MAGED";
+  const rawName = String(name || "RO’YA").trim() || "RO’YA";
+  const cleanName = rawName.toUpperCase() === "MAGED" ? "RO’YA" : rawName;
   document.title = `${cleanName} — Creative Visual Artist`;
   ["headerWordmark", "footerWordmark"].forEach(id => {
     const el = document.getElementById(id);
@@ -563,7 +564,7 @@ function applyLogo(logoUrl) {
     const image=document.getElementById(imageId), wordmark=textId?document.getElementById(textId):null;
     if(!image)return;
     if(logoUrl && String(logoUrl).trim()){
-      image.src=logoUrl;image.alt="MAGED Logo";image.hidden=false;image.style.display="block";
+      image.src=logoUrl;image.alt="RO’YA Logo";image.hidden=false;image.style.display="block";
       if(wordmark)wordmark.style.display="none";
       image.onerror=()=>{image.style.display="none";image.hidden=true;if(wordmark)wordmark.style.display="";};
     }else{
