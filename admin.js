@@ -1502,6 +1502,51 @@ document.querySelectorAll(".admin-nav[data-page-target]").forEach(button => butt
 
 /* Services and products manager — persisted inside site_content without a schema change. */
 let marketingCatalogState = {sections:{services:{enabled:true},products:{enabled:true}},services:[],products:[]};
+function royaStarterServices() {
+  return [
+    {
+      id:"roya-birthday-full-documentation",slug:"birthday-full-documentation",order:900,
+      title_ar:"باقة عيد الميلاد — توثيق كامل",title_en:"Birthday — Complete Coverage",
+      summary_ar:"توثيق متكامل للحفل من التفاصيل والتحضيرات إلى أجمل اللحظات.",summary_en:"Complete event coverage, from the details and setup to the most memorable moments.",
+      description_ar:"باقة لتوثيق عيد الميلاد بصورة متكاملة تجمع بين التصوير الفوتوغرافي والفيديو السينمائي، مع إبراز الديكورات والكيكة وتفاصيل الحفل واللحظات العفوية.",
+      description_en:"A complete birthday coverage package combining professional photography and a cinematic highlight film, capturing the décor, cake, event details and candid moments.",
+      price_ar:"السعر حسب الطلب",price_en:"Price on request",
+      features_ar:"تصوير فوتوغرافي للحفل\nفيديو سينمائي لأبرز اللحظات\nتصوير الديكورات والكيكة والتفاصيل\nاختيار ومعالجة الصور\nفيديو مختصر مناسب للمشاركة",
+      features_en:"Professional event photography\nCinematic highlight video\nDécor, cake and detail shots\nSelected and professionally edited photos\nShort social-ready highlight edit",
+      cta_ar:"احجز باقتك",cta_en:"Book this package",visible:true,published:true
+    },
+    {
+      id:"roya-small-celebrations-sessions",slug:"small-celebrations-sessions",order:910,
+      title_ar:"باقة الاحتفالات الصغيرة والجلسات",title_en:"Small Celebrations & Sessions",
+      summary_ar:"توثيق لطيف للمناسبات العائلية الصغيرة وجلسات التصوير الخاصة.",summary_en:"Thoughtful coverage for intimate family celebrations and personal photo sessions.",
+      description_ar:"باقة مرنة للمناسبات الصغيرة والجلسات الفردية أو العائلية، مع تركيز على الصور الطبيعية والتفاصيل واللحظات القريبة.",
+      description_en:"A flexible package for intimate gatherings and individual or family sessions, focused on natural portraits, meaningful details and genuine moments.",
+      price_ar:"السعر حسب الطلب",price_en:"Price on request",
+      features_ar:"تصوير المناسبات العائلية الصغيرة\nجلسة فردية أو عائلية\nصور مختارة ومعالجة باحتراف\nلقطات قصيرة للسوشيال ميديا عند الطلب",
+      features_en:"Small family celebration coverage\nIndividual or family photo session\nSelected, professionally edited photos\nShort social-media clips on request",
+      cta_ar:"احجز جلستك",cta_en:"Book your session",visible:true,published:true
+    },
+    {
+      id:"roya-newborn-photography",slug:"newborn-photography",order:920,
+      title_ar:"باقة تصوير المواليد الجدد",title_en:"Newborn Photography",
+      summary_ar:"جلسة هادئة توثق الأيام الأولى وتفاصيل المولود ودفء العائلة.",summary_en:"A gentle session preserving the first days, tiny details and family connection.",
+      description_ar:"جلسة تصوير مخصصة لحديثي الولادة في أجواء هادئة ومريحة، مع صور للمولود وتفاصيله ولحظات تجمعه بوالديه. تُنفذ أوضاع التصوير بما يراعي سلامة وراحة الطفل.",
+      description_en:"A dedicated newborn session in a calm, comfortable setting, capturing the baby, delicate details and moments with parents. Poses and handling must always prioritize the baby's safety and comfort.",
+      price_ar:"السعر حسب الطلب",price_en:"Price on request",
+      features_ar:"جلسة تصوير للمولود\nصور قريبة للتفاصيل الصغيرة\nصور مع الوالدين والعائلة\nاختيار ومعالجة الصور\nمعرض رقمي للصور المختارة",
+      features_en:"Newborn portrait session\nClose-up detail photographs\nPortraits with parents and family\nSelected and professionally edited photos\nDigital gallery of selected images",
+      cta_ar:"استفسر عن الباقة",cta_en:"Enquire about this package",visible:true,published:true
+    }
+  ];
+}
+function mergeRoyaStarterServices(services) {
+  const list=Array.isArray(services)?services.slice():[];
+  const keys=new Set(list.flatMap(item=>[String(item.id||""),String(item.slug||""),String(item.title_ar||"")]));
+  royaStarterServices().forEach(item=>{
+    if(!keys.has(item.id)&&!keys.has(item.slug)&&!keys.has(item.title_ar))list.push(item);
+  });
+  return list;
+}
 function normalizeMarketingCatalog(value={}) {
   const sections=value.sections||{};
   return {
@@ -1509,7 +1554,7 @@ function normalizeMarketingCatalog(value={}) {
       services:{enabled:sections.services?.enabled!==false,title_en:sections.services?.title_en||"Our services",title_ar:sections.services?.title_ar||"خدماتنا",intro_en:sections.services?.intro_en||"",intro_ar:sections.services?.intro_ar||"",nav_en:sections.services?.nav_en||"Services",nav_ar:sections.services?.nav_ar||"الخدمات",eyebrow_en:sections.services?.eyebrow_en||"WHAT WE DO",eyebrow_ar:sections.services?.eyebrow_ar||"ماذا نقدم"},
       products:{enabled:sections.products?.enabled!==false,title_en:sections.products?.title_en||"Our products",title_ar:sections.products?.title_ar||"منتجاتنا",intro_en:sections.products?.intro_en||"",intro_ar:sections.products?.intro_ar||"",nav_en:sections.products?.nav_en||"Products",nav_ar:sections.products?.nav_ar||"المنتجات",eyebrow_en:sections.products?.eyebrow_en||"PRODUCTS & SOLUTIONS",eyebrow_ar:sections.products?.eyebrow_ar||"المنتجات والحلول"}
     },
-    services:Array.isArray(value.services)?value.services:[],
+    services:mergeRoyaStarterServices(value.services),
     products:Array.isArray(value.products)?value.products:[]
   };
 }
