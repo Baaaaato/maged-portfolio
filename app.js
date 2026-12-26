@@ -352,7 +352,7 @@ function royaStarterGallery(item) {
     ],
     "roya-small-celebrations-sessions": [
       "https://images.unsplash.com/photo-1738748710157-698869ce0ad9?auto=format&fit=crop&w=1600&q=85",
-      "https://stephanie-green.com/stephanie-green-weddings-family-photography-documentary-candid-lifestyle-modern-contemporary-london-31/"
+      "https://images.unsplash.com/photo-1742522450616-a2cf0cba1274?auto=format&fit=crop&w=1600&q=85"
     ],
     "small-celebrations-sessions": [
       "https://images.unsplash.com/photo-1738748710157-698869ce0ad9?auto=format&fit=crop&w=1600&q=85",
@@ -360,7 +360,7 @@ function royaStarterGallery(item) {
     ],
     "roya-newborn-photography": [
       "https://images.unsplash.com/photo-1773243086679-20c427d28092?auto=format&fit=crop&w=1600&q=85",
-      "https://cdn.milkbooks.com/media/16846/newaddition.jpg"
+      "https://images.unsplash.com/photo-1773243086631-962baefccd8a?auto=format&fit=crop&w=1600&q=85"
     ],
     "newborn-photography": [
       "https://images.unsplash.com/photo-1773243086679-20c427d28092?auto=format&fit=crop&w=1600&q=85",
