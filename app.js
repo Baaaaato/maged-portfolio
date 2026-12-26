@@ -111,7 +111,6 @@ function setProjectView(view) {
   if (typeof renderProjects === "function") renderProjects();
 }
 document.querySelectorAll("[data-project-view]").forEach(button => button.addEventListener("click", () => setProjectView(button.dataset.projectView)));
-setProjectView(activeProjectView);
 let supabase = null;
 let websiteSettings = null;
 let featuredIndex = 0;
@@ -135,6 +134,7 @@ async function sendRoyaEmailNotification(eventName, requestId, accessToken) {
 const grid = document.querySelector("#projectGrid");
 const dialog = document.querySelector("#projectDialog");
 const dialogContent = document.querySelector("#dialogContent");
+setProjectView(activeProjectView);
 
 const isSupabaseConfigured =
   SUPABASE_URL?.startsWith("https://") &&
