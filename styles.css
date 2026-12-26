@@ -4133,3 +4133,37 @@ html[data-theme="neon-glass"] body .hero>:not(.hero-background-media):not(.hero-
   position:relative;
   z-index:2;
 }
+
+
+/* RO'YA hero background controls: full-bleed or framed media, adjustable blur. */
+.hero[data-hero-layout="fullscreen"]{
+  min-height:100svh;
+}
+.hero[data-hero-layout="framed"]{
+  position:relative;
+}
+.hero[data-hero-layout="framed"]>.hero-background-media{
+  inset:clamp(12px,2.2vw,34px)!important;
+  width:calc(100% - clamp(24px,4.4vw,68px))!important;
+  height:calc(100% - clamp(24px,4.4vw,68px))!important;
+  border-radius:clamp(18px,2.4vw,34px)!important;
+  overflow:hidden;
+}
+.hero[data-hero-layout="framed"]>.hero-background-overlay{
+  inset:clamp(12px,2.2vw,34px)!important;
+  border-radius:clamp(18px,2.4vw,34px)!important;
+}
+.hero>.hero-background-media{
+  filter:blur(var(--hero-bg-blur,0px))!important;
+  transform:scale(1.04);
+}
+.hero[data-hero-layout="framed"]>.hero-background-media{
+  transform:scale(1.015);
+}
+.background-preview[data-layout="framed"] img,
+.background-preview[data-layout="framed"] video,
+.background-preview[data-layout="framed"] .background-preview-overlay{
+  inset:12px!important;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important;
+  border-radius:12px!important;
+}
+.background-preview img,.background-preview video{filter:blur(var(--preview-blur,0px));}
