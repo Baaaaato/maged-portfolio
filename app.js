@@ -94,6 +94,24 @@ if (!translations[language]) language = "en";
 let activeCategory = "all";
 let projectSearchQuery = "";
 let activeProjectId = null;
+const PROJECT_VIEW_KEY = "roya-project-view-v1";
+let activeProjectView = ["fullscreen","grid","masonry"].includes(localStorage.getItem(PROJECT_VIEW_KEY)) ? localStorage.getItem(PROJECT_VIEW_KEY) : "grid";
+function setProjectView(view) {
+  if (!["fullscreen","grid","masonry"].includes(view)) return;
+  activeProjectView = view;
+  try { localStorage.setItem(PROJECT_VIEW_KEY, view); } catch {}
+  document.documentElement.dataset.projectView = view;
+  document.querySelectorAll("[data-project-view]").forEach(button => {
+    const active = button.dataset.projectView === view;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const reel = document.getElementById("projectReelControls");
+  if (reel) reel.hidden = view !== "fullscreen";
+  if (typeof renderProjects === "function") renderProjects();
+}
+document.querySelectorAll("[data-project-view]").forEach(button => button.addEventListener("click", () => setProjectView(button.dataset.projectView)));
+document.documentElement.dataset.projectView = activeProjectView;
 let supabase = null;
 let websiteSettings = null;
 let featuredIndex = 0;
@@ -1234,6 +1252,8 @@ function renderProjects() {
 
   const count = document.getElementById("projectResultCount");
   if (count) count.textContent = `${list.length} ${t.resultsLabel || "projects"}`;
+  grid.dataset.view = activeProjectView;
+  document.documentElement.dataset.projectView = activeProjectView;
   if (!list.length) {
     grid.innerHTML = `<div class="empty-state">${projectSearchQuery ? (t.searchEmpty || t.noProjects) : t.noProjects}</div>`;
     return;
