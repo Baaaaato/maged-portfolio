@@ -20,7 +20,7 @@ const translations = {
     heroTitle:'Ideas in motion.<br><em>Stories that move.</em>',
     heroDescription:"A creative studio shaping bold ideas into cinematic visuals, motion and memorable brand experiences.",
     exploreWork:"Explore my work", featuredCta:"EXPLORE FEATURED WORK ↗",
-    searchProjects:"Search projects…", projectViewFull:"Full screen", projectViewGrid:"Grid", projectViewMasonry:"Masonry", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share", rateProject:"Rate this project", submitRating:"Submit rating", ratingThanks:"Thanks for rating!", alreadyRated:"You have already rated this project.", ratingError:"Could not submit your rating. Please try again.", ratingCount:"ratings", noRatings:"No ratings yet", commentTitle:"Project comments", commentPlaceholder:"Write a comment…", postComment:"Post comment", commentPending:"Your comment was sent and will appear after review.", commentError:"Could not send your comment. Please try again.", commentsEmpty:"No comments yet.", visitor:"Visitor",
+    searchProjects:"Search projects…", browseHint:"Select a project to explore it", resultsLabel:"projects", searchEmpty:"No projects match your search.", shareProject:"Share this project", copyLink:"Copy link", nativeShare:"Share", rateProject:"Rate this project", submitRating:"Submit rating", ratingThanks:"Thanks for rating!", alreadyRated:"You have already rated this project.", ratingError:"Could not submit your rating. Please try again.", ratingCount:"ratings", noRatings:"No ratings yet", commentTitle:"Project comments", commentPlaceholder:"Write a comment…", postComment:"Post comment", commentPending:"Your comment was sent and will appear after review.", commentError:"Could not send your comment. Please try again.", commentsEmpty:"No comments yet.", visitor:"Visitor",
     heroSide:"SELECTED CREATIVE WORK",
     heroFooter:"INDEPENDENT CREATIVE PORTFOLIO",
     selectedWork:"SELECTED WORK",
@@ -55,7 +55,7 @@ const translations = {
     heroTitle:'أفكار تتحرك.<br><em>وقصص تترك أثراً.</em>',
     heroDescription:"استوديو إبداعي يحوّل الأفكار الجريئة إلى مشاهد سينمائية وموشن وتجارب بصرية تبقى في الذاكرة.",
     exploreWork:"استكشف أعمالي", featuredCta:"اكتشف العمل المميز ↗",
-    searchProjects:"ابحث عن مشروع…", projectViewFull:"ملء الشاشة", projectViewGrid:"شبكة", projectViewMasonry:"متداخل", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة", rateProject:"قيّم هذا المشروع", submitRating:"إرسال التقييم", ratingThanks:"شكراً على تقييمك!", alreadyRated:"لقد قيّمت هذا المشروع من قبل.", ratingError:"تعذر إرسال التقييم. حاول مرة أخرى.", ratingCount:"تقييم", noRatings:"لا توجد تقييمات بعد", commentTitle:"تعليقات المشروع", commentPlaceholder:"اكتب تعليقك…", postComment:"إرسال التعليق", commentPending:"تم إرسال تعليقك وسيظهر بعد المراجعة.", commentError:"تعذر إرسال التعليق. حاول مرة أخرى.", commentsEmpty:"لا توجد تعليقات بعد.", visitor:"زائر",
+    searchProjects:"ابحث عن مشروع…", browseHint:"اختر مشروعاً لاستكشاف تفاصيله", resultsLabel:"مشروع", searchEmpty:"لا توجد مشاريع تطابق بحثك.", shareProject:"شارك هذا المشروع", copyLink:"نسخ الرابط", nativeShare:"مشاركة", rateProject:"قيّم هذا المشروع", submitRating:"إرسال التقييم", ratingThanks:"شكراً على تقييمك!", alreadyRated:"لقد قيّمت هذا المشروع من قبل.", ratingError:"تعذر إرسال التقييم. حاول مرة أخرى.", ratingCount:"تقييم", noRatings:"لا توجد تقييمات بعد", commentTitle:"تعليقات المشروع", commentPlaceholder:"اكتب تعليقك…", postComment:"إرسال التعليق", commentPending:"تم إرسال تعليقك وسيظهر بعد المراجعة.", commentError:"تعذر إرسال التعليق. حاول مرة أخرى.", commentsEmpty:"لا توجد تعليقات بعد.", visitor:"زائر",
     heroSide:"أعمال إبداعية مختارة",
     heroFooter:"معرض أعمال إبداعي مستقل",
     selectedWork:"أعمال مختارة",
@@ -94,23 +94,6 @@ if (!translations[language]) language = "en";
 let activeCategory = "all";
 let projectSearchQuery = "";
 let activeProjectId = null;
-const PROJECT_VIEW_KEY = "roya-project-view-v1";
-let activeProjectView = ["fullscreen","grid","masonry"].includes(localStorage.getItem(PROJECT_VIEW_KEY)) ? localStorage.getItem(PROJECT_VIEW_KEY) : "grid";
-function setProjectView(view) {
-  if (!["fullscreen","grid","masonry"].includes(view)) return;
-  activeProjectView = view;
-  try { localStorage.setItem(PROJECT_VIEW_KEY, view); } catch {}
-  document.documentElement.dataset.projectView = view;
-  document.querySelectorAll("[data-project-view]").forEach(button => {
-    const active = button.dataset.projectView === view;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  const reel = document.getElementById("projectReelControls");
-  if (reel) reel.hidden = view !== "fullscreen";
-  if (typeof renderProjects === "function") renderProjects();
-}
-document.querySelectorAll("[data-project-view]").forEach(button => button.addEventListener("click", () => setProjectView(button.dataset.projectView)));
 let supabase = null;
 let websiteSettings = null;
 let featuredIndex = 0;
@@ -134,7 +117,6 @@ async function sendRoyaEmailNotification(eventName, requestId, accessToken) {
 const grid = document.querySelector("#projectGrid");
 const dialog = document.querySelector("#projectDialog");
 const dialogContent = document.querySelector("#dialogContent");
-setProjectView(activeProjectView);
 
 const isSupabaseConfigured =
   SUPABASE_URL?.startsWith("https://") &&
@@ -1253,8 +1235,6 @@ function renderProjects() {
 
   const count = document.getElementById("projectResultCount");
   if (count) count.textContent = `${list.length} ${t.resultsLabel || "projects"}`;
-  grid.dataset.view = activeProjectView;
-  document.documentElement.dataset.projectView = activeProjectView;
   if (!list.length) {
     grid.innerHTML = `<div class="empty-state">${projectSearchQuery ? (t.searchEmpty || t.noProjects) : t.noProjects}</div>`;
     return;
@@ -1798,18 +1778,6 @@ document.getElementById("heroFeatured")?.addEventListener("click", () => {
 });
 
 
-const projectSlidePrev = document.getElementById("projectSlidePrev");
-const projectSlideNext = document.getElementById("projectSlideNext");
-const scrollProjectReel = direction => {
-  const track = document.getElementById("projectGrid");
-  if (!track) return;
-  const firstCard = track.querySelector(".project-card");
-  const distance = firstCard ? firstCard.getBoundingClientRect().width + 28 : Math.max(280, track.clientWidth * .72);
-  const rtl = document.documentElement.dir === "rtl";
-  track.scrollBy({left: direction * distance * (rtl ? -1 : 1), behavior: "smooth"});
-};
-projectSlidePrev?.addEventListener("click", () => scrollProjectReel(-1));
-projectSlideNext?.addEventListener("click", () => scrollProjectReel(1));
 
 const featuredHost = document.querySelector(".hero-showcase");
 const featuredPrev = document.getElementById("featuredPrev");
