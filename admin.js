@@ -1585,14 +1585,14 @@ function fillCatalogItemForm(type,item={}) {
   $("catalogSummaryEn").value=item.summary_en||"";$("catalogSummaryAr").value=item.summary_ar||"";
   $("catalogDescriptionEn").value=item.description_en||"";$("catalogDescriptionAr").value=item.description_ar||"";
   $("catalogPriceEn").value=item.price_en||"";$("catalogPriceAr").value=item.price_ar||"";
-  $("catalogCoverUrl").value=item.cover_url||"";$("catalogFeaturesEn").value=item.features_en||"";$("catalogFeaturesAr").value=item.features_ar||"";
+  $("catalogCoverUrl").value=item.cover_url||"";$("catalogGalleryUrls").value=(Array.isArray(item.gallery_urls)?item.gallery_urls:[]).join("\n");$("catalogGalleryFiles").value="";$("catalogFeaturesEn").value=item.features_en||"";$("catalogFeaturesAr").value=item.features_ar||"";
   $("catalogCtaEn").value=item.cta_en||"";$("catalogCtaAr").value=item.cta_ar||"";$("catalogCtaUrl").value=item.cta_url||"";
   $("catalogOrder").value=Number(item.order)||0;$("catalogVisible").checked=item.visible!==false;$("catalogPublished").checked=item.published!==false;
   $("catalogItemStatus").textContent=item.id?"Editing saved item.":"Creating a new item.";
   $("catalogItemForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function resetCatalogItemForm() {
-  $("catalogItemForm")?.reset();$("catalogItemType").disabled=false;$("catalogItemId").value="";$("catalogOrder").value=0;$("catalogVisible").checked=true;$("catalogPublished").checked=true;$("catalogCoverUrl").value="";$("catalogItemStatus").textContent="";
+  $("catalogItemForm")?.reset();$("catalogItemType").disabled=false;$("catalogItemId").value="";$("catalogOrder").value=0;$("catalogVisible").checked=true;$("catalogPublished").checked=true;$("catalogCoverUrl").value="";$("catalogGalleryUrls").value="";$("catalogGalleryFiles").value="";$("catalogGalleryProgress").classList.add("hidden");$("catalogGalleryStatus").textContent="";$("catalogItemStatus").textContent="";
 }
 function catalogSlug(value) {
   return String(value||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
@@ -1630,13 +1630,17 @@ $("catalogItemForm")?.addEventListener("submit",async event=>{
   let coverUrl=$("catalogCoverUrl").value.trim();const file=$("catalogCoverFile").files[0];
   try{
     if(file){if(!file.type.startsWith("image/"))throw new Error("Cover image must be an image file.");coverUrl=await uploadFile(file,"catalogCoverProgress","catalogCoverStatus");}
+    const galleryUrls=$("catalogGalleryUrls").value.split(/\r?\n/).map(url=>url.trim()).filter(Boolean);
+    const galleryFiles=Array.from($("catalogGalleryFiles").files||[]);
+    for(const galleryFile of galleryFiles){if(!galleryFile.type.startsWith("image/"))throw new Error("Every gallery file must be an image.");galleryUrls.push(await uploadFile(galleryFile,"catalogGalleryProgress","catalogGalleryStatus"));}
+    if(galleryUrls.some(url=>!/^https:\/\//i.test(url)))throw new Error("Use secure HTTPS URLs for gallery images.");
     const titleEn=$("catalogTitleEn").value.trim(),titleAr=$("catalogTitleAr").value.trim();
     if(!titleEn&&!titleAr)throw new Error("Enter the item title in at least one language.");
     const slug=catalogSlug($("catalogSlug").value.trim()||titleEn||titleAr)||id.replace(/[^a-z0-9-]/gi,"").slice(-24);
     if(marketingCatalogState[type].some(entry=>String(entry.id)!==String(id)&&String(entry.slug||"")===slug))throw new Error("This URL slug is already used by another item in this catalog.");
     if(coverUrl&&!/^https:\/\//i.test(coverUrl))throw new Error("Use a secure HTTPS cover image URL.");
     const ctaUrl=$("catalogCtaUrl").value.trim();if(ctaUrl&&!/^https:\/\//i.test(ctaUrl))throw new Error("Use a secure HTTPS URL for the call-to-action destination.");
-    const item={id,slug,title_en:titleEn,title_ar:titleAr,summary_en:$("catalogSummaryEn").value.trim(),summary_ar:$("catalogSummaryAr").value.trim(),description_en:$("catalogDescriptionEn").value.trim(),description_ar:$("catalogDescriptionAr").value.trim(),price_en:$("catalogPriceEn").value.trim(),price_ar:$("catalogPriceAr").value.trim(),cover_url:coverUrl,features_en:$("catalogFeaturesEn").value.trim(),features_ar:$("catalogFeaturesAr").value.trim(),cta_en:$("catalogCtaEn").value.trim(),cta_ar:$("catalogCtaAr").value.trim(),cta_url:ctaUrl,order:Number($("catalogOrder").value)||0,visible:$("catalogVisible").checked,published:$("catalogPublished").checked};
+    const item={id,slug,title_en:titleEn,title_ar:titleAr,summary_en:$("catalogSummaryEn").value.trim(),summary_ar:$("catalogSummaryAr").value.trim(),description_en:$("catalogDescriptionEn").value.trim(),description_ar:$("catalogDescriptionAr").value.trim(),price_en:$("catalogPriceEn").value.trim(),price_ar:$("catalogPriceAr").value.trim(),cover_url:coverUrl,gallery_urls:galleryUrls,features_en:$("catalogFeaturesEn").value.trim(),features_ar:$("catalogFeaturesAr").value.trim(),cta_en:$("catalogCtaEn").value.trim(),cta_ar:$("catalogCtaAr").value.trim(),cta_url:ctaUrl,order:Number($("catalogOrder").value)||0,visible:$("catalogVisible").checked,published:$("catalogPublished").checked};
     const existing=marketingCatalogState[type].findIndex(x=>String(x.id)===String(id));
     if(existing>=0)marketingCatalogState[type][existing]=item;else marketingCatalogState[type].push(item);
     await persistMarketingCatalog(type==="services"?"Service saved.":"Product saved.");

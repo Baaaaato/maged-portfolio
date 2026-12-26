@@ -367,7 +367,8 @@ function renderMarketingCatalog() {
       const name = catalogText(item,"title");
       const summary = catalogText(item,"summary");
       const price = catalogText(item,"price");
-      const image = safeHttpsUrl(item.cover_url || "");
+      const gallery = (Array.isArray(item.gallery_urls)?item.gallery_urls:[]).map(url=>safeHttpsUrl(url)).filter(Boolean);
+      const image = safeHttpsUrl(item.cover_url || gallery[0] || "");
       const slug = encodeURIComponent(item.slug || item.id);
       const detailUrl = "/?" + (type === "services" ? "service=" : "product=") + slug;
       const kind = type === "services" ? (language === "ar" ? "خدمة" : "SERVICE") : (language === "ar" ? "منتج" : "PRODUCT");
@@ -397,13 +398,16 @@ function renderMarketingCatalog() {
   const summary = item ? catalogText(item,"summary") : "";
   const description = item ? catalogText(item,"description") : "";
   const price = item ? catalogText(item,"price") : "";
-  const image = item ? safeHttpsUrl(item.cover_url || "") : "";
+  const gallery = item ? (Array.isArray(item.gallery_urls)?item.gallery_urls:[]).map(url=>safeHttpsUrl(url)).filter(Boolean) : [];
+  if(item){const cover=safeHttpsUrl(item.cover_url||"");if(cover&&!gallery.includes(cover))gallery.unshift(cover);}
+  const images = gallery.length ? gallery : (item&&safeHttpsUrl(item.cover_url||"")?[safeHttpsUrl(item.cover_url)]:[]);
+  const image = images[0] || "";
   const features = item ? catalogFeatures(item["features_" + (language === "ar" ? "ar" : "en")] || item.features_en || item.features_ar) : [];
   const back = language === "ar" ? "العودة للموقع" : "Back to website";
   const action = catalogText(item,"cta") || (language === "ar" ? (isService ? "اطلب الخدمة" : "استفسر عن المنتج") : (isService ? "Request this service" : "Enquire about this product"));
   const ctaUrl = item ? safeHttpsUrl(item.cta_url || "") : "";
   detailView.innerHTML = '<a class="catalog-back-link" href="/">' + back + ' ←</a>' +
-    '<div class="catalog-detail-layout"><div class="catalog-detail-visual">' + (image ? '<img src="' + escapeAttr(image) + '" alt="' + escapeAttr(title) + '">' : '<span>M.</span>') + '</div>' +
+    '<div class="catalog-detail-layout"><div class="catalog-detail-visual catalog-slideshow" data-gallery-index="0">' + (image ? '<img class="catalog-slide-image" src="' + escapeAttr(image) + '" alt="' + escapeAttr(title) + '">' + (images.length>1 ? '<button type="button" class="catalog-slide-arrow catalog-slide-prev" aria-label="Previous image">‹</button><button type="button" class="catalog-slide-arrow catalog-slide-next" aria-label="Next image">›</button><div class="catalog-slide-count" aria-live="polite">1 / ' + images.length + '</div><div class="catalog-slide-dots">' + images.map((_,i)=>'<button type="button" class="catalog-slide-dot ' + (i===0?'is-active':'') + '" data-slide-to="' + i + '" aria-label="Image ' + (i+1) + '"></button>').join("") + '</div>' : '') : '<span>M.</span>') + '</div>' +
     '<div class="catalog-detail-copy"><p class="eyebrow">' + (isService ? (language === "ar" ? "تفاصيل الخدمة" : "SERVICE DETAILS") : (language === "ar" ? "تفاصيل المنتج" : "PRODUCT DETAILS")) + '</p>' +
     '<h1>' + escapeHtml(title) + '</h1>' + (summary ? '<p class="catalog-detail-summary">' + escapeHtml(summary) + '</p>' : '') +
     (price ? '<p class="catalog-detail-price">' + escapeHtml(price) + '</p>' : '') +
@@ -414,6 +418,7 @@ function renderMarketingCatalog() {
   document.querySelectorAll("main > section").forEach(node => { if (node !== detailView) node.hidden = true; });
   document.title = title + " — " + (websiteSettings.site_name || "MAGED");
   detailView.querySelector("[data-catalog-inquiry]")?.addEventListener("click", () => openCatalogInquiry(item,type));
+  if(images.length>1){let slideIndex=0;const slideImage=detailView.querySelector(".catalog-slide-image"),counter=detailView.querySelector(".catalog-slide-count"),dots=[...detailView.querySelectorAll("[data-slide-to]")];const showSlide=(next)=>{slideIndex=(next+images.length)%images.length;slideImage.src=images[slideIndex];counter.textContent=(slideIndex+1)+" / "+images.length;dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===slideIndex));};detailView.querySelector(".catalog-slide-prev")?.addEventListener("click",()=>showSlide(slideIndex-1));detailView.querySelector(".catalog-slide-next")?.addEventListener("click",()=>showSlide(slideIndex+1));dots.forEach(dot=>dot.addEventListener("click",()=>showSlide(Number(dot.dataset.slideTo))));}
   const navLinks = document.querySelectorAll(".main-nav a");
   navLinks.forEach(link => link.classList.remove("is-current"));
 }
