@@ -1246,9 +1246,8 @@ function renderProjects() {
         ? p.title_ar
         : p.title;
 
-    const coverUrl = safeHttpsUrl(
-      p.cover_url || (p.media_type === "image" ? p.media_url : "")
-    );
+    const galleryCover = projectMediaItems(p).find(item => item.type === "image")?.url || "";
+    const coverUrl = safeHttpsUrl(p.cover_url || galleryCover || "");
     const cover = coverUrl
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
       : `<span class="project-placeholder">M.</span>`;
@@ -1263,6 +1262,7 @@ function renderProjects() {
         <div class="project-thumb">
           ${cover}
           ${mediaIcon}
+          ${projectMediaItems(p).length > 1 ? '<span class="project-media-count">' + projectMediaItems(p).length + ' MEDIA</span>' : ''}
           <span class="project-open-hint" aria-hidden="true">↗</span>
         </div>
         <div class="project-info">
