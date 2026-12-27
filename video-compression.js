@@ -21,12 +21,14 @@ export async function compressLargeVideo(file, onProgress = () => {}) {
   const objectUrl = URL.createObjectURL(file);
   let video;
   let recorder;
+  let sourceStream;
   let timer;
 
   try {
     video = document.createElement("video");
     video.preload = "auto";
     video.playsInline = true;
+    video.muted = true;
     video.volume = 0;
     video.src = objectUrl;
 
@@ -41,16 +43,15 @@ export async function compressLargeVideo(file, onProgress = () => {}) {
       throw new Error("The video duration could not be read, so it cannot be compressed safely.");
     }
 
-    const sourceStream = video.captureStream();
+    sourceStream = video.captureStream();
     if (!sourceStream.getVideoTracks().length) {
       throw new Error("The browser could not read the video's video track.");
     }
 
-    // Aim below Supabase's current 50 MB object limit, while retaining audio.
-    const targetBytes = 43 * 1024 * 1024;
-    const totalBitsPerSecond = Math.max(300000, Math.min(6000000, Math.floor((targetBytes * 8) / duration)));
-    const audioBitsPerSecond = sourceStream.getAudioTracks().length ? 96000 : 0;
-    const videoBitsPerSecond = Math.max(200000, totalBitsPerSecond - audioBitsPerSecond);
+    // Prefer a quality-oriented bitrate. R2 will handle outputs that remain above 50 MB.
+    const pixels = (video.videoWidth || 1280) * (video.videoHeight || 720);
+    const videoBitsPerSecond = pixels >= 1920 * 1080 ? 2400000 : pixels >= 1280 * 720 ? 1500000 : 850000;
+    const audioBitsPerSecond = sourceStream.getAudioTracks().length ? 128000 : 0;
     const chunks = [];
 
     const blob = await new Promise((resolve, reject) => {
@@ -110,6 +111,7 @@ export async function compressLargeVideo(file, onProgress = () => {}) {
     if (recorder && recorder.state !== "inactive") {
       try { recorder.stop(); } catch {}
     }
+    if (sourceStream) sourceStream.getTracks().forEach(track => { try { track.stop(); } catch {} });
     if (video) {
       try { video.pause(); video.removeAttribute("src"); video.load(); } catch {}
     }
