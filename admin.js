@@ -459,6 +459,7 @@ function renderProjectMediaSelection() {
   const input = $("mediaFile");
   const host = $("mediaPreview");
   if (!input || !host) return;
+  host.querySelectorAll("[data-object-url]").forEach(node => URL.revokeObjectURL(node.dataset.objectUrl));
   host.innerHTML = "";
   const files = Array.from(input.files || []);
   const saved = (() => { try { return JSON.parse($("pdfUrls").value || "[]"); } catch { return []; } })();
@@ -476,10 +477,9 @@ function renderProjectMediaSelection() {
     const url = URL.createObjectURL(file);
     const preview = file.type.startsWith("video/") ? document.createElement("video") : document.createElement("img");
     preview.src = url;
+    preview.dataset.objectUrl = url;
     if (preview.tagName === "VIDEO") { preview.controls = true; preview.muted = true; }
     preview.className = "upload-preview";
-    preview.addEventListener("loadeddata", () => URL.revokeObjectURL(url), { once: true });
-    preview.addEventListener("load", () => URL.revokeObjectURL(url), { once: true });
     const name = document.createElement("span");
     name.textContent = file.name + " · " + (file.type.startsWith("video/") ? "Video" : "Image");
     const remove = document.createElement("button");
