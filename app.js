@@ -1557,6 +1557,7 @@ function projectGalleryMarkup(project, items) {
       <button type="button" class="project-gallery-arrow is-prev" data-gallery-prev aria-label="${language === "ar" ? "السابق" : "Previous"}">‹</button>
       <button type="button" class="project-gallery-arrow is-next" data-gallery-next aria-label="${language === "ar" ? "التالي" : "Next"}">›</button>
       <span class="project-gallery-count" data-gallery-count>01 / ${String(items.length).padStart(2,"0")}</span>
+      <button type="button" class="project-gallery-fullscreen" data-gallery-fullscreen aria-label="${language === "ar" ? "ملء الشاشة" : "Full screen"}" title="${language === "ar" ? "ملء الشاشة" : "Full screen"}">⛶</button>
     </div>
     <div class="project-gallery-thumbs" role="group" aria-label="${language === "ar" ? "معرض وسائط المشروع" : "Project media gallery"}">${thumbs}</div>
   </div>`;
@@ -1702,6 +1703,17 @@ function openProject(id, options = {}) {
         button.setAttribute("aria-pressed", index === galleryIndex ? "true" : "false");
       });
     };
+    const galleryStage = gallery?.querySelector(".project-gallery-stage");
+    gallery?.querySelector("[data-gallery-fullscreen]")?.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === galleryStage) await document.exitFullscreen();
+        else if (galleryStage?.requestFullscreen) await galleryStage.requestFullscreen();
+        else galleryStage?.classList.toggle("is-fullscreen-fallback");
+      } catch (error) {
+        console.warn("Gallery fullscreen is unavailable:", error);
+        galleryStage?.classList.toggle("is-fullscreen-fallback");
+      }
+    });
     gallery?.querySelector("[data-gallery-prev]")?.addEventListener("click", () => showGalleryItem(galleryIndex - 1));
     gallery?.querySelector("[data-gallery-next]")?.addEventListener("click", () => showGalleryItem(galleryIndex + 1));
     thumbs.forEach(button => button.addEventListener("click", () => showGalleryItem(Number(button.dataset.galleryThumb))));
