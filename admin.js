@@ -171,14 +171,33 @@ function readCustomTextFields() {
   return result;
 }
 
+function isProjectMediaEntry(value) {
+  return typeof value === "string" && /^media:(image|video)\|https:\/\//i.test(value);
+}
+function decodeProjectMediaEntry(value) {
+  if (!isProjectMediaEntry(value)) return null;
+  const splitAt = value.indexOf("|");
+  return { type: value.slice(6, splitAt).toLowerCase(), url: value.slice(splitAt + 1) };
+}
+function encodeProjectMediaEntry(type, url) {
+  return "media:" + type + "|" + url;
+}
 function renderPdfList(urls = []) {
   const host = $("pdfList");
   if (!host) return;
-  const safeUrls = Array.isArray(urls) ? urls.filter(url => typeof url === "string" && /^https:\/\//i.test(url)) : [];
+  const safeUrls = Array.isArray(urls) ? urls.filter(url =>
+    typeof url === "string" && (isProjectMediaEntry(url) || /^https:\/\//i.test(url))
+  ) : [];
   $("pdfUrls").value = JSON.stringify(safeUrls);
   host.innerHTML = safeUrls.length
-    ? safeUrls.map((url, index) => `<div class="admin-row"><span>PDF ${index + 1}: ${safe(url.split("/").pop().split("?")[0])}</span><button class="admin-button danger" type="button" data-remove-pdf="${index}">Remove</button></div>`).join("")
-    : '<p class="hint">No PDF attachments yet.</p>';
+    ? safeUrls.map((entry, index) => {
+        const media = decodeProjectMediaEntry(entry);
+        const label = media ? (media.type === "video" ? "Video" : "Image") : "PDF";
+        const url = media ? media.url : entry;
+        const fileName = decodeURIComponent((url.split("/").pop() || "").split("?")[0]);
+        return `<div class="admin-row"><span>${label} ${safe(fileName || (label + " " + (index + 1)))}</span><button class="admin-button danger" type="button" data-remove-pdf="${index}">Remove</button></div>`;
+      }).join("")
+    : '<p class="hint">No saved project attachments yet.</p>';
   host.querySelectorAll("[data-remove-pdf]").forEach(button => {
     button.addEventListener("click", () => {
       const current = JSON.parse($("pdfUrls").value || "[]");
@@ -436,7 +455,49 @@ function previewFile(inputId, previewId) {
   });
 }
 
-previewFile("mediaFile", "mediaPreview");
+function renderProjectMediaSelection() {
+  const input = $("mediaFile");
+  const host = $("mediaPreview");
+  if (!input || !host) return;
+  host.querySelectorAll("[data-object-url]").forEach(node => URL.revokeObjectURL(node.dataset.objectUrl));
+  host.innerHTML = "";
+  const files = Array.from(input.files || []);
+  const saved = (() => { try { return JSON.parse($("pdfUrls").value || "[]"); } catch { return []; } })();
+  const existingUrls = new Set(saved.map(decodeProjectMediaEntry).filter(Boolean).map(item => item.url));
+  const primaryUrl = $("mediaUrl")?.value.trim();
+  if (primaryUrl) existingUrls.add(primaryUrl);
+  if (existingUrls.size + files.length > 10) {
+    status("mediaUploadStatus", "A project can contain up to 10 images and videos in total. Remove an existing item or select fewer files.", true);
+    input.value = "";
+    return;
+  }
+  files.forEach((file, index) => {
+    const card = document.createElement("div");
+    card.className = "project-media-preview-item";
+    const url = URL.createObjectURL(file);
+    const preview = file.type.startsWith("video/") ? document.createElement("video") : document.createElement("img");
+    preview.src = url;
+    preview.dataset.objectUrl = url;
+    if (preview.tagName === "VIDEO") { preview.controls = true; preview.muted = true; }
+    preview.className = "upload-preview";
+    const name = document.createElement("span");
+    name.textContent = file.name + " · " + (file.type.startsWith("video/") ? "Video" : "Image");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "admin-button danger";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => {
+      const transfer = new DataTransfer();
+      Array.from(input.files || []).forEach((item, itemIndex) => { if (itemIndex !== index) transfer.items.add(item); });
+      input.files = transfer.files;
+      renderProjectMediaSelection();
+    });
+    card.append(preview, name, remove);
+    host.appendChild(card);
+  });
+  if (files.length) status("mediaUploadStatus", files.length + " new media file(s) selected. Save the project to upload.");
+}
+$("mediaFile")?.addEventListener("change", renderProjectMediaSelection);
 previewFile("coverFile", "coverPreview");
 
 // Logo preview
@@ -798,6 +859,7 @@ function resetForm() {
   $("saveButton").textContent = "Save project";
 
   $("mediaPreview").innerHTML = "";
+  $("mediaFile").value = "";
   $("coverPreview").innerHTML = "";
   $("pdfFiles").value = "";
   renderPdfList([]);
@@ -811,6 +873,10 @@ function resetForm() {
 }
 
 $("resetButton").addEventListener("click", resetForm);
+$("clearPrimaryMedia")?.addEventListener("click", () => {
+  $("mediaUrl").value = "";
+  status("mediaUploadStatus", "Primary media URL cleared. Save the project to apply the change.");
+});
 
 // Save project and upload selected files
 $("projectForm").addEventListener("submit", async event => {
@@ -825,30 +891,37 @@ $("projectForm").addEventListener("submit", async event => {
     let mediaUrl = $("mediaUrl").value.trim();
     let coverUrl = $("coverUrl").value.trim();
 
-    const mediaFile = $("mediaFile").files[0];
+    const mediaFiles = Array.from($("mediaFile").files || []);
     const coverFile = $("coverFile").files[0];
     const pdfFiles = Array.from($("pdfFiles").files || []);
     let pdfUrls = [];
     try { pdfUrls = JSON.parse($("pdfUrls").value || "[]"); } catch { pdfUrls = []; }
 
-    // Upload main media
-    if (mediaFile) {
-      if (!mediaFile.type.startsWith("image/") &&
-          !mediaFile.type.startsWith("video/")) {
-        throw new Error("Choose a valid image or video file.");
+    const existingMedia = new Set(pdfUrls.map(decodeProjectMediaEntry).filter(Boolean).map(item => item.url));
+    if (mediaUrl) existingMedia.add(mediaUrl);
+    if (existingMedia.size + mediaFiles.length > 10) {
+      throw new Error("A project can contain up to 10 images and videos in total.");
+    }
+    for (const mediaFile of mediaFiles) {
+      if (!mediaFile.type.startsWith("image/") && !mediaFile.type.startsWith("video/")) {
+        throw new Error("Choose image or video files only.");
       }
+    }
 
-      mediaUrl = await uploadFile(
-        mediaFile,
-        "mediaProgress",
-        "mediaUploadStatus"
-      );
-
-      $("mediaUrl").value = mediaUrl;
-
-      $("mediaType").value = mediaFile.type.startsWith("image/")
-        ? "image"
-        : "video";
+    // Upload a mixed image/video gallery. The first item remains the legacy primary media URL.
+    for (let index = 0; index < mediaFiles.length; index++) {
+      const mediaFile = mediaFiles[index];
+      status("mediaUploadStatus", `Uploading media ${index + 1} of ${mediaFiles.length}…`);
+      const uploadedUrl = await uploadFile(mediaFile, "mediaProgress", "mediaUploadStatus");
+      if (!mediaUrl) {
+        mediaUrl = uploadedUrl;
+        $("mediaType").value = mediaFile.type.startsWith("image/") ? "image" : "video";
+        $("mediaUrl").value = mediaUrl;
+      }
+      if (mediaUrl !== uploadedUrl) {
+        const entry = encodeProjectMediaEntry(mediaFile.type.startsWith("image/") ? "image" : "video", uploadedUrl);
+        if (!pdfUrls.includes(entry)) pdfUrls.push(entry);
+      }
     }
 
     // Upload cover image
@@ -894,8 +967,8 @@ $("projectForm").addEventListener("submit", async event => {
       throw new Error("Project title is required.");
     }
 
-    if (!payload.media_url) {
-      throw new Error("Upload a file or enter a media URL.");
+    if (!payload.media_url && !pdfUrls.some(isProjectMediaEntry)) {
+      throw new Error("Upload at least one image or video, or enter a media URL.");
     }
 
     status("formStatus", "Saving project…");
@@ -978,6 +1051,8 @@ function editProject(project) {
   $("category").value = project.category;
   $("mediaType").value = project.media_type;
   $("mediaUrl").value = project.media_url || "";
+  $("mediaFile").value = "";
+  $("mediaPreview").innerHTML = "";
   $("coverUrl").value = project.cover_url || "";
   renderPdfList(project.pdf_urls || []);
   $("description").value = project.description || "";

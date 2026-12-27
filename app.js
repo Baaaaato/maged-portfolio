@@ -1246,9 +1246,8 @@ function renderProjects() {
         ? p.title_ar
         : p.title;
 
-    const coverUrl = safeHttpsUrl(
-      p.cover_url || (p.media_type === "image" ? p.media_url : "")
-    );
+    const galleryCover = projectMediaItems(p).find(item => item.type === "image")?.url || "";
+    const coverUrl = safeHttpsUrl(p.cover_url || galleryCover || "");
     const cover = coverUrl
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
       : `<span class="project-placeholder">M.</span>`;
@@ -1263,6 +1262,7 @@ function renderProjects() {
         <div class="project-thumb">
           ${cover}
           ${mediaIcon}
+          ${projectMediaItems(p).length > 1 ? '<span class="project-media-count">' + projectMediaItems(p).length + ' MEDIA</span>' : ''}
           <span class="project-open-hint" aria-hidden="true">↗</span>
         </div>
         <div class="project-info">
@@ -1508,6 +1508,61 @@ async function initProjectComments(projectId) {
   await loadComments();
 }
 
+function projectMediaItems(project) {
+  const items = [];
+  const add = (type, url) => {
+    const safeUrl = safeHttpsUrl(url || "");
+    if (!safeUrl || items.some(item => item.url === safeUrl)) return;
+    items.push({ type: ["image","video","youtube","drive","embed"].includes(type) ? type : "image", url: safeUrl });
+  };
+  if (project?.media_url) add(project.media_type || "image", project.media_url);
+  (Array.isArray(project?.pdf_urls) ? project.pdf_urls : []).forEach(entry => {
+    if (typeof entry !== "string" || !/^media:(image|video)\|https:\/\//i.test(entry)) return;
+    const splitAt = entry.indexOf("|");
+    add(entry.slice(6, splitAt).toLowerCase(), entry.slice(splitAt + 1));
+  });
+  return items.slice(0, 10);
+}
+function projectGalleryMarkup(project, items) {
+  if (items.length <= 1) {
+    const item = items[0];
+    const imageOnly = item?.type === "image";
+    const zoomLabels = language === "ar"
+      ? { in: "تكبير", out: "تصغير", reset: "إعادة ضبط", fullscreen: "ملء الشاشة", hint: "استخدم عجلة الفأرة للتكبير" }
+      : { in: "Zoom in", out: "Zoom out", reset: "Reset", fullscreen: "Full screen", hint: "Use mouse wheel to zoom" };
+    return imageOnly
+      ? `<div class="image-zoom-stage">
+          ${mediaMarkup({ ...project, media_type: item.type, media_url: item.url })}
+          <div class="image-zoom-controls" role="group" aria-label="Image zoom controls">
+            <button type="button" data-zoom="in" aria-label="${zoomLabels.in}" title="${zoomLabels.in}">+</button>
+            <button type="button" data-zoom="out" aria-label="${zoomLabels.out}" title="${zoomLabels.out}">−</button>
+            <button type="button" data-zoom="reset" aria-label="${zoomLabels.reset}" title="${zoomLabels.reset}">↺</button>
+            <button type="button" data-fullscreen aria-label="${zoomLabels.fullscreen}" title="${zoomLabels.fullscreen}">⛶</button>
+          </div>
+          <span class="image-zoom-hint">${zoomLabels.hint}</span>
+        </div>`
+      : mediaMarkup({ ...project, media_type: item?.type || project.media_type, media_url: item?.url || project.media_url });
+  }
+  const thumbs = items.map((item, index) => {
+    const preview = item.type === "image"
+      ? `<img src="${escapeAttr(item.url)}" alt="" loading="lazy">`
+      : item.type === "video"
+        ? '<span class="project-gallery-video-icon">▶</span>'
+        : '<span class="project-gallery-video-icon">↗</span>';
+    return `<button type="button" class="project-gallery-thumb${index === 0 ? " is-active" : ""}" data-gallery-thumb="${index}" aria-label="${language === "ar" ? "عرض الوسيط " : "Show media "}${index + 1}">${preview}<span>${String(index + 1).padStart(2,"0")}</span></button>`;
+  }).join("");
+  return `<div class="project-gallery" data-project-gallery>
+    <div class="project-gallery-stage">
+      <div class="project-gallery-current" data-gallery-current>${mediaMarkup({ ...project, media_type: items[0].type, media_url: items[0].url })}</div>
+      <button type="button" class="project-gallery-arrow is-prev" data-gallery-prev aria-label="${language === "ar" ? "السابق" : "Previous"}">‹</button>
+      <button type="button" class="project-gallery-arrow is-next" data-gallery-next aria-label="${language === "ar" ? "التالي" : "Next"}">›</button>
+      <span class="project-gallery-count" data-gallery-count>01 / ${String(items.length).padStart(2,"0")}</span>
+      <button type="button" class="project-gallery-fullscreen" data-gallery-fullscreen aria-label="${language === "ar" ? "ملء الشاشة" : "Full screen"}" title="${language === "ar" ? "ملء الشاشة" : "Full screen"}">⛶</button>
+    </div>
+    <div class="project-gallery-thumbs" role="group" aria-label="${language === "ar" ? "معرض وسائط المشروع" : "Project media gallery"}">${thumbs}</div>
+  </div>`;
+}
+
 function openProject(id, options = {}) {
   const p = (window.magedProjects || []).find(
     x => String(x.id) === String(id)
@@ -1535,22 +1590,9 @@ function openProject(id, options = {}) {
       }).join("")}</ul></div>`
     : "";
 
-  const isImageProject = p.media_type === "image";
-  const zoomLabels = language === "ar"
-    ? { in: "تكبير", out: "تصغير", reset: "إعادة ضبط", fullscreen: "ملء الشاشة", hint: "استخدم عجلة الفأرة للتكبير" }
-    : { in: "Zoom in", out: "Zoom out", reset: "Reset", fullscreen: "Full screen", hint: "Use mouse wheel to zoom" };
-  const projectMedia = isImageProject
-    ? `<div class="image-zoom-stage">
-        ${mediaMarkup(p)}
-        <div class="image-zoom-controls" role="group" aria-label="Image zoom controls">
-          <button type="button" data-zoom="in" aria-label="${zoomLabels.in}" title="${zoomLabels.in}">+</button>
-          <button type="button" data-zoom="out" aria-label="${zoomLabels.out}" title="${zoomLabels.out}">−</button>
-          <button type="button" data-zoom="reset" aria-label="${zoomLabels.reset}" title="${zoomLabels.reset}">↺</button>
-          <button type="button" data-fullscreen aria-label="${zoomLabels.fullscreen}" title="${zoomLabels.fullscreen}">⛶</button>
-        </div>
-        <span class="image-zoom-hint">${zoomLabels.hint}</span>
-      </div>`
-    : mediaMarkup(p);
+  const projectItems = projectMediaItems(p);
+  const isImageProject = projectItems.length === 1 && projectItems[0].type === "image";
+  const projectMedia = projectGalleryMarkup(p, projectItems);
 
   dialogContent.innerHTML = `
     <div class="dialog-media">
@@ -1644,6 +1686,38 @@ function openProject(id, options = {}) {
       if (orderedProjects[nextIndex]) openProject(orderedProjects[nextIndex].id, { replaceUrl: true });
     });
   });
+
+  if (projectItems.length > 1) {
+    const gallery = dialogContent.querySelector("[data-project-gallery]");
+    const current = gallery?.querySelector("[data-gallery-current]");
+    const count = gallery?.querySelector("[data-gallery-count]");
+    const thumbs = [...(gallery?.querySelectorAll("[data-gallery-thumb]") || [])];
+    let galleryIndex = 0;
+    const showGalleryItem = next => {
+      galleryIndex = (next + projectItems.length) % projectItems.length;
+      const item = projectItems[galleryIndex];
+      current.innerHTML = mediaMarkup({ ...p, media_type: item.type, media_url: item.url });
+      if (count) count.textContent = String(galleryIndex + 1).padStart(2,"0") + " / " + String(projectItems.length).padStart(2,"0");
+      thumbs.forEach((button,index) => {
+        button.classList.toggle("is-active", index === galleryIndex);
+        button.setAttribute("aria-pressed", index === galleryIndex ? "true" : "false");
+      });
+    };
+    const galleryStage = gallery?.querySelector(".project-gallery-stage");
+    gallery?.querySelector("[data-gallery-fullscreen]")?.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === galleryStage) await document.exitFullscreen();
+        else if (galleryStage?.requestFullscreen) await galleryStage.requestFullscreen();
+        else galleryStage?.classList.toggle("is-fullscreen-fallback");
+      } catch (error) {
+        console.warn("Gallery fullscreen is unavailable:", error);
+        galleryStage?.classList.toggle("is-fullscreen-fallback");
+      }
+    });
+    gallery?.querySelector("[data-gallery-prev]")?.addEventListener("click", () => showGalleryItem(galleryIndex - 1));
+    gallery?.querySelector("[data-gallery-next]")?.addEventListener("click", () => showGalleryItem(galleryIndex + 1));
+    thumbs.forEach(button => button.addEventListener("click", () => showGalleryItem(Number(button.dataset.galleryThumb))));
+  }
 
   if (isImageProject) {
     const stage = dialogContent.querySelector(".image-zoom-stage");

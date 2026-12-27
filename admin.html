@@ -492,19 +492,20 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
             </select>
           </label>
 
-          <div class="wide upload-box">
-            <label>Upload project media from your computer
-              <input id="mediaFile" type="file" accept="video/*,image/*">
+          <div class="wide upload-box project-media-upload">
+            <label>Upload project gallery (up to 10 images and videos combined)
+              <input id="mediaFile" type="file" accept="image/*,video/*" multiple>
             </label>
-            <p class="upload-note">Videos larger than 50 MB are automatically compressed to WebM before upload. Other files remain subject to the 50 MB storage limit.</p>
-            <div id="mediaPreview"></div>
+            <p class="upload-note">Select up to 10 mixed images and videos for one project. You can remove files before saving. Videos over 50 MB are compressed to WebM automatically; the existing 50 MB storage limit still applies after compression.</p>
+            <div id="mediaPreview" class="project-media-upload-preview"></div>
             <progress id="mediaProgress" class="upload-progress hidden" max="100" value="0"></progress>
             <p id="mediaUploadStatus" class="status"></p>
           </div>
 
-          <label class="wide">Media URL
+          <label class="wide">Primary media URL (optional)
             <input id="mediaUrl" placeholder="Paste YouTube / Drive / video / image URL">
           </label>
+          <div class="wide"><button class="admin-button secondary" type="button" id="clearPrimaryMedia">Remove primary media URL</button></div>
 
           <div class="wide upload-box">
             <label>Upload cover image from your computer (optional)
