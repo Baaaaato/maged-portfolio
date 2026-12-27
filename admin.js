@@ -873,6 +873,10 @@ function resetForm() {
 }
 
 $("resetButton").addEventListener("click", resetForm);
+$("clearPrimaryMedia")?.addEventListener("click", () => {
+  $("mediaUrl").value = "";
+  status("mediaUploadStatus", "Primary media URL cleared. Save the project to apply the change.");
+});
 
 // Save project and upload selected files
 $("projectForm").addEventListener("submit", async event => {
@@ -914,8 +918,10 @@ $("projectForm").addEventListener("submit", async event => {
         $("mediaType").value = mediaFile.type.startsWith("image/") ? "image" : "video";
         $("mediaUrl").value = mediaUrl;
       }
-      const entry = encodeProjectMediaEntry(mediaFile.type.startsWith("image/") ? "image" : "video", uploadedUrl);
-      if (!pdfUrls.includes(entry)) pdfUrls.push(entry);
+      if (mediaUrl !== uploadedUrl) {
+        const entry = encodeProjectMediaEntry(mediaFile.type.startsWith("image/") ? "image" : "video", uploadedUrl);
+        if (!pdfUrls.includes(entry)) pdfUrls.push(entry);
+      }
     }
 
     // Upload cover image
@@ -961,8 +967,8 @@ $("projectForm").addEventListener("submit", async event => {
       throw new Error("Project title is required.");
     }
 
-    if (!payload.media_url) {
-      throw new Error("Upload a file or enter a media URL.");
+    if (!payload.media_url && !pdfUrls.some(isProjectMediaEntry)) {
+      throw new Error("Upload at least one image or video, or enter a media URL.");
     }
 
     status("formStatus", "Saving project…");
