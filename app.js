@@ -1751,8 +1751,10 @@ function openProject(id, options = {}) {
       if (count) count.textContent = String(galleryIndex + 1).padStart(2,"0") + " / " + String(projectItems.length).padStart(2,"0");
       thumbs.forEach((button,index) => {
         button.classList.toggle("is-active", index === galleryIndex);
+        button.classList.toggle("is-neighbor", Math.abs(index - galleryIndex) === 1);
         button.setAttribute("aria-pressed", index === galleryIndex ? "true" : "false");
       });
+      thumbs[galleryIndex]?.scrollIntoView({ behavior:"smooth", block:"nearest", inline:"center" });
     };
     const galleryStage = gallery?.querySelector(".project-gallery-stage");
     gallery?.querySelector("[data-gallery-fullscreen]")?.addEventListener("click", async () => {
