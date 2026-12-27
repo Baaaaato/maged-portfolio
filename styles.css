@@ -4697,3 +4697,78 @@ html[data-theme="neon-glass"] body .hero>:not(.hero-background-media):not(.hero-
   #projectGrid .project-card.is-active{transform:scale(1.035)!important}
   #projectGrid .project-card.is-neighbor{transform:scale(.86)!important}
 }
+
+
+/* RO'YA: static centered project layout; remove the horizontal coverflow. */
+.project-grid-static,
+#projectGrid.project-grid-static{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),440px))!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:clamp(24px,3vw,42px)!important;
+  width:100%!important;
+  max-width:1440px!important;
+  margin-inline:auto!important;
+  padding:clamp(24px,3vw,42px) 0!important;
+  overflow:visible!important;
+  scroll-snap-type:none!important;
+  perspective:none!important;
+}
+#projectGrid.project-grid-static .project-card{
+  flex:none!important;
+  width:100%!important;
+  max-width:440px!important;
+  min-height:0!important;
+  aspect-ratio:4/5!important;
+  opacity:1!important;
+  filter:none!important;
+  transform:none!important;
+  scroll-snap-align:none!important;
+}
+#projectGrid.project-grid-static .project-card.is-active,
+#projectGrid.project-grid-static .project-card.is-neighbor{
+  opacity:1!important;
+  filter:none!important;
+  transform:none!important;
+}
+#projectGrid.project-grid-static .project-card:hover{
+  transform:translateY(-5px)!important;
+}
+.project-carousel-controls{display:none!important}
+
+/* Keep the selected project media — especially video — large and centered. */
+.project-gallery-stage{
+  width:100%;
+  height:clamp(440px,70vh,820px);
+  min-height:clamp(440px,70vh,820px);
+  max-height:80vh;
+  margin-inline:auto;
+}
+.project-gallery-current video,
+.project-gallery-current iframe,
+.project-gallery-current img{
+  width:100%;
+  height:100%;
+  max-height:80vh;
+  object-fit:contain;
+}
+@media(max-width:700px){
+  #projectGrid.project-grid-static{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:22px!important;
+    padding:20px 0!important;
+  }
+  #projectGrid.project-grid-static .project-card{
+    width:100%!important;
+    max-width:none!important;
+  }
+  .project-gallery-stage{
+    height:54vh;
+    min-height:340px;
+    max-height:64vh;
+  }
+  .project-gallery-current video,
+  .project-gallery-current iframe,
+  .project-gallery-current img{max-height:64vh}
+}
