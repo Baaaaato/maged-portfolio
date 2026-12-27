@@ -4465,3 +4465,24 @@ html[data-theme="neon-glass"] body .hero>:not(.hero-background-media):not(.hero-
   overflow:hidden;color:var(--muted);font-size:.72rem;text-overflow:ellipsis;white-space:nowrap;
 }
 .project-media-preview-item .admin-button{width:100%;padding:7px;font-size:.7rem}
+
+.project-gallery-fullscreen{
+  position:absolute;top:14px;right:14px;z-index:5;
+  width:42px;height:42px;border:1px solid rgba(255,255,255,.24);
+  border-radius:50%;background:rgba(5,8,12,.68);color:#fff;
+  font-size:1.25rem;cursor:pointer;backdrop-filter:blur(12px);
+}
+.project-gallery-stage:fullscreen,
+.project-gallery-stage.is-fullscreen-fallback{
+  width:100vw;height:100vh;min-height:100vh;max-height:100vh;
+  border:0;background:#030506;z-index:99999;
+}
+.project-gallery-stage:fullscreen .project-gallery-current,
+.project-gallery-stage.is-fullscreen-fallback .project-gallery-current{height:100vh}
+.project-gallery-stage:fullscreen .project-gallery-current img,
+.project-gallery-stage:fullscreen .project-gallery-current video,
+.project-gallery-stage.is-fullscreen-fallback .project-gallery-current img,
+.project-gallery-stage.is-fullscreen-fallback .project-gallery-current video{
+  max-height:100vh;object-fit:contain;
+}
+[dir=rtl] .project-gallery-fullscreen{right:auto;left:14px}
