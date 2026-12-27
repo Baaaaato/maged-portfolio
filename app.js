@@ -1247,15 +1247,22 @@ function renderProjects() {
         : p.title;
 
     const galleryItemsForCover = projectMediaItems(p);
-    const galleryCover = galleryItemsForCover.find(item => item.type === "image")?.url || "";
-    const galleryVideo = galleryItemsForCover.find(item => item.type === "video")?.url || "";
-    const coverUrl = safeHttpsUrl(p.cover_url || galleryCover || "");
-    const videoCoverUrl = !coverUrl ? safeHttpsUrl(galleryVideo) : "";
+    const coverUrl = safeHttpsUrl(p.cover_url || "");
+    const previewItems = galleryItemsForCover.slice(0, 3);
+    const previewTile = item => item.type === "image"
+      ? `<span class="project-preview-tile"><img src="${escapeAttr(item.url)}" alt="" loading="lazy"></span>`
+      : item.type === "video"
+        ? `<span class="project-preview-tile"><video src="${escapeAttr(item.url)}" muted playsinline loop autoplay preload="metadata"></video><i>▶</i></span>`
+        : `<span class="project-preview-tile project-preview-link"><i>↗</i></span>`;
     const cover = coverUrl
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
-      : videoCoverUrl
-        ? `<video src="${escapeAttr(videoCoverUrl)}" muted playsinline loop autoplay preload="metadata" aria-label="${escapeAttr(title)}"></video>`
-        : `<span class="project-placeholder">RO'YA</span>`;
+      : galleryItemsForCover.length > 1
+        ? `<div class="project-preview-stack" aria-label="${galleryItemsForCover.length} project media files">${previewItems.map(previewTile).join("")}<span class="project-preview-total">+${galleryItemsForCover.length}</span></div>`
+        : galleryItemsForCover[0]?.type === "video"
+          ? `<video src="${escapeAttr(galleryItemsForCover[0].url)}" muted playsinline loop autoplay preload="metadata" aria-label="${escapeAttr(title)}"></video>`
+          : galleryItemsForCover[0]?.type === "image"
+            ? `<img src="${escapeAttr(galleryItemsForCover[0].url)}" alt="${escapeAttr(title)}" loading="lazy">`
+            : `<span class="project-placeholder">RO'YA</span>`;
 
     const mediaIcon = `<span class="media-type-mark" title="${escapeAttr(categoryLabel(p.category))}">${mediaTypeIcon(p.media_type)}</span>`;
 
@@ -1267,7 +1274,7 @@ function renderProjects() {
         <div class="project-thumb">
           ${cover}
           ${mediaIcon}
-          ${projectMediaItems(p).length > 1 ? '<span class="project-media-count">' + projectMediaItems(p).length + ' MEDIA</span>' : ''}
+          ${galleryItemsForCover.length > 1 ? '<span class="project-media-count">' + galleryItemsForCover.length + ' MEDIA</span>' : ''}
           <span class="project-open-hint" aria-hidden="true">↗</span>
         </div>
         <div class="project-info">
@@ -1521,16 +1528,18 @@ function projectMediaItems(project) {
   const add = (type, url) => {
     const safeUrl = safeHttpsUrl(url || "");
     if (!safeUrl || items.some(item => item.url === safeUrl)) return;
-    items.push({ type: ["image","video","youtube","drive","embed"].includes(type) ? type : "image", url: safeUrl });
+    const mediaType = ["image","video","youtube","drive","embed"].includes(type) ? type : "image";
+    items.push({ type: mediaType, url: safeUrl });
   };
   if (project?.media_url) add(project.media_type || "image", project.media_url);
   (Array.isArray(project?.pdf_urls) ? project.pdf_urls : []).forEach(entry => {
-    if (typeof entry !== "string" || !/^media:(image|video)\|https:\/\//i.test(entry)) return;
+    if (typeof entry !== "string" || !/^media:(image|video|youtube|drive|embed)\|https:\/\//i.test(entry)) return;
     const splitAt = entry.indexOf("|");
     add(entry.slice(6, splitAt).toLowerCase(), entry.slice(splitAt + 1));
   });
-  const isVideo = item => ["video","youtube","drive","embed"].includes(item.type);
-  return items.sort((a, b) => Number(isVideo(b)) - Number(isVideo(a))).slice(0, 10);
+  // Preserve the saved order. The gallery chooses a random starting item instead
+  // of always pushing videos to the first position.
+  return items.slice(0, 10);
 }
 function projectGalleryMarkup(project, items) {
   if (items.length <= 1) {
@@ -1552,20 +1561,23 @@ function projectGalleryMarkup(project, items) {
         </div>`
       : mediaMarkup({ ...project, media_type: item?.type || project.media_type, media_url: item?.url || project.media_url });
   }
+
+  const initialIndex = Math.floor(Math.random() * items.length);
   const thumbs = items.map((item, index) => {
     const preview = item.type === "image"
       ? `<img src="${escapeAttr(item.url)}" alt="" loading="lazy">`
       : item.type === "video"
-        ? '<span class="project-gallery-video-icon">▶</span>'
+        ? `<video src="${escapeAttr(item.url)}" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video><i class="project-gallery-video-play" aria-hidden="true">▶</i>`
         : '<span class="project-gallery-video-icon">↗</span>';
-    return `<button type="button" class="project-gallery-thumb${index === 0 ? " is-active" : ""}" data-gallery-thumb="${index}" aria-label="${language === "ar" ? "عرض الوسيط " : "Show media "}${index + 1}">${preview}<span>${String(index + 1).padStart(2,"0")}</span></button>`;
+    return `<button type="button" class="project-gallery-thumb${index === initialIndex ? " is-active" : ""}" data-gallery-thumb="${index}" aria-label="${language === "ar" ? "عرض الوسيط " : "Show media "}${index + 1}" aria-pressed="${index === initialIndex ? "true" : "false"}">${preview}<span>${String(index + 1).padStart(2,"0")}</span></button>`;
   }).join("");
-  return `<div class="project-gallery" data-project-gallery>
+  const firstItem = items[initialIndex];
+  return `<div class="project-gallery" data-project-gallery data-initial-index="${initialIndex}">
     <div class="project-gallery-stage">
-      <div class="project-gallery-current" data-gallery-current>${mediaMarkup({ ...project, media_type: items[0].type, media_url: items[0].url })}</div>
+      <div class="project-gallery-current" data-gallery-current>${mediaMarkup({ ...project, media_type: firstItem.type, media_url: firstItem.url })}</div>
       <button type="button" class="project-gallery-arrow is-prev" data-gallery-prev aria-label="${language === "ar" ? "السابق" : "Previous"}">‹</button>
       <button type="button" class="project-gallery-arrow is-next" data-gallery-next aria-label="${language === "ar" ? "التالي" : "Next"}">›</button>
-      <span class="project-gallery-count" data-gallery-count>01 / ${String(items.length).padStart(2,"0")}</span>
+      <span class="project-gallery-count" data-gallery-count>${String(initialIndex + 1).padStart(2,"0")} / ${String(items.length).padStart(2,"0")}</span>
       <button type="button" class="project-gallery-fullscreen" data-gallery-fullscreen aria-label="${language === "ar" ? "ملء الشاشة" : "Full screen"}" title="${language === "ar" ? "ملء الشاشة" : "Full screen"}">⛶</button>
     </div>
     <div class="project-gallery-thumbs" role="group" aria-label="${language === "ar" ? "معرض وسائط المشروع" : "Project media gallery"}">${thumbs}</div>
@@ -1701,7 +1713,7 @@ function openProject(id, options = {}) {
     const current = gallery?.querySelector("[data-gallery-current]");
     const count = gallery?.querySelector("[data-gallery-count]");
     const thumbs = [...(gallery?.querySelectorAll("[data-gallery-thumb]") || [])];
-    let galleryIndex = 0;
+    let galleryIndex = Number(gallery?.dataset.initialIndex || 0);
     const showGalleryItem = next => {
       galleryIndex = (next + projectItems.length) % projectItems.length;
       const item = projectItems[galleryIndex];
