@@ -1,6 +1,7 @@
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+import { compressLargeVideo } from "./video-compression.js";
 
 const $ = id => document.getElementById(id);
 const MEDIA_BUCKET = "maged-media";
@@ -488,6 +489,14 @@ async function uploadFile(file, progressId, statusId) {
   if (!file) return null;
 
   const MAX_SIZE = 50 * 1024 * 1024;
+
+  if (file.type.startsWith("video/") && file.size > MAX_SIZE) {
+    status(statusId, "Compressing video to WebM before upload…");
+    file = await compressLargeVideo(file, percent => {
+      status(statusId, `Compressing video… ${percent}%`);
+    });
+    status(statusId, `Compression complete (${(file.size / 1024 / 1024).toFixed(1)} MB). Uploading…`);
+  }
 
   if (file.size > MAX_SIZE) {
     throw new Error("File exceeds the 50 MB upload limit.");
