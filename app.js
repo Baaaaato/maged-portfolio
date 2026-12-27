@@ -1246,11 +1246,16 @@ function renderProjects() {
         ? p.title_ar
         : p.title;
 
-    const galleryCover = projectMediaItems(p).find(item => item.type === "image")?.url || "";
+    const galleryItemsForCover = projectMediaItems(p);
+    const galleryCover = galleryItemsForCover.find(item => item.type === "image")?.url || "";
+    const galleryVideo = galleryItemsForCover.find(item => item.type === "video")?.url || "";
     const coverUrl = safeHttpsUrl(p.cover_url || galleryCover || "");
+    const videoCoverUrl = !coverUrl ? safeHttpsUrl(galleryVideo) : "";
     const cover = coverUrl
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
-      : `<span class="project-placeholder">M.</span>`;
+      : videoCoverUrl
+        ? `<video src="${escapeAttr(videoCoverUrl)}" muted playsinline loop autoplay preload="metadata" aria-label="${escapeAttr(title)}"></video>`
+        : `<span class="project-placeholder">RO'YA</span>`;
 
     const mediaIcon = `<span class="media-type-mark" title="${escapeAttr(categoryLabel(p.category))}">${mediaTypeIcon(p.media_type)}</span>`;
 
