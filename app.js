@@ -1299,6 +1299,53 @@ function renderProjects() {
   });
 
 
+  const previous = document.getElementById("projectPrev");
+  const next = document.getElementById("projectNext");
+  const position = document.getElementById("projectCarouselPosition");
+  const carouselIndex = () => {
+    const bounds = grid.getBoundingClientRect();
+    const center = bounds.left + bounds.width / 2;
+    let nearest = 0, distance = Infinity;
+    projectCards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const delta = Math.abs(rect.left + rect.width / 2 - center);
+      if (delta < distance) { distance = delta; nearest = index; }
+    });
+    return nearest;
+  };
+  const updateCarouselState = () => {
+    if (!projectCards.length) return;
+    const activeIndex = carouselIndex();
+    projectCards.forEach((card, index) => {
+      card.classList.toggle("is-active", index === activeIndex);
+      card.classList.toggle("is-neighbor", Math.abs(index - activeIndex) === 1);
+      card.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+    });
+    if (position) position.textContent = String(activeIndex + 1).padStart(2,"0") + " / " + String(projectCards.length).padStart(2,"0");
+    if (previous) previous.disabled = projectCards.length < 2;
+    if (next) next.disabled = projectCards.length < 2;
+  };
+  const goToProject = index => {
+    if (!projectCards.length) return;
+    const safeIndex = Math.max(0, Math.min(projectCards.length - 1, index));
+    projectCards[safeIndex].scrollIntoView({ behavior:"smooth", block:"nearest", inline:"center" });
+    updateCarouselState();
+  };
+  previous?.addEventListener("click", () => goToProject(carouselIndex() - 1));
+  next?.addEventListener("click", () => goToProject(carouselIndex() + 1));
+  grid.addEventListener("scroll", updateCarouselState, { passive:true });
+  grid.addEventListener("keydown", event => {
+    if (event.target !== grid && event.target.closest(".project-card")) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      goToProject(carouselIndex() + direction);
+    }
+  });
+  updateCarouselState();
+  requestAnimationFrame(() => goToProject(0));
+
+
 }
 
 /* =========================
