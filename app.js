@@ -1529,7 +1529,8 @@ function projectMediaItems(project) {
     const splitAt = entry.indexOf("|");
     add(entry.slice(6, splitAt).toLowerCase(), entry.slice(splitAt + 1));
   });
-  return items.sort((a, b) => (b.type === "video" ? 1 : 0) - (a.type === "video" ? 1 : 0)).slice(0, 10);
+  const isVideo = item => ["video","youtube","drive","embed"].includes(item.type);
+  return items.sort((a, b) => Number(isVideo(b)) - Number(isVideo(a))).slice(0, 10);
 }
 function projectGalleryMarkup(project, items) {
   if (items.length <= 1) {
