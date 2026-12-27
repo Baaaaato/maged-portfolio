@@ -4848,3 +4848,70 @@ html[data-theme="neon-glass"] body .hero>:not(.hero-background-media):not(.hero-
   #projectGrid .project-card{max-width:none!important}
   .project-preview-stack{padding:9px;gap:4px}
 }
+
+
+/* RO'YA FINAL OVERRIDE: homepage projects are a fixed responsive grid.
+   This intentionally wins over legacy neon/framo/coverflow carousel rules. */
+html[data-experience] #projectGrid,
+html[data-experience] #projectGrid.project-grid,
+html[data-experience] #projectGrid.project-grid-static {
+  display:grid!important;
+  grid-auto-flow:row!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),430px))!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:clamp(22px,3vw,40px)!important;
+  width:100%!important;
+  max-width:1440px!important;
+  margin-inline:auto!important;
+  padding:28px 0 46px!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  scroll-snap-type:none!important;
+  scroll-padding:0!important;
+  scroll-behavior:auto!important;
+  perspective:none!important;
+  touch-action:pan-y!important;
+}
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor {
+  display:flex!important;
+  flex:none!important;
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  margin:0!important;
+  opacity:1!important;
+  filter:none!important;
+  transform:none!important;
+  scroll-snap-align:none!important;
+  scroll-snap-stop:normal!important;
+  transition:box-shadow .35s ease!important;
+}
+html[data-experience] #projectGrid .project-card:hover {
+  transform:translateY(-4px)!important;
+}
+html[data-experience] .project-carousel-shell,
+html[data-experience] .project-carousel-controls,
+html[data-experience] .project-carousel-arrow,
+html[data-experience] .project-carousel-position {
+  display:none!important;
+}
+@media(max-width:700px) {
+  html[data-experience] #projectGrid,
+  html[data-experience] #projectGrid.project-grid,
+  html[data-experience] #projectGrid.project-grid-static {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:22px!important;
+    padding:20px 0 34px!important;
+  }
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor {
+    width:100%!important;
+    max-width:none!important;
+    transform:none!important;
+  }
+}
