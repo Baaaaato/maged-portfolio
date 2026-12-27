@@ -4915,3 +4915,107 @@ html[data-experience] .project-carousel-position {
     transform:none!important;
   }
 }
+
+
+/* RO'YA fixed cinematic gallery: coverflow-inspired hierarchy without carousel behavior. */
+html[data-experience] #projectGrid,
+html[data-experience] #projectGrid.project-grid,
+html[data-experience] #projectGrid.project-grid-static {
+  display:grid!important;
+  grid-auto-flow:row!important;
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.12fr) minmax(0,.96fr)!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:clamp(18px,2.5vw,34px)!important;
+  width:100%!important;
+  max-width:1440px!important;
+  margin-inline:auto!important;
+  padding:clamp(24px,3vw,42px) 0 48px!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  scroll-snap-type:none!important;
+  scroll-padding:0!important;
+  scroll-behavior:auto!important;
+  perspective:none!important;
+  touch-action:pan-y!important;
+}
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:none!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  aspect-ratio:4/5!important;
+  opacity:.91!important;
+  filter:saturate(.88) brightness(.9)!important;
+  transform:scale(.965)!important;
+  transform-origin:center center!important;
+  scroll-snap-align:none!important;
+  scroll-snap-stop:normal!important;
+  transition:filter .3s ease,opacity .3s ease,box-shadow .3s ease!important;
+  will-change:auto!important;
+}
+html[data-experience] #projectGrid .project-card:nth-child(3n+2),
+html[data-experience] #projectGrid .project-card.is-active:nth-child(3n+2) {
+  opacity:1!important;
+  filter:none!important;
+  transform:scale(1.025)!important;
+  z-index:2!important;
+  box-shadow:0 28px 72px rgba(0,0,0,.38),0 0 0 1px rgba(223,193,138,.16)!important;
+}
+html[data-experience] #projectGrid .project-card:hover {
+  opacity:1!important;
+  filter:none!important;
+  box-shadow:0 28px 72px rgba(0,0,0,.4),0 0 0 1px rgba(223,193,138,.22)!important;
+}
+html[data-experience] .project-carousel-shell,
+html[data-experience] .project-carousel-controls,
+html[data-experience] .project-carousel-arrow,
+html[data-experience] .project-carousel-position {
+  display:none!important;
+}
+@media(max-width:900px) {
+  html[data-experience] #projectGrid,
+  html[data-experience] #projectGrid.project-grid,
+  html[data-experience] #projectGrid.project-grid-static {
+    grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)!important;
+    gap:clamp(16px,2.4vw,26px)!important;
+  }
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor {
+    transform:scale(.98)!important;
+  }
+  html[data-experience] #projectGrid .project-card:nth-child(2n),
+  html[data-experience] #projectGrid .project-card.is-active:nth-child(2n) {
+    opacity:1!important;
+    filter:none!important;
+    transform:scale(1.015)!important;
+  }
+}
+@media(max-width:620px) {
+  html[data-experience] #projectGrid,
+  html[data-experience] #projectGrid.project-grid,
+  html[data-experience] #projectGrid.project-grid-static {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:22px!important;
+    padding:20px 0 34px!important;
+  }
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor,
+  html[data-experience] #projectGrid .project-card:nth-child(3n+2) {
+    width:100%!important;
+    max-width:none!important;
+    opacity:1!important;
+    filter:none!important;
+    transform:none!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.28)!important;
+  }
+}
