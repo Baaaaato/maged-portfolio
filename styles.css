@@ -5354,7 +5354,7 @@ html[data-experience] #projectGrid .project-card.is-neighbor{
   background:linear-gradient(145deg,rgba(29,36,39,.96),rgba(8,12,15,.98))!important;
   box-shadow:0 32px 90px rgba(0,0,0,.44),inset 0 1px rgba(255,255,255,.11)!important;
   transform:
-    translate3d(0,calc(var(--carousel-distance,0) * 3px),calc(var(--carousel-distance,0) * -78px))
+    translate3d(0,var(--carousel-y-offset,0px),var(--carousel-z-depth,0px))
     rotateY(calc(var(--carousel-direction,0) * -17deg))
     scale(var(--carousel-scale, .64))!important;
   transform-origin:center center!important;
