@@ -1360,8 +1360,9 @@ function renderProjects() {
         : distance === 2 ? .64
         : Math.max(.48, .64 - (distance - 2) * .075);
       const opacity = distance === 0 ? 1
-        : distance === 1 ? .78
-        : Math.max(.16, .62 - (distance - 2) * .13);
+        : distance === 1 ? .68
+        : distance === 2 ? .42
+        : Math.max(.10, .25 - (distance - 3) * .075);
       const blur = distance === 0 ? 0 : Math.min(4.5, .45 + distance * .82);
       const brightness = distance === 0 ? 1
         : Math.max(.42,  .88 - distance * .13);
