@@ -5447,3 +5447,20 @@ html[data-experience] .project-carousel-position{
   html[data-experience] #projectGrid .project-card.is-active,
   html[data-experience] #projectGrid .project-card.is-neighbor{transition:none!important}
 }
+
+
+/* RO'YA preview: blend the carousel into the site's original section background
+   and fade every neighboring project symmetrically by its distance from center. */
+html[data-experience] .project-carousel-shell{
+  background:transparent!important;
+}
+html[data-experience] .project-carousel-shell:before,
+html[data-experience] .project-carousel-shell:after{
+  display:none!important;
+}
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor{
+  opacity:var(--carousel-opacity,.18)!important;
+  transition:opacity .62s ease,transform .72s cubic-bezier(.2,.78,.18,1),filter .62s ease,box-shadow .62s ease!important;
+}
