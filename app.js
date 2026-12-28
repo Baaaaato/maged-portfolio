@@ -1289,7 +1289,6 @@ function renderProjects() {
   const displayConfig = websiteSettings?.site_content?.project_display || {};
   const displayView = ["coverflow","slider","filmstrip","grid"].includes(displayConfig.view) ? displayConfig.view : "coverflow";
   const displayEffect = ["cinematic","soft","flat"].includes(displayConfig.effect) ? displayConfig.effect : "cinematic";
-  const centerScale = Math.min(1.2,Math.max(1,Number(displayConfig.centerScale)||107))/100*100;
   const sideOpacity = Math.min(1,Math.max(.15,Number(displayConfig.sideOpacity)||66)/100);
   const carouselShell = grid.closest(".project-carousel-shell");
   if (carouselShell) carouselShell.dataset.projectView = displayView;
@@ -1298,8 +1297,6 @@ function renderProjects() {
 
   const originalCards = [...grid.querySelectorAll(".project-card")];
   if (displayView === "grid") {
-    const previousGrid = document.getElementById("projectPrev");
-    const nextGrid = document.getElementById("projectNext");
     const controlsGrid = grid.closest(".project-carousel-shell")?.querySelector(".project-carousel-controls");
     if (controlsGrid) controlsGrid.hidden = true;
     originalCards.forEach(card => {
