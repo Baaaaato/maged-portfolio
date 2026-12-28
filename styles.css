@@ -5259,7 +5259,7 @@ html[data-experience] #projectGrid .project-info{
   align-items:center!important;gap:4px 14px!important;padding:18px 22px 20px!important;
   background:linear-gradient(110deg,rgba(17,22,25,.94),rgba(8,11,14,.88))!important;
   border-top:1px solid rgba(255,255,255,.07)!important;
-  border-radius:0 0 inherit inherit!important;
+  border-radius:0 0 22px 22px!important;
 }
 html[data-experience] #projectGrid .project-info h3{
   grid-column:1/-1!important;font-size:clamp(1.12rem,1.7vw,1.55rem)!important;
