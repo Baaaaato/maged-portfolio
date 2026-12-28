@@ -1300,7 +1300,7 @@ function renderProjects() {
     grid.appendChild(firstClone);
   }
   const projectCards = [...grid.querySelectorAll(".project-card")];
-  projectCards.forEach(card => {
+  projectCards.forEach((card, index) => {
     const activate = () => {
       const centeredIndex = carouselIndex();
       if (index !== centeredIndex) {
@@ -1428,7 +1428,7 @@ function renderProjects() {
   let suppressClickUntil = 0;
   grid.addEventListener("pointerdown", event => {
     if (event.pointerType === "touch" || event.button !== 0) return;
-    if (event.target.closest("button, a, input, video, iframe")) return;
+    if (event.target.closest("button, a, input, iframe")) return;
     dragPointerId = event.pointerId;
     dragStartX = event.clientX;
     dragStartScroll = grid.scrollLeft;
