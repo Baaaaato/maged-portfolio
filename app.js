@@ -1354,18 +1354,22 @@ function renderProjects() {
         offset = wrappedOffset;
       }
       const distance = Math.abs(offset);
-      // Editorial coverflow depth: a strong hero card with a visible, receding gallery.
-      const scale = distance === 0 ? 1.045
-        : distance === 1 ? .79
-        : distance === 2 ? .64
-        : Math.max(.48, .64 - (distance - 2) * .075);
+      // Smoothly recede neighboring projects; distant cards fade completely.
+      const scale = distance === 0 ? 1.035
+        : distance === 1 ? .82
+        : distance === 2 ? .66
+        : distance === 3 ? .52
+        : distance === 4 ? .40
+        : Math.max(.28, .40 - (distance - 4) * .06);
       const opacity = distance === 0 ? 1
-        : distance === 1 ? .68
-        : distance === 2 ? .42
-        : Math.max(.10, .25 - (distance - 3) * .075);
-      const blur = distance === 0 ? 0 : Math.min(4.5, .45 + distance * .82);
+        : distance === 1 ? .66
+        : distance === 2 ? .34
+        : distance === 3 ? .13
+        : distance === 4 ? .025
+        : 0;
+      const blur = distance === 0 ? 0 : Math.min(2.4, distance * .48);
       const brightness = distance === 0 ? 1
-        : Math.max(.42,  .88 - distance * .13);
+        : Math.max(.55, .92 - distance * .09);
       card.classList.toggle("is-active", distance === 0);
       card.classList.toggle("is-neighbor", distance === 1);
       card.dataset.distance = String(distance);
