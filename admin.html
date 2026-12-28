@@ -367,6 +367,39 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382b1833,t
           <div class="experience-sample"><span>04 / SIGNATURE</span><strong>Creative<br>by nature.</strong><i></i></div>
         </div>
       </section>
+      <section class="site-editor-card project-display-settings">
+        <h2>Projects gallery & slideshow</h2>
+        <p class="hint">Choose how projects appear to visitors. Switch layouts and slideshow motion without changing project content.</p>
+        <div class="site-editor-fields">
+          <label>Projects display layout
+            <select id="projectViewMode">
+              <option value="coverflow">Cinematic coverflow — center focus</option>
+              <option value="slider">Large single-slide carousel</option>
+              <option value="filmstrip">Horizontal filmstrip — equal cards</option>
+              <option value="grid">Responsive project grid</option>
+            </select>
+          </label>
+          <label>Slideshow visual effect
+            <select id="projectMotionStyle">
+              <option value="cinematic">Cinematic depth — fade, blur and perspective</option>
+              <option value="soft">Soft focus — gentle scale and fade</option>
+              <option value="flat">Clean — no depth or blur</option>
+            </select>
+          </label>
+          <label>Center project emphasis <output id="projectCenterScaleValue">107%</output>
+            <input id="projectCenterScale" type="range" min="100" max="120" step="1" value="107">
+          </label>
+          <label>Side project visibility <output id="projectSideOpacityValue">66%</output>
+            <input id="projectSideOpacity" type="range" min="15" max="100" step="1" value="66">
+          </label>
+        </div>
+        <div class="project-display-preview" id="projectDisplayPreview" data-view="coverflow" data-effect="cinematic" aria-label="Project layout preview">
+          <div class="project-preview-card side"></div><div class="project-preview-card center"></div><div class="project-preview-card side"></div>
+        </div>
+        <p class="hint">Preview changes here first. Save this setting to update the public gallery; the site will keep all current projects and media.</p>
+        <div class="admin-actions"><button class="admin-button" type="button" id="saveProjectDisplayButton">Save gallery display</button></div>
+        <p class="status" id="projectDisplayStatus" role="status"></p>
+      </section>
       <section class="site-editor-card">
         <h2>Layout appearance</h2>
         <div class="site-editor-fields">

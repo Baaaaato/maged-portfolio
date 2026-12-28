@@ -701,6 +701,12 @@ async function loadWebsiteSettings() {
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
   renderCatalogManager(content.marketing_catalog || {});
+  const projectDisplay = content.project_display || {};
+  if ($("projectViewMode")) $("projectViewMode").value = ["coverflow","slider","filmstrip","grid"].includes(projectDisplay.view) ? projectDisplay.view : "coverflow";
+  if ($("projectMotionStyle")) $("projectMotionStyle").value = ["cinematic","soft","flat"].includes(projectDisplay.effect) ? projectDisplay.effect : "cinematic";
+  if ($("projectCenterScale")) $("projectCenterScale").value = Math.min(120,Math.max(100,Number(projectDisplay.centerScale)||107));
+  if ($("projectSideOpacity")) $("projectSideOpacity").value = Math.min(100,Math.max(15,Number(projectDisplay.sideOpacity)||66));
+  updateProjectDisplayPreview();
   renderCustomTextFields(data.site_content || {});
   renderCompanyIdentityFields(content.company || {});
   renderIdentitySettings(content);
@@ -1102,6 +1108,32 @@ $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 function readBackgroundSettings(){return {type:$("backgroundType").value,layout:$("backgroundLayout").value==="framed"?"framed":"fullscreen",url:backgroundDraftUrl || $("backgroundUrl").value.trim(),overlay:Number($("backgroundOverlay").value)||0,blur:Number($("backgroundBlur").value)||0};}
 function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";host.dataset.layout=bg.layout==="framed"?"framed":"fullscreen";const url=bg.url||"";const darkness=Math.min(90,Math.max(0,Number(bg.overlay??$("backgroundOverlay")?.value??55)))/100;const blur=Math.min(24,Math.max(0,Number(bg.blur??$("backgroundBlur")?.value??0)));if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}media.style.filter="blur("+blur+"px)";host.prepend(media);const overlay=document.createElement("div");overlay.className="background-preview-overlay";overlay.style.background="rgba(0,0,0,"+darkness+")";host.appendChild(overlay);}
 const refreshHeroBackgroundPreview=()=>previewBackground({type:$("backgroundType").value,layout:$("backgroundLayout").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value,blur:$("backgroundBlur").value});
+function updateProjectDisplayPreview(){
+  const view=$("projectViewMode")?.value||"coverflow",effect=$("projectMotionStyle")?.value||"cinematic";
+  const preview=$("projectDisplayPreview");
+  if(preview){preview.dataset.view=view;preview.dataset.effect=effect;preview.style.setProperty("--preview-center-scale",(Number($("projectCenterScale")?.value||107)/100));preview.style.setProperty("--preview-side-opacity",String(Number($("projectSideOpacity")?.value||66)/100));}
+  if($("projectCenterScaleValue"))$("projectCenterScaleValue").textContent=($("projectCenterScale")?.value||107)+"%";
+  if($("projectSideOpacityValue"))$("projectSideOpacityValue").textContent=($("projectSideOpacity")?.value||66)+"%";
+}
+["projectViewMode","projectMotionStyle","projectCenterScale","projectSideOpacity"].forEach(id=>{ $(id)?.addEventListener("input",updateProjectDisplayPreview); $(id)?.addEventListener("change",updateProjectDisplayPreview); });
+$("saveProjectDisplayButton")?.addEventListener("click",async()=>{
+  const button=$("saveProjectDisplayButton");button.disabled=true;
+  try{
+    const {data,error}=await supabase.from("site_settings").select("site_content").eq("id",1).maybeSingle();if(error)throw error;
+    const current=data?.site_content||{};
+    const project_display={
+      view:["coverflow","slider","filmstrip","grid"].includes($("projectViewMode").value)?$("projectViewMode").value:"coverflow",
+      effect:["cinematic","soft","flat"].includes($("projectMotionStyle").value)?$("projectMotionStyle").value:"cinematic",
+      centerScale:Math.min(120,Math.max(100,Number($("projectCenterScale").value)||107)),
+      sideOpacity:Math.min(100,Math.max(15,Number($("projectSideOpacity").value)||66))
+    };
+    const next={...current,project_display};
+    const {error:saveError}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(saveError)throw saveError;
+    settingsData={...(settingsData||{}),site_content:next};
+    status("projectDisplayStatus","Gallery display settings saved. Refresh the public website to see the change.");
+  }catch(error){status("projectDisplayStatus",error.message||"Could not save gallery display settings.",true);}
+  finally{button.disabled=false;}
+});
 $("backgroundUrl")?.addEventListener("input",refreshHeroBackgroundPreview);
 $("backgroundType")?.addEventListener("change",refreshHeroBackgroundPreview);
 $("backgroundLayout")?.addEventListener("change",refreshHeroBackgroundPreview);
@@ -1493,6 +1525,22 @@ function setAdminLanguage(lang) {
   if (wrap) wrap.dir = adminLanguage === "ar" ? "rtl" : "ltr";
   const t = adminI18n[adminLanguage];
   const adminTextAr = {
+    "Projects gallery & slideshow":"معرض المشاريع وعرض الشرائح",
+    "Choose how projects appear to visitors. Switch layouts and slideshow motion without changing project content.":"اختَر كيف تظهر المشاريع للزوار، وغيّر شكل المعرض وحركة الشرائح دون تغيير محتوى المشاريع.",
+    "Projects display layout":"طريقة عرض المشاريع",
+    "Cinematic coverflow — center focus":"عرض سينمائي — تركيز على الوسط",
+    "Large single-slide carousel":"سلايدر بشريحة كبيرة",
+    "Horizontal filmstrip — equal cards":"شريط أفقي — بطاقات متساوية",
+    "Responsive project grid":"شبكة مشاريع متجاوبة",
+    "Slideshow visual effect":"تأثير حركة السلايدر",
+    "Cinematic depth — fade, blur and perspective":"عمق سينمائي — شفافية وضبابية ومنظور",
+    "Soft focus — gentle scale and fade":"تركيز ناعم — تكبير وشفافية خفيفة",
+    "Clean — no depth or blur":"بسيط — دون عمق أو ضبابية",
+    "Center project emphasis":"درجة إبراز المشروع الأوسط",
+    "Side project visibility":"وضوح المشاريع الجانبية",
+    "Preview changes here first. Save this setting to update the public gallery; the site will keep all current projects and media.":"شاهد المعاينة هنا أولاً. احفظ الإعداد لتحديث المعرض العام مع الحفاظ على كل المشاريع والوسائط الحالية.",
+    "Save gallery display":"حفظ طريقة عرض المعرض",
+    "Gallery display settings saved. Refresh the public website to see the change.":"تم حفظ إعدادات عرض المعرض. حدّث الموقع العام لمشاهدة التغيير.",
     "WORKSPACE":"مساحة العمل","ACCOUNT":"الحساب","Website content":"محتوى الموقع","Projects":"المشاريع","Collaborations":"التعاونات","Team members":"أعضاء الفريق","Client reviews":"آراء العملاء","Background & design":"الخلفية والتصميم","Clients":"إدارة العملاء","CRM — Client management":"إدارة العملاء والمبيعات","Website project requests":"طلبات المشاريع من الموقع","Requests submitted by clients from their MAGED profile. Update a status here and it will appear in the client's account.":"الطلبات التي يرسلها العملاء من ملفاتهم الشخصية. حدّث الحالة هنا وستظهر مباشرة في حساب العميل.","Refresh requests":"تحديث الطلبات","All requests":"كل الطلبات","Awaiting review":"بانتظار المراجعة","In progress":"قيد التنفيذ","Request status":"حالة الطلب","Loading project requests…":"جارٍ تحميل طلبات المشاريع…","No project requests have been submitted yet.":"لا توجد طلبات مشاريع حتى الآن.","Project request":"طلب مشروع","saved requests.":"طلبات محفوظة.","Saving…":"جارٍ الحفظ…","Status updated":"تم تحديث الحالة","SALES PIPELINE & RELATIONSHIPS":"مسار المبيعات وعلاقات العملاء","Track every enquiry from first contact to a signed deal. Private to authorized administrators.":"تابع كل استفسار من أول تواصل حتى إتمام التعاقد. البيانات خاصة بالإدارة فقط.","Refresh CRM":"تحديث نظام العملاء","Add a new enquiry":"إضافة استفسار جديد","Client name *":"اسم العميل *","Email":"البريد الإلكتروني","Phone / WhatsApp":"الهاتف / واتساب","Company":"الشركة","Service required":"الخدمة المطلوبة","Lead source":"مصدر العميل","Pipeline stage":"مرحلة العميل","Expected deal value (AED)":"قيمة الصفقة المتوقعة (درهم)","Next follow-up date":"موعد المتابعة القادم","Notes / conversation summary":"ملاحظات / ملخص المحادثة","Client explicitly agreed to receive marketing messages":"وافق العميل صراحةً على استلام رسائل تسويقية","Save client enquiry":"حفظ استفسار العميل","Clear form":"مسح الحقول","Sales pipeline":"مسار المبيعات","Search name, phone, email or company":"ابحث بالاسم أو الهاتف أو البريد أو الشركة","Registered website accounts":"حسابات الموقع المسجلة","These are visitor accounts, separate from enquiries entered into the sales pipeline.":"هذه حسابات الزوار المسجلة، وهي منفصلة عن الاستفسارات التي تضيفها في مسار المبيعات.","Marketing insights":"ذكاء التسويق","Media library":"مكتبة الوسائط","Account management":"إدارة الحساب","Security & profile":"الأمان والملف الشخصي","Manage the administrator account used to access the MAGED dashboard.":"إدارة حساب المسؤول المستخدم للدخول إلى لوحة MAGED.","SIGNED-IN ACCOUNT":"الحساب المسجل","Loading account…":"جارٍ تحميل الحساب…","Change password":"تغيير كلمة المرور","Choose a strong password with at least 8 characters. You will remain signed in after changing it.":"اختر كلمة مرور قوية من 8 أحرف على الأقل. ستظل مسجل الدخول بعد تغييرها.","Current password":"كلمة المرور الحالية","Enter your current password":"أدخل كلمة المرور الحالية","New password":"كلمة المرور الجديدة","Confirm new password":"تأكيد كلمة المرور الجديدة","Repeat new password":"أعد كتابة كلمة المرور الجديدة","Update password":"تحديث كلمة المرور","Password recovery by email":"استعادة كلمة المرور عبر البريد","Send a secure password reset link to the signed-in administrator email above.":"أرسل رابطاً آمناً لإعادة تعيين كلمة المرور إلى بريد المسؤول الموضح أعلاه.","Send password reset link":"إرسال رابط إعادة تعيين كلمة المرور","Sign out":"تسجيل الخروج",
     "WEBSITE CUSTOMIZATION":"تخصيص الموقع","Website Settings":"إعدادات الموقع","Edit your website text in Arabic and English, and update your logo.":"عدّل نصوص الموقع بالعربية والإنجليزية وحدّث الشعار.","Website Identity":"هوية الموقع","Website name":"اسم الموقع","Website Logo":"شعار الموقع","Upload logo":"رفع الشعار","Logo prominence — header and main display":"حجم الشعار في الترويسة والعرض الرئيسي","Other Website Texts — Editable in Both Languages":"نصوص الموقع الأخرى — قابلة للتعديل باللغتين","Change navigation, buttons, labels, categories and other interface text. Leave a field empty to use its default text.":"عدّل القوائم والأزرار والتسميات والتصنيفات. اترك الحقل فارغاً لاستخدام النص الافتراضي.",
     "Social media — منصات التواصل":"منصات التواصل الاجتماعي","Add, edit, reorder or hide social profiles. Use full https:// links and choose the icon for each platform.":"أضف حسابات التواصل أو عدّلها أو رتّبها أو أخفها. استخدم روابط كاملة واختر أيقونة كل منصة.","+ Add social link":"+ إضافة حساب تواصل","Hero Section — Main Header":"القسم الرئيسي","Main title (English)":"العنوان الرئيسي (إنجليزي)","العنوان الرئيسي (عربي)":"العنوان الرئيسي (عربي)","Main description (English)":"الوصف الرئيسي (إنجليزي)","الوصف الرئيسي (عربي)":"الوصف الرئيسي (عربي)","About Section — من أنا":"قسم من أنا","About title (English)":"عنوان من أنا (إنجليزي)","عنوان من أنا (عربي)":"عنوان من أنا (عربي)","About text (English)":"نبذة (إنجليزي)","نبذة عني (عربي)":"نبذة عني (عربي)","Work Section — أعمالي":"قسم الأعمال","Work title (English)":"عنوان الأعمال (إنجليزي)","عنوان أعمالي (عربي)":"عنوان الأعمال (عربي)","Work description (English)":"وصف الأعمال (إنجليزي)","وصف الأعمال (عربي)":"وصف الأعمال (عربي)","Contact Section — التواصل":"قسم التواصل","Contact title (English)":"عنوان التواصل (إنجليزي)","عنوان التواصل (عربي)":"عنوان التواصل (عربي)","Contact description (English)":"وصف التواصل (إنجليزي)","وصف التواصل (عربي)":"وصف التواصل (عربي)","Save Website Settings":"حفظ إعدادات الموقع",

@@ -1286,7 +1286,32 @@ function renderProjects() {
     `;
   }).join("");
 
+  const displayConfig = websiteSettings?.site_content?.project_display || {};
+  const displayView = ["coverflow","slider","filmstrip","grid"].includes(displayConfig.view) ? displayConfig.view : "coverflow";
+  const displayEffect = ["cinematic","soft","flat"].includes(displayConfig.effect) ? displayConfig.effect : "cinematic";
+  const sideOpacity = Math.min(1,Math.max(.15,Number(displayConfig.sideOpacity)||66)/100);
+  const carouselShell = grid.closest(".project-carousel-shell");
+  if (carouselShell) carouselShell.dataset.projectView = displayView;
+  grid.dataset.projectView = displayView;
+  grid.dataset.projectEffect = displayEffect;
+
   const originalCards = [...grid.querySelectorAll(".project-card")];
+  if (displayView === "grid") {
+    const controlsGrid = grid.closest(".project-carousel-shell")?.querySelector(".project-carousel-controls");
+    if (controlsGrid) controlsGrid.hidden = true;
+    originalCards.forEach(card => {
+      const activate = () => openProject(card.dataset.id);
+      card.addEventListener("click", activate);
+      card.addEventListener("keydown", event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();} });
+      card.style.removeProperty("--carousel-opacity");
+      card.style.removeProperty("--carousel-scale");
+      card.style.removeProperty("--carousel-blur");
+      card.style.removeProperty("--carousel-brightness");
+    });
+    return;
+  }
+  const controlsVisible = grid.closest(".project-carousel-shell")?.querySelector(".project-carousel-controls");
+  if (controlsVisible) controlsVisible.hidden = false;
   if (originalCards.length > 1) {
     const firstClone = originalCards[0].cloneNode(true);
     const lastClone = originalCards[originalCards.length - 1].cloneNode(true);
@@ -1356,27 +1381,31 @@ function renderProjects() {
       const distance = Math.abs(offset);
       // Smoothly recede neighboring projects; distant cards fade completely.
       // Keep every side project at one consistent size; only the centered project grows.
-      const scale = distance === 0 ? 1.07 : 1;
-      const opacity = distance === 0 ? 1
-        : distance === 1 ? .66
-        : distance === 2 ? .34
-        : distance === 3 ? .13
-        : distance === 4 ? .025
-        : 0;
-      const blur = distance === 0 ? 0 : Math.min(2.4, distance * .48);
-      const brightness = distance === 0 ? 1
-        : Math.max(.55, .92 - distance * .09);
+      const scale = displayView === "filmstrip" ? 1
+        : distance === 0 ? Math.min(1.2,Math.max(1,Number(displayConfig.centerScale)||107)/100)
+        : displayEffect === "cinematic" ? 1
+        : 1;
+      const opacity = displayView === "filmstrip" ? 1
+        : distance === 0 ? 1
+        : displayEffect === "flat" ? (distance === 1 ? 1 : distance === 2 ? .85 : .65)
+        : displayEffect === "soft" ? (distance === 1 ? sideOpacity : Math.max(.2,sideOpacity-(distance-1)*.18))
+        : (distance === 1 ? sideOpacity : distance === 2 ? sideOpacity*.52 : distance === 3 ? sideOpacity*.2 : distance === 4 ? .025 : 0);
+      const blur = displayView === "filmstrip" || displayEffect === "flat" ? 0
+        : displayEffect === "soft" ? Math.min(1.1,distance*.2)
+        : distance === 0 ? 0 : Math.min(2.4,distance*.48);
+      const brightness = displayView === "filmstrip" || displayEffect === "flat" ? 1
+        : distance === 0 ? 1 : Math.max(.55,.92-distance*.09);
       card.classList.toggle("is-active", distance === 0);
       card.classList.toggle("is-neighbor", distance === 1);
       card.dataset.distance = String(distance);
       card.style.setProperty("--carousel-distance", String(distance));
-      card.style.setProperty("--carousel-direction", String(Math.sign(offset)));
+      card.style.setProperty("--carousel-direction", displayView === "filmstrip" || displayEffect === "flat" ? "0" : String(Math.sign(offset)));
       card.style.setProperty("--carousel-scale", String(scale));
       card.style.setProperty("--carousel-opacity", String(opacity));
       card.style.setProperty("--carousel-blur", blur + "px");
       card.style.setProperty("--carousel-brightness", String(brightness));
-      card.style.setProperty("--carousel-z-depth", distance === 0 ? "80px" : (-distance * 78) + "px");
-      card.style.setProperty("--carousel-y-offset", distance === 0 ? "-10px" : (distance * 3) + "px");
+      card.style.setProperty("--carousel-z-depth", displayView === "filmstrip" || displayEffect === "flat" ? "0px" : (distance === 0 ? "80px" : (-distance * 78) + "px"));
+      card.style.setProperty("--carousel-y-offset", displayView === "filmstrip" || displayEffect === "flat" ? "0px" : (distance === 0 ? "-10px" : (distance * 3) + "px"));
       card.setAttribute("aria-current", distance === 0 ? "true" : "false");
     });
     const shown = logicalIndex(activeIndex) + 1;
