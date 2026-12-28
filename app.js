@@ -1347,10 +1347,17 @@ function renderProjects() {
         offset = wrappedOffset;
       }
       const distance = Math.abs(offset);
-      const scale = Math.max(.58, 1.045 - distance * .13);
-      const opacity = Math.max(.12, 1 - distance * .22);
-      const blur = Math.min(5, distance * 1.05);
-      const brightness = Math.max(.42, 1 - distance * .14);
+      // Editorial coverflow depth: a strong hero card with a visible, receding gallery.
+      const scale = distance === 0 ? 1.045
+        : distance === 1 ? .79
+        : distance === 2 ? .64
+        : Math.max(.48, .64 - (distance - 2) * .075);
+      const opacity = distance === 0 ? 1
+        : distance === 1 ? .78
+        : Math.max(.16, .62 - (distance - 2) * .13);
+      const blur = distance === 0 ? 0 : Math.min(4.5, .45 + distance * .82);
+      const brightness = distance === 0 ? 1
+        : Math.max(.42,  .88 - distance * .13);
       card.classList.toggle("is-active", distance === 0);
       card.classList.toggle("is-neighbor", distance === 1);
       card.dataset.distance = String(distance);
