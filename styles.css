@@ -5447,3 +5447,32 @@ html[data-experience] .project-carousel-position{
   html[data-experience] #projectGrid .project-card.is-active,
   html[data-experience] #projectGrid .project-card.is-neighbor{transition:none!important}
 }
+
+
+/* RO'YA hero motion controls */
+html[data-hero-motion="paused"] .hero-camera-scene,
+html[data-hero-motion="paused"] .hero-camera-scene *,
+html[data-hero-motion="paused"] .hero-camera-scene::before,
+html[data-hero-motion="paused"] .hero-camera-scene::after,
+html[data-hero-motion="paused"] .hero-showcase::before,
+html[data-hero-motion="paused"] .hero-showcase::after,
+html[data-hero-motion="paused"] .hero::before,
+html[data-hero-motion="paused"] .hero-background-media {
+  animation-play-state: paused !important;
+}
+html[data-hero-motion-speed="slow"] .hero-camera-scene *,
+html[data-hero-motion-speed="slow"] .hero-camera-scene::before,
+html[data-hero-motion-speed="slow"] .hero-camera-scene::after,
+html[data-hero-motion-speed="slow"] .hero-showcase::before,
+html[data-hero-motion-speed="slow"] .hero-showcase::after {
+  animation-duration: 1.5 !important;
+  animation-duration: calc(var(--hero-motion-base-duration, 8s) * 1.5) !important;
+}
+html[data-hero-motion-speed="fast"] .hero-camera-scene *,
+html[data-hero-motion-speed="fast"] .hero-camera-scene::before,
+html[data-hero-motion-speed="fast"] .hero-camera-scene::after,
+html[data-hero-motion-speed="fast"] .hero-showcase::before,
+html[data-hero-motion-speed="fast"] .hero-showcase::after {
+  animation-duration: .7 !important;
+  animation-duration: calc(var(--hero-motion-base-duration, 8s) * .7) !important;
+}
