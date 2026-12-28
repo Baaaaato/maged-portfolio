@@ -1367,6 +1367,8 @@ function renderProjects() {
       card.style.setProperty("--carousel-opacity", String(opacity));
       card.style.setProperty("--carousel-blur", blur + "px");
       card.style.setProperty("--carousel-brightness", String(brightness));
+      card.style.setProperty("--carousel-z-depth", distance === 0 ? "80px" : (-distance * 78) + "px");
+      card.style.setProperty("--carousel-y-offset", distance === 0 ? "-10px" : (distance * 3) + "px");
       card.setAttribute("aria-current", distance === 0 ? "true" : "false");
     });
     const shown = logicalIndex(activeIndex) + 1;
