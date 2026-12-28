@@ -5464,3 +5464,36 @@ html[data-experience] #projectGrid .project-card.is-neighbor{
   opacity:var(--carousel-opacity,.18)!important;
   transition:opacity .62s ease,transform .72s cubic-bezier(.2,.78,.18,1),filter .62s ease,box-shadow .62s ease!important;
 }
+
+
+/* RO'YA carousel refinement: reveal more neighboring projects without clipping
+   the carousel shell, and keep the selected project fully in view. */
+html[data-experience] .project-carousel-shell{
+  overflow:visible!important;
+}
+html[data-experience] #projectGrid,
+html[data-experience] #projectGrid.project-grid{
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  padding-inline:clamp(5vw,calc((100vw - 500px)/2),22vw)!important;
+  scroll-padding-inline:50%!important;
+}
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor{
+  flex-basis:clamp(260px,32vw,500px)!important;
+  width:clamp(260px,32vw,500px)!important;
+  animation:none!important;
+}
+@media(max-width:700px){
+  html[data-experience] #projectGrid,
+  html[data-experience] #projectGrid.project-grid{
+    padding-inline:9vw!important;
+  }
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor{
+    flex-basis:78vw!important;
+    width:78vw!important;
+  }
+}
