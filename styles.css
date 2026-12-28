@@ -5133,3 +5133,11 @@ html[data-experience] #projectGrid .project-card:not(.is-active):not(.is-neighbo
     transform:scale(var(--carousel-scale,.82))!important;
   }
 }
+
+@media(prefers-reduced-motion:reduce) {
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor {
+    transition:none!important;
+  }
+}
