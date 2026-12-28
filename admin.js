@@ -688,6 +688,12 @@ async function loadWebsiteSettings() {
   settingsData = data;
   $("siteName").value = !data.site_name || data.site_name.toUpperCase() === "MAGED" ? "RO’YA" : data.site_name;
   const content = data.site_content || {};
+  const heroMotion = content.hero_motion || {};
+  $("heroCameraMotionEnabled").checked = heroMotion.camera_enabled !== false;
+  $("heroCameraMotionSpeed").value = ["slow","normal","fast"].includes(heroMotion.camera_speed) ? heroMotion.camera_speed : "normal";
+  $("heroFeaturedMode").value = heroMotion.featured_mode === "auto" ? "auto" : "manual";
+  $("heroFeaturedInterval").value = ["4","6.2","8","10","12","15"].includes(String(heroMotion.featured_interval)) ? String(heroMotion.featured_interval) : "6.2";
+  $("heroFeaturedPauseHover").checked = heroMotion.pause_on_hover !== false;
   $("backgroundType").value = content.background?.type || "none";
   $("backgroundLayout").value = content.background?.layout === "framed" ? "framed" : "fullscreen";
   $("backgroundUrl").value = content.background?.url || "";
@@ -1125,6 +1131,28 @@ $("saveBrandButton")?.addEventListener("click", async () => {
     status("brandStatus","Brand colors saved successfully.");
   } catch (error) { status("brandStatus",error.message || "Could not save brand colors.",true); }
   finally { button.disabled = false; }
+});
+$("saveHeroMotionButton")?.addEventListener("click", async () => {
+  const button = $("saveHeroMotionButton");
+  button.disabled = true;
+  try {
+    const motion = {
+      camera_enabled: $("heroCameraMotionEnabled").checked,
+      camera_speed: $("heroCameraMotionSpeed").value,
+      featured_mode: $("heroFeaturedMode").value === "auto" ? "auto" : "manual",
+      featured_interval: Number($("heroFeaturedInterval").value) || 6.2,
+      pause_on_hover: $("heroFeaturedPauseHover").checked
+    };
+    const next = { ...(settingsData?.site_content || {}), hero_motion: motion };
+    const { error } = await supabase.from("site_settings").upsert({ id: 1, site_content: next }, { onConflict: "id" });
+    if (error) throw error;
+    settingsData = { ...(settingsData || {}), site_content: next };
+    status("heroMotionStatus", "Motion settings saved successfully.");
+  } catch (error) {
+    status("heroMotionStatus", error.message || "Could not save motion settings.", true);
+  } finally {
+    button.disabled = false;
+  }
 });
 $("backgroundForm")?.addEventListener("submit",async e=>{e.preventDefault();try{let url=$("backgroundUrl").value.trim();const f=$("backgroundFile").files[0];if(f){url=await uploadFile(f,"backgroundProgress","backgroundStatus");$("backgroundUrl").value=url;}const bg={type:$("backgroundType").value,layout:$("backgroundLayout").value==="framed"?"framed":"fullscreen",url,overlay:Number($("backgroundOverlay").value)||0,blur:Number($("backgroundBlur").value)||0};const next={...(settingsData?.site_content||{}),...readCustomTextFields(),background:bg,partners,brand:{...(settingsData?.site_content?.brand||{}),...readThemeSettings(),colors:readBrandColors(),logoScale:Number($("logoScale")?.value)||150}};const {error}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(error)throw error;settingsData={...(settingsData||{}),site_content:next};backgroundDraftUrl=url;status("backgroundStatus","Background settings saved.");}catch(err){status("backgroundStatus",err.message,true);}});
 $("backgroundReset")?.addEventListener("click",async()=>{ $("backgroundType").value="none";$("backgroundUrl").value="";$("backgroundFile").value="";backgroundDraftUrl="";previewBackground({});$("backgroundForm").requestSubmit();});

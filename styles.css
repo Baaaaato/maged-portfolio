@@ -5447,3 +5447,37 @@ html[data-experience] .project-carousel-position{
   html[data-experience] #projectGrid .project-card.is-active,
   html[data-experience] #projectGrid .project-card.is-neighbor{transition:none!important}
 }
+
+
+/* RO'YA hero motion controls */
+html[data-hero-motion="paused"] .hero,
+html[data-hero-motion="paused"] .hero::before,
+html[data-hero-motion="paused"] .hero-camera-scene,
+html[data-hero-motion="paused"] .hero-camera-scene *,
+html[data-hero-motion="paused"] .hero-camera-scene::before,
+html[data-hero-motion="paused"] .hero-camera-scene::after,
+html[data-hero-motion="paused"] .hero-showcase::before,
+html[data-hero-motion="paused"] .hero-showcase::after,
+html[data-hero-motion="paused"] .hero-background-media {
+  animation-play-state: paused !important;
+}
+html[data-hero-motion-speed="slow"] .cinema-camera { animation-duration: 13.5s !important; }
+html[data-hero-motion-speed="slow"] .camera-rig { animation-duration: 10.5s !important; }
+html[data-hero-motion-speed="slow"] .camera-lens-ring { animation-duration: 15s !important; }
+html[data-hero-motion-speed="slow"] .camera-light-sweep { animation-duration: 9.75s !important; }
+html[data-hero-motion-speed="slow"] .hero-camera-scene::before { animation-duration: 27s !important; }
+html[data-hero-motion-speed="slow"] .camera-hud-top i { animation-duration: 1.8s !important; }
+html[data-hero-motion-speed="slow"] .camera-focus-reticle { animation-duration: 3s !important; }
+html[data-hero-motion-speed="slow"] .hero-showcase::before { animation-duration: 45s !important; }
+html[data-hero-motion-speed="slow"] .hero-showcase::after { animation-duration: 57s !important; }
+html[data-hero-motion-speed="slow"] .hero-background-media { animation-duration: 42s !important; }
+html[data-hero-motion-speed="fast"] .cinema-camera { animation-duration: 6.3s !important; }
+html[data-hero-motion-speed="fast"] .camera-rig { animation-duration: 4.9s !important; }
+html[data-hero-motion-speed="fast"] .camera-lens-ring { animation-duration: 7s !important; }
+html[data-hero-motion-speed="fast"] .camera-light-sweep { animation-duration: 4.55s !important; }
+html[data-hero-motion-speed="fast"] .hero-camera-scene::before { animation-duration: 12.6s !important; }
+html[data-hero-motion-speed="fast"] .camera-hud-top i { animation-duration: .84s !important; }
+html[data-hero-motion-speed="fast"] .camera-focus-reticle { animation-duration: 1.4s !important; }
+html[data-hero-motion-speed="fast"] .hero-showcase::before { animation-duration: 21s !important; }
+html[data-hero-motion-speed="fast"] .hero-showcase::after { animation-duration: 26.6s !important; }
+html[data-hero-motion-speed="fast"] .hero-background-media { animation-duration: 19.6s !important; }

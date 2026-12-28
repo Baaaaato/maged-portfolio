@@ -576,6 +576,8 @@ async function loadWebsiteSettings() {
   if (data) {
     websiteSettings = data;
     applyLanguage();
+    applyHeroMotionSettings();
+    startFeaturedRotation();
   }
 }
 
@@ -2052,9 +2054,9 @@ const featuredPrev = document.getElementById("featuredPrev");
 const featuredNext = document.getElementById("featuredNext");
 featuredPrev?.addEventListener("click", () => { updateFeaturedProject(-1); startFeaturedRotation(); });
 featuredNext?.addEventListener("click", () => { updateFeaturedProject(1); startFeaturedRotation(); });
-featuredHost?.addEventListener("mouseenter", () => { if (featuredTimer) window.clearInterval(featuredTimer); });
+featuredHost?.addEventListener("mouseenter", () => { if (getHeroMotionSettings().pauseOnHover) stopFeaturedRotation(); });
 featuredHost?.addEventListener("mouseleave", startFeaturedRotation);
-featuredHost?.addEventListener("focusin", () => { if (featuredTimer) window.clearInterval(featuredTimer); });
+featuredHost?.addEventListener("focusin", () => { if (getHeroMotionSettings().pauseOnHover) stopFeaturedRotation(); });
 featuredHost?.addEventListener("focusout", startFeaturedRotation);
 
 /* =========================
@@ -2206,12 +2208,37 @@ function updateFeaturedProject(step = 0) {
   if (counter) counter.textContent = String(featuredIndex + 1).padStart(2,"0") + " / " + String(projects.length).padStart(2,"0");
 }
 
-function startFeaturedRotation() {
+function getHeroMotionSettings() {
+  const saved = websiteSettings?.site_content?.hero_motion || {};
+  return {
+    cameraEnabled: saved.camera_enabled !== false,
+    cameraSpeed: ["slow","normal","fast"].includes(saved.camera_speed) ? saved.camera_speed : "normal",
+    featuredMode: saved.featured_mode === "auto" ? "auto" : "manual",
+    featuredInterval: [4,6.2,8,10,12,15].includes(Number(saved.featured_interval)) ? Number(saved.featured_interval) : 6.2,
+    pauseOnHover: saved.pause_on_hover !== false
+  };
+}
+
+function applyHeroMotionSettings() {
+  const settings = getHeroMotionSettings();
+  const root = document.documentElement;
+  root.dataset.heroMotion = settings.cameraEnabled ? "running" : "paused";
+  root.dataset.heroMotionSpeed = settings.cameraSpeed;
+}
+
+function stopFeaturedRotation() {
   if (featuredTimer) window.clearInterval(featuredTimer);
+  featuredTimer = null;
+}
+
+function startFeaturedRotation() {
+  stopFeaturedRotation();
+  const settings = getHeroMotionSettings();
+  if (settings.featuredMode !== "auto") return;
   if (document.documentElement.dataset.theme === "neon-glass") return;
   const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
   if (projects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  featuredTimer = window.setInterval(() => updateFeaturedProject(1), 6200);
+  featuredTimer = window.setInterval(() => updateFeaturedProject(1), settings.featuredInterval * 1000);
 }
 
 function initVisitorExperience() {
