@@ -5497,3 +5497,56 @@ html[data-experience] #projectGrid .project-card.is-neighbor{
     width:78vw!important;
   }
 }
+
+
+/* RO'YA coverflow: final media-fit and distance-fade correction.
+   Artwork keeps its native aspect ratio; only the surrounding card recedes. */
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor {
+  opacity:var(--carousel-opacity,0)!important;
+  filter:blur(var(--carousel-blur,0px)) brightness(var(--carousel-brightness,1)) saturate(.92)!important;
+  transform:
+    translate3d(0,var(--carousel-y-offset,0px),var(--carousel-z-depth,0px))
+    rotateY(calc(var(--carousel-direction,0) * -9deg))
+    scale(var(--carousel-scale,.28))!important;
+  transform-origin:center center!important;
+  transition:transform .78s cubic-bezier(.2,.78,.18,1),opacity .62s ease,filter .62s ease!important;
+}
+html[data-experience] #projectGrid .project-thumb {
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  background:#080b0d!important;
+}
+html[data-experience] #projectGrid .project-thumb>img,
+html[data-experience] #projectGrid .project-thumb>video,
+html[data-experience] #projectGrid .project-thumb>iframe {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:clamp(8px,1vw,14px)!important;
+  transform:none!important;
+}
+html[data-experience] #projectGrid .project-card[data-distance="5"],
+html[data-experience] #projectGrid .project-card[data-distance="6"],
+html[data-experience] #projectGrid .project-card[data-distance="7"],
+html[data-experience] #projectGrid .project-card[data-distance="8"],
+html[data-experience] #projectGrid .project-card[data-distance="9"],
+html[data-experience] #projectGrid .project-card[data-distance="10"] {
+  pointer-events:none!important;
+}
+html[data-experience] #projectGrid .project-card.is-active {
+  opacity:1!important;
+  filter:none!important;
+  transform:translate3d(0,-8px,60px) scale(1.035)!important;
+}
+@media(max-width:700px) {
+  html[data-experience] #projectGrid .project-card.is-active {
+    transform:translate3d(0,-4px,36px) scale(1.02)!important;
+  }
+}
