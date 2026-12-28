@@ -1286,6 +1286,19 @@ function renderProjects() {
     `;
   }).join("");
 
+  const originalCards = [...grid.querySelectorAll(".project-card")];
+  if (originalCards.length > 1) {
+    const firstClone = originalCards[0].cloneNode(true);
+    const lastClone = originalCards[originalCards.length - 1].cloneNode(true);
+    [firstClone, lastClone].forEach(clone => {
+      clone.dataset.loopClone = "true";
+      clone.setAttribute("aria-hidden", "true");
+      clone.removeAttribute("tabindex");
+      clone.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+    });
+    grid.insertBefore(lastClone, originalCards[0]);
+    grid.appendChild(firstClone);
+  }
   const projectCards = [...grid.querySelectorAll(".project-card")];
   projectCards.forEach(card => {
     const activate = () => openProject(card.dataset.id);
@@ -1302,6 +1315,9 @@ function renderProjects() {
   const previous = document.getElementById("projectPrev");
   const next = document.getElementById("projectNext");
   const position = document.getElementById("projectCarouselPosition");
+  const realCount = originalCards.length;
+  const loopEnabled = realCount > 1;
+  let recenterTimer = 0;
   const carouselIndex = () => {
     const bounds = grid.getBoundingClientRect();
     const center = bounds.left + bounds.width / 2;
@@ -1313,16 +1329,28 @@ function renderProjects() {
     });
     return nearest;
   };
+  const logicalIndex = physicalIndex => loopEnabled
+    ? (physicalIndex - 1 + realCount) % realCount
+    : physicalIndex;
   const updateCarouselState = () => {
     if (!projectCards.length) return;
     const activeIndex = carouselIndex();
     projectCards.forEach((card, index) => {
-      const offset = index - activeIndex;
+      let offset = index - activeIndex;
+      if (loopEnabled) {
+        const logicalOffset = logicalIndex(index) - logicalIndex(activeIndex);
+        const wrappedOffset = logicalOffset > realCount / 2
+          ? logicalOffset - realCount
+          : logicalOffset < -realCount / 2
+            ? logicalOffset + realCount
+            : logicalOffset;
+        offset = wrappedOffset;
+      }
       const distance = Math.abs(offset);
-      const scale = Math.max(.66, 1.035 - distance * .095);
-      const opacity = Math.max(.28, 1 - distance * .18);
-      const blur = Math.min(2.4, distance * .6);
-      const brightness = Math.max(.62, 1 - distance * .095);
+      const scale = Math.max(.58, 1.045 - distance * .13);
+      const opacity = Math.max(.12, 1 - distance * .22);
+      const blur = Math.min(5, distance * 1.05);
+      const brightness = Math.max(.42, 1 - distance * .14);
       card.classList.toggle("is-active", distance === 0);
       card.classList.toggle("is-neighbor", distance === 1);
       card.dataset.distance = String(distance);
@@ -1334,37 +1362,50 @@ function renderProjects() {
       card.style.setProperty("--carousel-brightness", String(brightness));
       card.setAttribute("aria-current", distance === 0 ? "true" : "false");
     });
-    if (position) position.textContent = String(activeIndex + 1).padStart(2,"0") + " / " + String(projectCards.length).padStart(2,"0");
-    if (previous) previous.disabled = projectCards.length < 2;
-    if (next) next.disabled = projectCards.length < 2;
+    const shown = logicalIndex(activeIndex) + 1;
+    if (position) position.textContent = String(shown).padStart(2,"0") + " / " + String(realCount).padStart(2,"0");
+    if (previous) previous.disabled = realCount < 2;
+    if (next) next.disabled = realCount < 2;
   };
-  const goToProject = (index, behavior = "smooth") => {
-    if (!projectCards.length) return;
-    const safeIndex = Math.max(0, Math.min(projectCards.length - 1, index));
-    const card = projectCards[safeIndex];
+  const centerCard = (card, behavior = "smooth") => {
     const gridRect = grid.getBoundingClientRect();
     const cardRect = card.getBoundingClientRect();
     const cardCenter = cardRect.left + cardRect.width / 2;
     const gridCenter = gridRect.left + grid.clientWidth / 2;
-    const targetLeft = Math.max(0, grid.scrollLeft + cardCenter - gridCenter);
-    grid.scrollTo({ left: targetLeft, behavior });
+    grid.scrollTo({ left: grid.scrollLeft + cardCenter - gridCenter, behavior });
+  };
+  const goToProject = (index, behavior = "smooth") => {
+    if (!realCount) return;
+    const logical = ((index % realCount) + realCount) % realCount;
+    const physical = loopEnabled ? logical + 1 : logical;
+    centerCard(projectCards[physical], behavior);
     updateCarouselState();
   };
-  previous?.addEventListener("click", () => goToProject(carouselIndex() - 1));
-  next?.addEventListener("click", () => goToProject(carouselIndex() + 1));
-  grid.addEventListener("scroll", updateCarouselState, { passive:true });
+  const settleLoop = () => {
+    if (!loopEnabled) return;
+    const active = carouselIndex();
+    if (active === 0) centerCard(projectCards[realCount], "auto");
+    else if (active === projectCards.length - 1) centerCard(projectCards[1], "auto");
+    updateCarouselState();
+  };
+  previous?.addEventListener("click", () => goToProject(logicalIndex(carouselIndex()) - 1));
+  next?.addEventListener("click", () => goToProject(logicalIndex(carouselIndex()) + 1));
+  grid.addEventListener("scroll", () => {
+    updateCarouselState();
+    window.clearTimeout(recenterTimer);
+    recenterTimer = window.setTimeout(settleLoop, 140);
+  }, { passive:true });
   grid.addEventListener("keydown", event => {
     if (event.target !== grid && event.target.closest(".project-card")) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       const direction = event.key === "ArrowRight" ? 1 : -1;
-      goToProject(carouselIndex() + direction);
+      goToProject(logicalIndex(carouselIndex()) + direction);
     }
   });
-  // Establish the first card as the active center before the user sees the carousel.
   projectCards.forEach((card, index) => {
-    card.classList.toggle("is-active", index === 0);
-    card.classList.toggle("is-neighbor", index === 1);
+    card.classList.toggle("is-active", index === (loopEnabled ? 1 : 0));
+    card.classList.toggle("is-neighbor", loopEnabled ? index === 0 || index === 2 : index === 1);
   });
   updateCarouselState();
   requestAnimationFrame(() => requestAnimationFrame(() => {
