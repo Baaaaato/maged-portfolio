@@ -1399,7 +1399,7 @@ function renderProjects() {
       card.classList.toggle("is-neighbor", distance === 1);
       card.dataset.distance = String(distance);
       card.style.setProperty("--carousel-distance", String(distance));
-      card.style.setProperty("--carousel-direction", String(Math.sign(offset)));
+      card.style.setProperty("--carousel-direction", displayView === "filmstrip" || displayEffect === "flat" ? "0" : String(Math.sign(offset)));
       card.style.setProperty("--carousel-scale", String(scale));
       card.style.setProperty("--carousel-opacity", String(opacity));
       card.style.setProperty("--carousel-blur", blur + "px");
