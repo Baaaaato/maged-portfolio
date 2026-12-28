@@ -1355,12 +1355,8 @@ function renderProjects() {
       }
       const distance = Math.abs(offset);
       // Smoothly recede neighboring projects; distant cards fade completely.
-      const scale = distance === 0 ? 1.035
-        : distance === 1 ? .82
-        : distance === 2 ? .66
-        : distance === 3 ? .52
-        : distance === 4 ? .40
-        : Math.max(.28, .40 - (distance - 4) * .06);
+      // Keep every side project at one consistent size; only the centered project grows.
+      const scale = distance === 0 ? 1.07 : 1;
       const opacity = distance === 0 ? 1
         : distance === 1 ? .66
         : distance === 2 ? .34

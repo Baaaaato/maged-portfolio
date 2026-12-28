@@ -5550,3 +5550,69 @@ html[data-experience] #projectGrid .project-card.is-active {
     transform:translate3d(0,-4px,36px) scale(1.02)!important;
   }
 }
+
+
+/* RO'YA full-viewport coverflow: equal-size side slides, center-only emphasis. */
+html[data-experience] .project-carousel-shell{
+  width:100vw!important;
+  max-width:none!important;
+  margin-inline:calc(50% - 50vw)!important;
+  overflow:visible!important;
+  padding-block:clamp(18px,3vh,38px)!important;
+  background:transparent!important;
+}
+html[data-experience] #projectGrid,
+html[data-experience] #projectGrid.project-grid,
+html[data-experience] #projectGrid.project-grid-static{
+  width:100vw!important;
+  max-width:none!important;
+  padding-block:clamp(38px,6vh,76px)!important;
+  padding-inline:calc((100vw - clamp(300px,36vw,560px))/2)!important;
+  gap:clamp(12px,1.8vw,28px)!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  scroll-padding-inline:50%!important;
+}
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor{
+  flex:0 0 clamp(300px,36vw,560px)!important;
+  width:clamp(300px,36vw,560px)!important;
+  max-width:none!important;
+  aspect-ratio:1.18/1!important;
+  transform:translate3d(0,var(--carousel-y-offset,0px),var(--carousel-z-depth,0px))
+            rotateY(calc(var(--carousel-direction,0) * -9deg))
+            scale(var(--carousel-scale,1))!important;
+  transform-origin:center center!important;
+}
+html[data-experience] #projectGrid .project-card.is-active{
+  transform:translate3d(0,-8px,60px) scale(1.07)!important;
+}
+html[data-experience] #projectGrid .project-card:not(.is-active){
+  box-shadow:0 24px 64px rgba(0,0,0,.34)!important;
+}
+html[data-experience] #projectGrid .project-card.is-active .project-thumb>img,
+html[data-experience] #projectGrid .project-card.is-active .project-thumb>video{
+  transform:none!important;
+}
+@media(max-width:700px){
+  html[data-experience] .project-carousel-shell{
+    width:100vw!important;margin-inline:calc(50% - 50vw)!important;
+  }
+  html[data-experience] #projectGrid,
+  html[data-experience] #projectGrid.project-grid,
+  html[data-experience] #projectGrid.project-grid-static{
+    padding-inline:calc((100vw - 82vw)/2)!important;
+    padding-block:34px 54px!important;
+    gap:10px!important;
+  }
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor{
+    flex-basis:82vw!important;width:82vw!important;
+    aspect-ratio:.98/1!important;
+  }
+  html[data-experience] #projectGrid .project-card.is-active{
+    transform:translate3d(0,-4px,36px) scale(1.045)!important;
+  }
+}
