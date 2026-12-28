@@ -2208,11 +2208,10 @@ function updateFeaturedProject(step = 0) {
 }
 
 function startFeaturedRotation() {
+  // RO'YA: featured projects must never advance automatically.
+  // Manual previous/next controls remain available.
   if (featuredTimer) window.clearInterval(featuredTimer);
-  if (document.documentElement.dataset.theme === "neon-glass") return;
-  const projects = (window.magedProjects || []).filter(p => safeHttpsUrl(p.cover_url || ""));
-  if (projects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  featuredTimer = window.setInterval(() => updateFeaturedProject(1), 6200);
+  featuredTimer = null;
 }
 
 function initVisitorExperience() {
