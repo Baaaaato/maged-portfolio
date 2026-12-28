@@ -5141,3 +5141,44 @@ html[data-experience] #projectGrid .project-card:not(.is-active):not(.is-neighbo
     transition:none!important;
   }
 }
+
+
+/* RO'YA coverflow polish: center the opening item and show full media without cropping. */
+html[data-experience] #projectGrid,
+html[data-experience] #projectGrid.project-grid,
+html[data-experience] #projectGrid.project-grid-static {
+  padding-inline: max(4vw, calc((100% - clamp(270px,31vw,420px)) / 2)) !important;
+  scroll-padding-inline: 50% !important;
+}
+html[data-experience] #projectGrid .project-thumb {
+  display: grid !important;
+  place-items: center !important;
+  background: #080b0d !important;
+  overflow: hidden !important;
+}
+html[data-experience] #projectGrid .project-thumb > img,
+html[data-experience] #projectGrid .project-thumb > video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}
+html[data-experience] #projectGrid .project-preview-tile {
+  background: #080b0d !important;
+}
+html[data-experience] #projectGrid .project-preview-tile img,
+html[data-experience] #projectGrid .project-preview-tile video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media(max-width:700px) {
+  html[data-experience] #projectGrid,
+  html[data-experience] #projectGrid.project-grid {
+    padding-inline: 12vw !important;
+    scroll-padding-inline: 50% !important;
+  }
+}
