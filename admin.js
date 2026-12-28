@@ -701,6 +701,12 @@ async function loadWebsiteSettings() {
   renderTeamMembers(content.team || []);
   renderClientReviews(content.reviews || []);
   renderCatalogManager(content.marketing_catalog || {});
+  const projectDisplay = content.project_display || {};
+  if ($("projectViewMode")) $("projectViewMode").value = ["coverflow","slider","filmstrip","grid"].includes(projectDisplay.view) ? projectDisplay.view : "coverflow";
+  if ($("projectMotionStyle")) $("projectMotionStyle").value = ["cinematic","soft","flat"].includes(projectDisplay.effect) ? projectDisplay.effect : "cinematic";
+  if ($("projectCenterScale")) $("projectCenterScale").value = Math.min(120,Math.max(100,Number(projectDisplay.centerScale)||107));
+  if ($("projectSideOpacity")) $("projectSideOpacity").value = Math.min(100,Math.max(15,Number(projectDisplay.sideOpacity)||66));
+  updateProjectDisplayPreview();
   renderCustomTextFields(data.site_content || {});
   renderCompanyIdentityFields(content.company || {});
   renderIdentitySettings(content);
@@ -1102,6 +1108,32 @@ $("sidebarLogout")?.addEventListener("click", () => $("logoutButton")?.click());
 function readBackgroundSettings(){return {type:$("backgroundType").value,layout:$("backgroundLayout").value==="framed"?"framed":"fullscreen",url:backgroundDraftUrl || $("backgroundUrl").value.trim(),overlay:Number($("backgroundOverlay").value)||0,blur:Number($("backgroundBlur").value)||0};}
 function previewBackground(bg={}){const host=$("backgroundPreview");if(!host)return;host.innerHTML="<span>Background preview</span>";host.dataset.layout=bg.layout==="framed"?"framed":"fullscreen";const url=bg.url||"";const darkness=Math.min(90,Math.max(0,Number(bg.overlay??$("backgroundOverlay")?.value??55)))/100;const blur=Math.min(24,Math.max(0,Number(bg.blur??$("backgroundBlur")?.value??0)));if(!url)return;const media=bg.type==="video"?document.createElement("video"):document.createElement("img");media.src=url;if(bg.type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;}media.style.filter="blur("+blur+"px)";host.prepend(media);const overlay=document.createElement("div");overlay.className="background-preview-overlay";overlay.style.background="rgba(0,0,0,"+darkness+")";host.appendChild(overlay);}
 const refreshHeroBackgroundPreview=()=>previewBackground({type:$("backgroundType").value,layout:$("backgroundLayout").value,url:$("backgroundUrl").value,overlay:$("backgroundOverlay").value,blur:$("backgroundBlur").value});
+function updateProjectDisplayPreview(){
+  const view=$("projectViewMode")?.value||"coverflow",effect=$("projectMotionStyle")?.value||"cinematic";
+  const preview=$("projectDisplayPreview");
+  if(preview){preview.dataset.view=view;preview.dataset.effect=effect;preview.style.setProperty("--preview-center-scale",(Number($("projectCenterScale")?.value||107)/100));preview.style.setProperty("--preview-side-opacity",String(Number($("projectSideOpacity")?.value||66)/100));}
+  if($("projectCenterScaleValue"))$("projectCenterScaleValue").textContent=($("projectCenterScale")?.value||107)+"%";
+  if($("projectSideOpacityValue"))$("projectSideOpacityValue").textContent=($("projectSideOpacity")?.value||66)+"%";
+}
+["projectViewMode","projectMotionStyle","projectCenterScale","projectSideOpacity"].forEach(id=>$(id)?.addEventListener("input",updateProjectDisplayPreview));
+$("saveProjectDisplayButton")?.addEventListener("click",async()=>{
+  const button=$("saveProjectDisplayButton");button.disabled=true;
+  try{
+    const {data,error}=await supabase.from("site_settings").select("site_content").eq("id",1).maybeSingle();if(error)throw error;
+    const current=data?.site_content||{};
+    const project_display={
+      view:["coverflow","slider","filmstrip","grid"].includes($("projectViewMode").value)?$("projectViewMode").value:"coverflow",
+      effect:["cinematic","soft","flat"].includes($("projectMotionStyle").value)?$("projectMotionStyle").value:"cinematic",
+      centerScale:Math.min(120,Math.max(100,Number($("projectCenterScale").value)||107)),
+      sideOpacity:Math.min(100,Math.max(15,Number($("projectSideOpacity").value)||66))
+    };
+    const next={...current,project_display};
+    const {error:saveError}=await supabase.from("site_settings").upsert({id:1,site_content:next},{onConflict:"id"});if(saveError)throw saveError;
+    settingsData={...(settingsData||{}),site_content:next};
+    status("projectDisplayStatus","Gallery display settings saved. Refresh the public website to see the change.");
+  }catch(error){status("projectDisplayStatus",error.message||"Could not save gallery display settings.",true);}
+  finally{button.disabled=false;}
+});
 $("backgroundUrl")?.addEventListener("input",refreshHeroBackgroundPreview);
 $("backgroundType")?.addEventListener("change",refreshHeroBackgroundPreview);
 $("backgroundLayout")?.addEventListener("change",refreshHeroBackgroundPreview);
