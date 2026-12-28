@@ -1317,9 +1317,22 @@ function renderProjects() {
     if (!projectCards.length) return;
     const activeIndex = carouselIndex();
     projectCards.forEach((card, index) => {
-      card.classList.toggle("is-active", index === activeIndex);
-      card.classList.toggle("is-neighbor", Math.abs(index - activeIndex) === 1);
-      card.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+      const offset = index - activeIndex;
+      const distance = Math.abs(offset);
+      const scale = Math.max(.66, 1.035 - distance * .095);
+      const opacity = Math.max(.28, 1 - distance * .18);
+      const blur = Math.min(2.4, distance * .6);
+      const brightness = Math.max(.62, 1 - distance * .095);
+      card.classList.toggle("is-active", distance === 0);
+      card.classList.toggle("is-neighbor", distance === 1);
+      card.dataset.distance = String(distance);
+      card.style.setProperty("--carousel-distance", String(distance));
+      card.style.setProperty("--carousel-direction", String(Math.sign(offset)));
+      card.style.setProperty("--carousel-scale", String(scale));
+      card.style.setProperty("--carousel-opacity", String(opacity));
+      card.style.setProperty("--carousel-blur", blur + "px");
+      card.style.setProperty("--carousel-brightness", String(brightness));
+      card.setAttribute("aria-current", distance === 0 ? "true" : "false");
     });
     if (position) position.textContent = String(activeIndex + 1).padStart(2,"0") + " / " + String(projectCards.length).padStart(2,"0");
     if (previous) previous.disabled = projectCards.length < 2;

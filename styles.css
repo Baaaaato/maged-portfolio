@@ -5104,3 +5104,40 @@ html[data-experience] #projectGrid .project-card.is-active .project-info h3{font
 @media(prefers-reduced-motion:reduce){
   html[data-experience] #projectGrid .project-card{transition:none!important}
 }
+
+
+/* RO'YA progressive coverflow depth: each card recedes smoothly with distance. */
+html[data-experience] #projectGrid .project-card,
+html[data-experience] #projectGrid .project-card.is-active,
+html[data-experience] #projectGrid .project-card.is-neighbor {
+  opacity:var(--carousel-opacity,.48)!important;
+  filter:saturate(calc(1 - var(--carousel-distance,0) * .07))
+         brightness(var(--carousel-brightness,.78))
+         blur(var(--carousel-blur,0px))!important;
+  transform:scale(var(--carousel-scale,.82))
+            rotateY(calc(var(--carousel-direction,0) * -4deg))!important;
+  transition:transform .72s cubic-bezier(.2,.78,.18,1),
+             opacity .55s ease,filter .55s ease,box-shadow .55s ease!important;
+}
+html[data-experience] #projectGrid .project-card.is-active {
+  opacity:1!important;filter:none!important;z-index:8!important;
+  box-shadow:0 34px 90px rgba(0,0,0,.48),0 0 0 1px rgba(223,193,138,.2)!important;
+}
+html[data-experience] #projectGrid .project-card.is-neighbor {z-index:5!important}
+html[data-experience] #projectGrid .project-card:not(.is-active):not(.is-neighbor) {z-index:2!important}
+@media(max-width:700px) {
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor {
+    flex-basis:76vw!important;width:76vw!important;
+    transform:scale(var(--carousel-scale,.82))!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html[data-experience] #projectGrid .project-card,
+  html[data-experience] #projectGrid .project-card.is-active,
+  html[data-experience] #projectGrid .project-card.is-neighbor {
+    transition:none!important;
+  }
+}
