@@ -1492,12 +1492,12 @@ function renderProjects() {
     card.classList.toggle("is-active", index === (loopEnabled ? 1 : 0));
     card.classList.toggle("is-neighbor", loopEnabled ? index === 0 || index === 2 : index === 1);
   });
-  updateCarouselState();
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const randomStartIndex = Math.floor(Math.random() * realCount);
-    goToProject(randomStartIndex, "auto");
+  // Manual browsing only: keep a stable initial project and never rotate automatically.
+  // Visitors change the centered project using arrows, dragging, touch, or keyboard.
+  if (realCount > 0) {
+    goToProject(0, "auto");
     updateCarouselState();
-  }));
+  }
 
 
 }
