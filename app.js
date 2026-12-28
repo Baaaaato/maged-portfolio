@@ -1338,10 +1338,16 @@ function renderProjects() {
     if (previous) previous.disabled = projectCards.length < 2;
     if (next) next.disabled = projectCards.length < 2;
   };
-  const goToProject = index => {
+  const goToProject = (index, behavior = "smooth") => {
     if (!projectCards.length) return;
     const safeIndex = Math.max(0, Math.min(projectCards.length - 1, index));
-    projectCards[safeIndex].scrollIntoView({ behavior:"smooth", block:"nearest", inline:"center" });
+    const card = projectCards[safeIndex];
+    const gridRect = grid.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const cardCenter = cardRect.left + cardRect.width / 2;
+    const gridCenter = gridRect.left + grid.clientWidth / 2;
+    const targetLeft = Math.max(0, grid.scrollLeft + cardCenter - gridCenter);
+    grid.scrollTo({ left: targetLeft, behavior });
     updateCarouselState();
   };
   previous?.addEventListener("click", () => goToProject(carouselIndex() - 1));
@@ -1355,8 +1361,16 @@ function renderProjects() {
       goToProject(carouselIndex() + direction);
     }
   });
+  // Establish the first card as the active center before the user sees the carousel.
+  projectCards.forEach((card, index) => {
+    card.classList.toggle("is-active", index === 0);
+    card.classList.toggle("is-neighbor", index === 1);
+  });
   updateCarouselState();
-  requestAnimationFrame(() => goToProject(0));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    goToProject(0, "auto");
+    updateCarouselState();
+  }));
 
 
 }
