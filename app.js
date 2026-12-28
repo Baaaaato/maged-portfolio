@@ -1396,7 +1396,7 @@ function renderProjects() {
     recenterTimer = window.setTimeout(settleLoop, 140);
   }, { passive:true });
   grid.addEventListener("keydown", event => {
-    if (event.target !== grid && event.target.closest(".project-card")) return;
+    if (event.target !== grid && !event.target.closest(".project-card")) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       const direction = event.key === "ArrowRight" ? 1 : -1;
