@@ -1259,7 +1259,7 @@ function renderProjects() {
       : galleryItemsForCover.length > 1
         ? `<div class="project-preview-stack" aria-label="${galleryItemsForCover.length} project media files">${previewItems.map(previewTile).join("")}<span class="project-preview-total">+${galleryItemsForCover.length}</span></div>`
         : galleryItemsForCover[0]?.type === "video"
-          ? `<video src="${escapeAttr(galleryItemsForCover[0].url)}" muted playsinline loop autoplay preload="metadata" aria-label="${escapeAttr(title)}"></video>`
+          ? `<video src="${escapeAttr(galleryItemsForCover[0].url)}" muted playsinline preload="metadata" aria-label="${escapeAttr(title)}"></video>`
           : galleryItemsForCover[0]?.type === "image"
             ? `<img src="${escapeAttr(galleryItemsForCover[0].url)}" alt="${escapeAttr(title)}" loading="lazy">`
             : `<span class="project-placeholder">RO'YA</span>`;
@@ -1738,7 +1738,7 @@ function projectGalleryMarkup(project, items) {
     const preview = item.type === "image"
       ? `<img src="${escapeAttr(item.url)}" alt="" loading="lazy">`
       : item.type === "video"
-        ? `<video src="${escapeAttr(item.url)}" muted playsinline loop autoplay preload="metadata" aria-hidden="true"></video><i class="project-gallery-video-play" aria-hidden="true">▶</i>`
+        ? `<video src="${escapeAttr(item.url)}" muted playsinline preload="metadata" aria-hidden="true"></video><i class="project-gallery-video-play" aria-hidden="true">▶</i>`
         : '<span class="project-gallery-video-icon">↗</span>';
     return `<button type="button" class="project-gallery-thumb${index === initialIndex ? " is-active" : ""}" data-gallery-thumb="${index}" aria-label="${language === "ar" ? "عرض الوسيط " : "Show media "}${index + 1}" aria-pressed="${index === initialIndex ? "true" : "false"}">${preview}<span>${String(index + 1).padStart(2,"0")}</span></button>`;
   }).join("");
