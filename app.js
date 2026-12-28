@@ -1252,7 +1252,7 @@ function renderProjects() {
     const previewTile = item => item.type === "image"
       ? `<span class="project-preview-tile"><img src="${escapeAttr(item.url)}" alt="" loading="lazy"></span>`
       : item.type === "video"
-        ? `<span class="project-preview-tile"><video src="${escapeAttr(item.url)}" muted playsinline loop autoplay preload="metadata"></video><i>▶</i></span>`
+        ? `<span class="project-preview-tile"><video src="${escapeAttr(item.url)}" muted playsinline preload="metadata"></video><i>▶</i></span>`
         : `<span class="project-preview-tile project-preview-link"><i>↗</i></span>`;
     const cover = coverUrl
       ? `<img src="${escapeAttr(coverUrl)}" alt="${escapeAttr(title)}" loading="lazy">`
@@ -1301,7 +1301,14 @@ function renderProjects() {
   }
   const projectCards = [...grid.querySelectorAll(".project-card")];
   projectCards.forEach(card => {
-    const activate = () => openProject(card.dataset.id);
+    const activate = () => {
+      const centeredIndex = carouselIndex();
+      if (index !== centeredIndex) {
+        goToProject(logicalIndex(index));
+        return;
+      }
+      openProject(card.dataset.id);
+    };
     card.addEventListener("click", activate);
     card.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
@@ -1412,13 +1419,53 @@ function renderProjects() {
       goToProject(logicalIndex(carouselIndex()) + direction);
     }
   });
+
+  // Desktop mouse dragging: let visitors move the carousel directly.
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let dragPointerId = null;
+  let dragMoved = false;
+  let suppressClickUntil = 0;
+  grid.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    if (event.target.closest("button, a, input, video, iframe")) return;
+    dragPointerId = event.pointerId;
+    dragStartX = event.clientX;
+    dragStartScroll = grid.scrollLeft;
+    dragMoved = false;
+    grid.setPointerCapture?.(event.pointerId);
+  });
+  grid.addEventListener("pointermove", event => {
+    if (dragPointerId !== event.pointerId) return;
+    const delta = event.clientX - dragStartX;
+    if (Math.abs(delta) > 5) dragMoved = true;
+    if (dragMoved) {
+      grid.scrollLeft = dragStartScroll - delta;
+      event.preventDefault();
+    }
+  });
+  const finishCarouselDrag = event => {
+    if (dragPointerId !== event.pointerId) return;
+    if (dragMoved) suppressClickUntil = Date.now() + 450;
+    dragPointerId = null;
+    dragMoved = false;
+  };
+  grid.addEventListener("pointerup", finishCarouselDrag);
+  grid.addEventListener("pointercancel", finishCarouselDrag);
+  grid.addEventListener("click", event => {
+    if (Date.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
   projectCards.forEach((card, index) => {
     card.classList.toggle("is-active", index === (loopEnabled ? 1 : 0));
     card.classList.toggle("is-neighbor", loopEnabled ? index === 0 || index === 2 : index === 1);
   });
   updateCarouselState();
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    goToProject(0, "auto");
+    const randomStartIndex = Math.floor(Math.random() * realCount);
+    goToProject(randomStartIndex, "auto");
     updateCarouselState();
   }));
 
